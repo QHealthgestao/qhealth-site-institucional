@@ -24,3 +24,11 @@ Site público da QHealth — **Software, Consultoria e Academia**.
 
 ## Contato comercial
 O formulário estático prepara um e-mail para `danielfernando@qhealth.com.br`. Não há envio, armazenamento ou coleta automática de dados; o visitante confirma o envio no cliente de e-mail.
+
+## Endereço oficial da Academia (novembro/2026)
+
+- Endereço público: **https://qhealth.com.br/academia/**.
+- A publicação institucional encaminha apenas `/academia/*`, `/api/academia/*` e `/api/contato` para o projeto Cloudflare Pages da Academia.
+- Não altera o projeto, o banco D1, os materiais R2 nem o login da Academia.
+- O subdomínio `academia.qhealth.com.br` permanece ativo para compatibilidade com links anteriores e certificados já emitidos.
+- O novo caminho público requer a ativação de Pages Functions na publicação do site institucional. Conferir depois do deploy `/academia/`, `/academia/validar.html`, os recursos `/academia/src/`, as APIs e o login.

@@ -1,0 +1,51 @@
+// QHealth Academia — encaminhamento de rota sem compartilhar banco ou autenticação.
+// Preserva a Academia na sua implantação Cloudflare Pages e apresenta as páginas
+// no caminho público /academia/ do site institucional.
+const ACADEMIA_ORIGIN = 'https://academia.qhealth.com.br';
+
+export async function proxyAcademia({request}) {
+  const incoming = new URL(request.url);
+  const path = incoming.pathname;
+  const api = path === '/api/contato' || path.startsWith('/api/academia/');
+  if (!api && !path.startsWith('/academia/')) {
+    return new Response('Não encontrado', {status:404});
+  }
+
+  const upstreamPath = api ? path : path.slice('/academia'.length);
+  const upstream = new URL(upstreamPath + incoming.search, ACADEMIA_ORIGIN);
+  const forwarded = new Request(upstream.toString(), request);
+
+  // O backend da Academia exige POST de mesma origem.
+  // Reescrever apenas a origem do domínio oficial, não a de terceiros.
+  if (forwarded.headers.get('Origin') === incoming.origin) {
+    forwarded.headers.set('Origin', ACADEMIA_ORIGIN);
+  }
+  forwarded.headers.delete('Host');
+
+  let response;
+  try {
+    response = await fetch(forwarded, {redirect:'manual'});
+  } catch (error) {
+    return new Response('Não foi possível acessar a QHealth Academia.', {
+      status:502, headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}
+    });
+  }
+
+  const headers = new Headers(response.headers);
+  const location = headers.get('Location');
+  if (location) {
+    const dest = new URL(location, upstream);
+    if (dest.origin === ACADEMIA_ORIGIN) {
+      const nextPath = dest.pathname.startsWith('/api/academia/') ||
+        dest.pathname === '/api/contato' ? dest.pathname : '/academia' + dest.pathname;
+      headers.set('Location', nextPath + dest.search + dest.hash);
+    }
+  }
+  if (api) headers.set('Cache-Control', 'no-store');
+
+  return new Response(response.body, {
+    status:response.status, statusText:response.statusText, headers
+  });
+}
+
+export const onRequest = proxyAcademia;
