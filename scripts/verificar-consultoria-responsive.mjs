@@ -43,7 +43,7 @@ try{
     try{
       const response=await fetch(BASE+'/consultoria/diferenciais/?verificacao='+n,{cache:'no-store'});
       const markup=response.ok?await response.text():'';
-      differencesReady=markup.includes('site.css?v=20261129-4') &&
+      differencesReady=markup.includes('site.css?v=20261129-5') &&
         markup.includes('Verificação dos resultados e da efetividade');
       if(differencesReady){console.log('Diferenciais com novos blocos publicados');break;}
     }catch(error){console.log('Aguardando nova versão de Diferenciais:',String(error.message||error));}
@@ -143,6 +143,21 @@ try{
           assert.ok(layout.cardsTop>=layout.introBottom+2,context+' caixas sobrepõem a introdução');
           assert.equal(await page.locator('.consult-diff-title-accent').count(),1,
             context+' segunda linha do título ausente');
+          const margins=await page.locator('.consulting-differences .consult-section-content').boundingBox();
+          assert.ok(margins,context+' contêiner principal não renderizado');
+          assert.ok(margins.width<=1362,context+' conteúdo excessivamente largo: '+JSON.stringify(margins));
+          const expectedMinimumMargin=width>1600?120:width>1400?30:width>700?24:13;
+          assert.ok(margins.x>=expectedMinimumMargin-2,context+' margem esquerda pequena demais: '+JSON.stringify(margins));
+          assert.ok(width-(margins.x+margins.width)>=expectedMinimumMargin-2,
+            context+' margem direita pequena demais: '+JSON.stringify(margins));
+          assert.ok(Math.abs(margins.x-(width-(margins.x+margins.width)))<=3,
+            context+' margens laterais desalinhadas: '+JSON.stringify(margins));
+          const cardRects=await page.locator('.consult-diff-grid article').evaluateAll(els=>
+            els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right}}));
+          for(const rect of cardRects){
+            assert.ok(rect.left>=margins.x-2&&rect.right<=margins.x+margins.width+2,
+              context+' cartão fora do container: '+JSON.stringify(rect));
+          }
           const assurance=await page.locator('.consult-assurance').boundingBox();
           assert.ok(assurance&&assurance.x>=0&&assurance.x+assurance.width<=width+2,
             context+' quadro Compromisso com a melhoria cortado horizontalmente');

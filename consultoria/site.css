@@ -1172,7 +1172,13 @@ body,main,section{min-width:0}
 
 /* Diferenciais — hierarquia do título e cartões revistos em uma única seção. */
 .consulting-differences .consult-differences{padding:clamp(16px,2.2svh,31px) 0}
-.consulting-differences .consult-section-content{width:100%;gap:clamp(12px,1.55svh,19px)}
+/* Recuperar o container centralizado original, antes substituído por width:100%. */
+.consulting-differences .consult-section-content{
+ width:min(1360px,calc(100% - 52px));
+ max-width:1360px;
+ margin-inline:auto;
+ gap:clamp(12px,1.55svh,19px);
+}
 .consulting-differences .consult-section-head{width:100%;max-width:100%;min-width:0}
 .consulting-differences .consult-section-head h1{
  font:800 clamp(32px,2.65vw,44px)/1.125 Manrope,Arial,sans-serif;
@@ -1246,11 +1252,18 @@ body,main,section{min-width:0}
 }
 @media(max-width:700px){
  .consulting-differences .consult-differences{padding:30px 0 40px}
- .consulting-differences .consult-section-content{gap:16px}
+ .consulting-differences .consult-section-content{
+   width:calc(100% - 34px);
+   gap:16px;
+ }
  .consulting-differences .consult-section-head h1{font-size:clamp(28px,8.2vw,37px)}
  .consulting-differences .consult-section-head>p{font-size:14px}
  .consulting-differences .consult-diff-grid{gap:14px}
  .consulting-differences .consult-diff-grid article{min-height:0;padding:20px}
  .consulting-differences .consult-diff-grid p{font-size:13px}
  .consulting-differences .consult-diff-highlights{margin-top:10px}
+}
+
+@media(max-width:380px){
+ .consulting-differences .consult-section-content{width:calc(100% - 28px)}
 }
