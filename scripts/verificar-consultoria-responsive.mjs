@@ -43,8 +43,8 @@ try{
     try{
       const response=await fetch(BASE+'/consultoria/diferenciais/?verificacao='+n,{cache:'no-store'});
       const markup=response.ok?await response.text():'';
-      differencesReady=markup.includes('site.css?v=20261129-3') &&
-        markup.includes('Acompanhamento da efetividade das ações');
+      differencesReady=markup.includes('site.css?v=20261129-4') &&
+        markup.includes('Verificação dos resultados e da efetividade');
       if(differencesReady){console.log('Diferenciais com novos blocos publicados');break;}
     }catch(error){console.log('Aguardando nova versão de Diferenciais:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -127,11 +127,22 @@ try{
             const card=cards.nth(i);
             const rect=await card.boundingBox();
             const body=await card.locator('p').textContent();
-            assert.ok(rect&&rect.height>=220,context+' cartão '+i+' menor que o aprovado');
-            assert.ok(body.trim().length>=200,context+' explicação '+i+' muito breve');
+            assert.ok(rect&&rect.height>=(width>=1181&&height>800?295:width>=1181?275:220),context+' cartão '+i+' não foi ampliado');
+            assert.ok(body.trim().length>=280,context+' explicação '+i+' insuficiente');
             assert.equal(await card.locator('.consult-diff-highlights li').count(),2,
               context+' pontos de destaque ausentes no cartão '+i);
           }
+          const layout=await page.evaluate(()=>{
+            const title=document.getElementById('differences-heading').getBoundingClientRect();
+            const intro=document.querySelector('.consulting-differences .consult-section-head>p').getBoundingClientRect();
+            const cards=document.querySelector('.consult-diff-grid').getBoundingClientRect();
+            return {titleBottom:title.bottom,introTop:intro.top,introBottom:intro.bottom,cardsTop:cards.top};
+          });
+          assert.ok(layout.introTop>=layout.titleBottom-2,context+' título sobreposto à introdução');
+          assert.ok(layout.introTop-layout.titleBottom<=20,context+' espaço excessivo abaixo do título');
+          assert.ok(layout.cardsTop>=layout.introBottom+2,context+' caixas sobrepõem a introdução');
+          assert.equal(await page.locator('.consult-diff-title-accent').count(),1,
+            context+' segunda linha do título ausente');
           const assurance=await page.locator('.consult-assurance').boundingBox();
           assert.ok(assurance&&assurance.x>=0&&assurance.x+assurance.width<=width+2,
             context+' quadro Compromisso com a melhoria cortado horizontalmente');
