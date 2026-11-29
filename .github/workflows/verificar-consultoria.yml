@@ -50,6 +50,19 @@ jobs:
           grep -q 'consulting-method' /tmp/consult-method
           check "/consultoria/diferenciais/" /tmp/consult-differences 200
           grep -q 'consulting-differences' /tmp/consult-differences
+          # Aguardar atualização visual e textual, sem assumir cache antigo.
+          for attempt in $(seq 1 36); do
+            if grep -q 'site.css?v=20261129-3' /tmp/consult-differences &&
+               grep -q 'Ações, responsáveis e prazos definidos' /tmp/consult-differences; then break; fi
+            echo "Aguardando diferenciais atualizados — tentativa $attempt"
+            sleep 4
+            check "/consultoria/diferenciais/?versao=$attempt" /tmp/consult-differences 200
+          done
+          grep -q 'site.css?v=20261129-3' /tmp/consult-differences
+          grep -q 'Ações, responsáveis e prazos definidos' /tmp/consult-differences
+          grep -q 'Acompanhamento da efetividade das ações' /tmp/consult-differences
+          check "/consultoria/site.css?v=20261129-3" /tmp/consult-diff-css 200
+          grep -q 'Diferenciais da Consultoria' /tmp/consult-diff-css
           check "/consultoria/proposta/" /tmp/consult-contact 200
           grep -q 'consulting-contact' /tmp/consult-contact
           grep -q 'id="consultoria-contact-form"' /tmp/consult-contact

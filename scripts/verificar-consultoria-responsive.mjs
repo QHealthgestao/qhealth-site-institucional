@@ -38,6 +38,18 @@ try{
     await new Promise(res=>setTimeout(res,3000));
   }
   assert.ok(ready,'Novo site Consultoria ainda nao esta publicado com CSS/JS no dominio oficial');
+  let differencesReady=false;
+  for(let n=1;n<=36;n++){
+    try{
+      const response=await fetch(BASE+'/consultoria/diferenciais/?verificacao='+n,{cache:'no-store'});
+      const markup=response.ok?await response.text():'';
+      differencesReady=markup.includes('site.css?v=20261129-3') &&
+        markup.includes('Acompanhamento da efetividade das ações');
+      if(differencesReady){console.log('Diferenciais com novos blocos publicados');break;}
+    }catch(error){console.log('Aguardando nova versão de Diferenciais:',String(error.message||error));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(differencesReady,'Nova versão de Diferenciais não está disponível no domínio oficial');
   for(const [width,height] of widths){
     const page=await browser.newPage({
       viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',
@@ -106,6 +118,27 @@ try{
           const grid=await page.locator('.consult-service-grid').boundingBox();
           assert.ok(grid&&grid.x>=0&&grid.x+grid.width<=width+2,
             context+' cartões ultrapassam as margens');
+        }
+        if(route.cls==='consulting-differences'){
+          const cards=page.locator('.consult-diff-grid article');
+          assert.equal(await page.locator('.consult-diff-highlights li').count(),6,
+            context+' destaques práticos não aparecem');
+          for(let i=0;i<3;i++){
+            const card=cards.nth(i);
+            const rect=await card.boundingBox();
+            const body=await card.locator('p').textContent();
+            assert.ok(rect&&rect.height>=220,context+' cartão '+i+' menor que o aprovado');
+            assert.ok(body.trim().length>=200,context+' explicação '+i+' muito breve');
+            assert.equal(await card.locator('.consult-diff-highlights li').count(),2,
+              context+' pontos de destaque ausentes no cartão '+i);
+          }
+          const assurance=await page.locator('.consult-assurance').boundingBox();
+          assert.ok(assurance&&assurance.x>=0&&assurance.x+assurance.width<=width+2,
+            context+' quadro Compromisso com a melhoria cortado horizontalmente');
+          if(width===1647&&height===790){
+            assert.ok(assurance.y+assurance.height<=height-4,
+              context+' quadro inferior cortado no monitor do print: '+JSON.stringify(assurance));
+          }
         }
         if(route.cls==='consulting-contact'){
           assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulario ausente');
