@@ -108,6 +108,23 @@ try {
           assert.equal(hasLink,1,context+' tela real sem link');
           if(width>=1280&&height>=700)assert.ok(journey.y+journey.height<=height+10,context+' Como funciona ultrapassa a tela');
         }
+        if(route.cls==='page-differences'){
+          const coords=await page.evaluate(()=>{
+            const selectors=['.page-differences .differentials>.container',
+              '.page-differences .differentials .section-heading',
+              '.page-differences .differential-grid',
+              '.page-differences .assurance>.container'];
+            return selectors.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};});
+          });
+          const reference=coords[0];
+          for(const coordinate of coords.slice(1)){
+            assert.ok(Math.abs(reference.left-coordinate.left)<=2,context+' eixo esquerdo desalinhado');
+            assert.ok(Math.abs(reference.right-coordinate.right)<=2,context+' eixo direito desalinhado');
+          }
+          const maxWidth=Math.min(1200,width-(width<=380?28:width<=700?34:52));
+          assert.ok(reference.width<=maxWidth+2,context+' largura maior que o container');
+          assert.equal(await page.locator('.differential-grid article').count(),3,context+' diferenciais alterados');
+        }
         if(route.cls==='page-contact')assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
         if([375,1366,1728].includes(width)){
           await page.screenshot({path:'test-evidence/software/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});

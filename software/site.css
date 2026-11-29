@@ -532,3 +532,69 @@ body,main,section{min-width:0}
     grid-template-rows:repeat(2,minmax(180px,1fr));
   }
 }
+
+
+/* Diferenciais: todas as áreas compartilham as mesmas margens e eixos. */
+.page-differences .differentials{
+ display:block;min-height:0;
+ padding:clamp(32px,5svh,52px) 0 clamp(34px,5.5svh,60px);
+}
+.page-differences .differentials>.container,
+.page-differences .assurance>.container{
+ box-sizing:border-box;width:min(1200px,calc(100% - 52px));
+ max-width:1200px;min-width:0;margin-inline:auto;
+}
+.page-differences .differentials .section-heading{
+ width:100%;max-width:none;margin:0 0 clamp(29px,4svh,45px);
+}
+.page-differences .differentials .section-title{
+ max-width:100%;font-size:clamp(30px,2.5vw,42px);
+ line-height:1.17;letter-spacing:-.055em;margin:15px 0 12px;
+ text-wrap:balance;overflow-wrap:break-word;
+}
+.page-differences .differentials .section-lead{
+ max-width:1100px;margin:0;font-size:clamp(13px,1.05vw,16px);line-height:1.65;
+}
+.page-differences .differential-grid{
+ width:100%;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:clamp(20px,2.15vw,34px);align-items:stretch;
+}
+.page-differences .differential-grid article{
+ min-width:0;padding:clamp(19px,2.8svh,28px) 8px 10px 0;
+ display:flex;flex-direction:column;align-items:flex-start;
+}
+.page-differences .differential-grid .icon{margin:clamp(14px,2svh,20px) 0 12px}
+.page-differences .differential-grid h3{margin:0 0 10px;font-size:clamp(18px,1.35vw,21px)}
+.page-differences .differential-grid p{max-width:none;margin:0;line-height:1.65}
+.page-differences .assurance{padding:clamp(29px,4.4svh,43px) 0}
+.page-differences .assurance-layout{
+ display:grid;grid-template-columns:68px minmax(0,1fr) auto;
+ gap:20px;align-items:center;
+}
+.page-differences .assurance-layout>div:nth-child(2){min-width:0}
+.page-differences .assurance .text-link{justify-self:end;white-space:nowrap}
+.page-differences .assurance p{max-width:100%}
+@media(max-width:1180px){
+ .page-differences .differentials{padding:clamp(28px,4svh,48px) 0}
+ .page-differences .differentials .section-title{font-size:clamp(30px,3.6vw,41px)}
+ .page-differences .assurance-layout{
+  grid-template-columns:65px minmax(0,1fr);gap:16px;
+ }
+ .page-differences .assurance .text-link{grid-column:2;justify-self:start}
+}
+@media(max-width:700px){
+ .page-differences .differentials>.container,
+ .page-differences .assurance>.container{width:calc(100% - 34px)}
+ .page-differences .differentials{padding:32px 0 38px}
+ .page-differences .differentials .section-title{font-size:clamp(29px,7.9vw,38px)}
+ .page-differences .differentials .section-heading{margin-bottom:27px}
+ .page-differences .differential-grid{grid-template-columns:1fr;gap:14px}
+ .page-differences .differential-grid article{padding:19px 0 13px}
+ .page-differences .assurance{padding:28px 0}
+ .page-differences .assurance-layout{grid-template-columns:1fr;gap:12px}
+ .page-differences .assurance .text-link{grid-column:auto}
+}
+@media(max-width:380px){
+ .page-differences .differentials>.container,
+ .page-differences .assurance>.container{width:calc(100% - 28px)}
+}
