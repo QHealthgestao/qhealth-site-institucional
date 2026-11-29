@@ -14,14 +14,14 @@ const routes=[
 const sizes=[
   {width:320,height:568},{width:375,height:667},{width:430,height:932},
   {width:768,height:800},{width:1024,height:768},{width:1280,height:720},
-  {width:1366,height:768},{width:1440,height:650},{width:1728,height:864},
+  {width:1366,height:768},{width:1440,height:650},{width:1647,height:864},{width:1728,height:864},
   {width:1920,height:1080}
 ];
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-8';
+  const expectedVersion='site.css?v=20261129-9';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -87,8 +87,16 @@ try {
         if(route.cls==='page-features'){
           assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
           const cta=await page.locator('.capabilities-cta').boundingBox();
+          const contentBox=await page.locator('.page-features .capabilities>.container').boundingBox();
+          const cards=await page.locator('.capability-grid').boundingBox();
+          assert.ok(contentBox&&cards,context+' container/cards ausentes');
+          const maxWidth=Math.min(1360,width-((width<=380)?28:(width<=700)?34:52));
+          assert.ok(contentBox.width<=maxWidth+2,context+' conteudo expandido lateralmente '+contentBox.width);
+          assert.ok(contentBox.x>=Math.max(12,(width-1360)/2)-3,context+' margem esquerda ausente '+contentBox.x);
+          assert.ok(Math.abs((width-(contentBox.x+contentBox.width))-contentBox.x)<=3,context+' conteudo nao centralizado');
+          assert.ok(cards.x>=contentBox.x-2&&cards.x+cards.width<=contentBox.x+contentBox.width+2,context+' cards fora do container');
           assert.ok(cta&&cta.width>0,context+' faixa de apresentação ausente');
-          if(width>=1280&&height>=800){
+          if(width>=1280&&height>=720){
             assert.ok(cta.y+cta.height<=height+8,context+' faixa final ultrapassa a altura visível');
             assert.ok(height-(cta.y+cta.height)<115,context+' sobra excessiva abaixo do conteúdo');
           }
