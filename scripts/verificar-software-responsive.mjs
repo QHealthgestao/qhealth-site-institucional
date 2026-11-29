@@ -7,6 +7,7 @@ const routes=[
   {path:'/software/',cls:'page-home',expected:'A qualidade acontece quando',current:'Visão geral'},
   {path:'/software/funcionalidades/',cls:'page-features',expected:'Ferramentas para conectar',current:'Funcionalidades'},
   {path:'/software/como-funciona/',cls:'page-how',expected:'Uma notificação não deve terminar',current:'Como funciona'},
+  {path:'/software/como-funciona/tela-real/',cls:'page-how-real',expected:'Informação organizada para apoiar',current:'Como funciona'},
   {path:'/software/diferenciais/',cls:'page-differences',expected:'O sistema deve acompanhar o trabalho',current:'Diferenciais'},
   {path:'/software/apresentacao/',cls:'page-contact',expected:'Solicitar apresentação',current:'Solicitar apresentação'}
 ];
@@ -20,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-6';
+  const expectedVersion='site.css?v=20261129-7';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -49,6 +50,8 @@ try {
           const section=main?.querySelector('section');
           const r=section?.getBoundingClientRect();
           const header=document.querySelector('.menu a[aria-current="page"]');
+          const brand=document.querySelector('.topbar .brand');
+          const institutional=document.querySelector('.topbar .menu-institutional');
           const bad=[];
           for(const selector of ['.brand','.hero-copy','.hero-visual','.value-strip-inner',
              '.capability-feature','.section-heading','.flow-layout','.proof-layout',
@@ -64,6 +67,8 @@ try {
             width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
             headerBottom:h.bottom,sectionTop:r?.top??-999,
             current:header?.textContent?.trim()||null,
+            brandTarget:brand?.getAttribute('href'),
+            institutionalMenuPresent:Boolean(institutional),
             bodyClass:document.body.className,
             bad,mainText:main?.textContent||'',
             sectionIds:[...main.querySelectorAll('section[id]')].map(n=>n.id)
@@ -73,11 +78,20 @@ try {
         assert.ok(state.bodyClass.includes(route.cls),context+' classe incorreta');
         assert.ok(state.mainText.includes(route.expected),context+' conteúdo errado');
         assert.equal(state.current,route.current,context+' menu ativo incorreto');
+        assert.equal(state.brandTarget,'/software/',context+' logo aponta fora da Visão geral');
+        assert.equal(state.institutionalMenuPresent,false,context+' menu institucional não removido');
         assert.ok(state.scrollWidth<=state.width+2,context+' rolagem horizontal '+(state.scrollWidth-state.width));
         assert.deepEqual(state.bad,[],context+' elementos fora da tela');
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' topo coberto pelo menu');
         if(route.cls==='page-home') assert.deepEqual(state.sectionIds,['visao-geral'],context+' seções misturadas na home');
         if(route.cls==='page-features')assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
+        if(route.cls==='page-how'){
+          assert.deepEqual(state.sectionIds,['fluxo'],context+' Como funciona dividido em múltiplas seções');
+          const journey=await page.locator('.how-journey').boundingBox();
+          const hasLink=await page.locator('a[href="/software/como-funciona/tela-real/"]').count();
+          assert.equal(hasLink,1,context+' tela real sem link');
+          if(width>=1280&&height>=700)assert.ok(journey.y+journey.height<=height+10,context+' Como funciona ultrapassa a tela');
+        }
         if(route.cls==='page-contact')assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
         if([375,1366,1728].includes(width)){
           await page.screenshot({path:'test-evidence/software/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
@@ -91,6 +105,7 @@ try {
         assert.equal(await toggle.getAttribute('aria-expanded'),'true','Menu não abre '+width);
         await page.locator('.menu a[href="/software/como-funciona/"]').click();
         await page.waitForURL('**/software/como-funciona/');
+        assert.equal(await page.locator('.topbar .brand').getAttribute('href'),'/software/','Logo do Software deve voltar à Visão geral');
         assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'false','Menu não fecha '+width);
         console.log('OK',width,'navegação móvel entre páginas');
       }

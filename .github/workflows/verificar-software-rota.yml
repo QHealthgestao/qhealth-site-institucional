@@ -37,6 +37,8 @@ jobs:
           }
           check_file "/software/" /tmp/qs-home.html 200
           grep -q 'page-home' /tmp/qs-home.html
+          grep -q 'class="brand" href="/software/"' /tmp/qs-home.html
+          ! grep -q 'class="menu-institutional"' /tmp/qs-home.html
           grep -q 'A qualidade acontece quando' /tmp/qs-home.html
           grep -q 'href="/software/funcionalidades/"' /tmp/qs-home.html
 
@@ -47,6 +49,11 @@ jobs:
           check_file "/software/como-funciona/" /tmp/qs-how.html 200
           grep -q 'page-how' /tmp/qs-how.html
           grep -q 'Uma notificação não deve terminar' /tmp/qs-how.html
+          grep -q 'how-journey' /tmp/qs-how.html
+          grep -q 'href="/software/como-funciona/tela-real/"' /tmp/qs-how.html
+          ! grep -q 'class="section section-intro"' /tmp/qs-how.html
+          check_file "/software/como-funciona/tela-real/" /tmp/qs-real.html 200
+          grep -q 'qhealth-notificacoes.png' /tmp/qs-real.html
 
           check_file "/software/diferenciais/" /tmp/qs-diff.html 200
           grep -q 'page-differences' /tmp/qs-diff.html
@@ -56,8 +63,9 @@ jobs:
           grep -q 'page-contact' /tmp/qs-contact.html
           grep -q 'software-contact-form' /tmp/qs-contact.html
 
-          check_file "/software/site.css?v=20261129-6" /tmp/qs-css 200
+          check_file "/software/site.css?v=20261129-7" /tmp/qs-css 200
           grep -q '.software-page' /tmp/qs-css
+          grep -q '.how-journey' /tmp/qs-css
           check_file "/software/site.js?v=20261129-2" /tmp/qs-js 200
           grep -q 'legacyRoutes' /tmp/qs-js
           grep -q 'software-contact-form' /tmp/qs-js
