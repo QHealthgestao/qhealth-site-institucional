@@ -87,6 +87,18 @@ jobs:
           check_file "/software/apresentacao/" /tmp/qs-contact.html 200
           grep -q 'page-contact' /tmp/qs-contact.html
           grep -q 'software-contact-form' /tmp/qs-contact.html
+          # Confirmar publicação das opções alinhadas aos 16 módulos do Software.
+          for attempt in $(seq 1 30); do
+            if grep -q 'Demonstração geral do QHealth Software' /tmp/qs-contact.html &&
+               grep -q 'Central de Pendências' /tmp/qs-contact.html; then break; fi
+            echo "Aguardando nova lista de módulos no formulário — tentativa $attempt"
+            sleep 5
+            check_file "/software/apresentacao/?versao_modulos=$attempt" /tmp/qs-contact.html 200
+          done
+          grep -q 'Demonstração geral do QHealth Software' /tmp/qs-contact.html
+          grep -q 'Gestão de Riscos Assistenciais' /tmp/qs-contact.html
+          grep -q 'Central de Pendências' /tmp/qs-contact.html
+          ! grep -q 'option value="Qualidade e melhoria contínua"' /tmp/qs-contact.html
           for attempt in $(seq 1 30); do
             if grep -q 'site.css?v=20261129-15' /tmp/qs-contact.html; then break; fi
             echo "Aguardando formulário ajustado no domínio — tentativa $attempt"

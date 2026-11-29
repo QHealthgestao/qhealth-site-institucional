@@ -59,6 +59,17 @@ try {
     await new Promise(resolve=>setTimeout(resolve,3000));
   }
   assert.ok(contactLive,'A nova versão de apresentação ainda não apareceu no domínio oficial');
+  let optionsLive=false;
+  for(let attempt=1;attempt<=36;attempt++){
+    try{
+      const r=await fetch(BASE+'/software/apresentacao/?modulos='+attempt,{cache:'no-store'});
+      const html=r.ok?await r.text():'';
+      optionsLive=html.includes('Demonstração geral do QHealth Software')&&html.includes('Central de Pendências');
+      if(optionsLive){console.log('Lista de interesses do QHealth Software publicada');break;}
+    }catch(error){console.log('Conferindo lista de módulos:',String(error.message||error));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(optionsLive,'As opções novas do formulário ainda não estão publicadas');
 
   for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
@@ -178,6 +189,21 @@ try {
         }
         if(route.cls==='page-contact'){
           assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
+          const options=await page.locator('#software-contact-form select[name="interesse"] option').allTextContents();
+          const expectedSoftwareModules=[
+            'Não Conformidades e Ações Corretivas','Indicadores e Análise Crítica',
+            'Auditorias e Evidências','Ferramentas da Qualidade',
+            'Gestão de Riscos Assistenciais','Notificações e Incidentes',
+            'Investigação e Planos de Ação','Experiência do Paciente',
+            'Documentos, POPs e Protocolos','Comissões e Comitês',
+            'Acordos e Responsabilidades','Acreditação e Requisitos',
+            'Treinamentos e Educação Permanente','Gestão Estratégica',
+            'Processos e Fluxos','Central de Pendências'
+          ];
+          assert.equal(options.length,20,context+' número de assuntos divergente');
+          for(const label of expectedSoftwareModules)assert.ok(options.includes(label),context+' módulo ausente: '+label);
+          for(const old of ['Qualidade e melhoria contínua','Riscos e segurança do paciente','Auditorias e conformidade'])
+            assert.ok(!options.includes(old),context+' opção genérica antiga ainda presente: '+old);
           const contact=await page.evaluate(()=>{
             const header=document.querySelector('.topbar').getBoundingClientRect();
             const panel=document.querySelector('.contact-panel').getBoundingClientRect();
