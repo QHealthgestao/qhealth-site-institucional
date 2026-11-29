@@ -598,3 +598,26 @@ body,main,section{min-width:0}
  .page-differences .differentials>.container,
  .page-differences .assurance>.container{width:calc(100% - 28px)}
 }
+
+
+/* Diferenciais: manter as duas áreas claras completas na primeira dobra.
+   O rodapé institucional não deve aparecer parcialmente na base do navegador.
+   O conteúdo segue rolável em telas baixas, sem cortar qualquer informação. */
+.page-differences .software-main{
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100svh - var(--header-h));
+}
+.page-differences .software-main>.differentials{
+  flex:1 0 auto;
+  display:flex;
+  align-items:center;
+}
+.page-differences .software-main>.assurance{
+  flex:none;
+}
+@media(max-width:1180px){
+  .page-differences .software-main>.differentials{
+    display:flex;
+  }
+}

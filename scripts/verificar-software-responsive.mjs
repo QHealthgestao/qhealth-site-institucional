@@ -109,6 +109,15 @@ try {
           if(width>=1280&&height>=700)assert.ok(journey.y+journey.height<=height+10,context+' Como funciona ultrapassa a tela');
         }
         if(route.cls==='page-differences'){
+          const fold=await page.evaluate(()=>{
+            const footer=document.querySelector('.site-footer').getBoundingClientRect();
+            const main=document.querySelector('.software-main').getBoundingClientRect();
+            const assurance=document.querySelector('.page-differences .assurance').getBoundingClientRect();
+            return {footerTop:footer.top,mainBottom:main.bottom,assuranceBottom:assurance.bottom,viewport:innerHeight};
+          });
+          assert.ok(fold.footerTop>=height-2,context+' rodapé entrou na primeira dobra: '+JSON.stringify(fold));
+          assert.ok(fold.mainBottom>=height-2,context+' área principal não preenche toda a tela: '+JSON.stringify(fold));
+          assert.ok(Math.abs(fold.assuranceBottom-fold.footerTop)<=3,context+' espaço indevido entre a faixa inferior e o rodapé');
           const coords=await page.evaluate(()=>{
             const selectors=['.page-differences .differentials>.container',
               '.page-differences .differentials .section-heading',
