@@ -60,6 +60,23 @@ try{
         });
         assert.ok(state.top>=state.headerBottom-5,'Ancora #'+id+' atras do menu em '+width+'x'+height+': '+JSON.stringify(state));
       }
+      const deepLink=BASE+'/software/?utm_source=chatgpt.com#funcionalidades';
+      const deepResp=await page.goto(deepLink,{waitUntil:'domcontentloaded',timeout:30000});
+      assert.equal(deepResp.status(),200,'Deep link nao abriu '+width+'x'+height);
+      await page.evaluate(()=>document.fonts?.ready);
+      await page.waitForTimeout(150);
+      const placement=await page.evaluate(()=>{
+        const header=document.querySelector('.topbar').getBoundingClientRect();
+        const section=document.getElementById('funcionalidades').getBoundingClientRect();
+        const prior=document.querySelector('.intro-principles').getBoundingClientRect();
+        const eyebrow=document.querySelector('#funcionalidades .eyebrow').getBoundingClientRect();
+        return {headerBottom:header.bottom,sectionTop:section.top,priorBottom:prior.bottom,eyebrowTop:eyebrow.top};
+      });
+      assert.ok(placement.sectionTop>=placement.headerBottom-5&&placement.sectionTop<=placement.headerBottom+26,
+        'Anchor abre com parte anterior ou espaco excessivo em '+width+'x'+height+': '+JSON.stringify(placement));
+      assert.ok(placement.eyebrowTop>=placement.headerBottom+3&&placement.eyebrowTop<=placement.headerBottom+75,
+        'Título da seção distante do menu em '+width+'x'+height+': '+JSON.stringify(placement));
+      await inspect('Deep link #funcionalidades '+width+'x'+height);
       if(width<=1024){
         const toggle=page.locator('.menu-toggle');
         await toggle.click();
