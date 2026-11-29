@@ -87,18 +87,22 @@ jobs:
           check_file "/software/apresentacao/" /tmp/qs-contact.html 200
           grep -q 'page-contact' /tmp/qs-contact.html
           grep -q 'software-contact-form' /tmp/qs-contact.html
-          # Confirmar publicação das opções alinhadas aos 16 módulos do Software.
+          # O interesse deve ter apenas assuntos comerciais sobre o Software.
           for attempt in $(seq 1 30); do
-            if grep -q 'Demonstração geral do QHealth Software' /tmp/qs-contact.html &&
-               grep -q 'Central de Pendências' /tmp/qs-contact.html; then break; fi
-            echo "Aguardando nova lista de módulos no formulário — tentativa $attempt"
+            if grep -q 'Planos, valores e contratação' /tmp/qs-contact.html &&
+               grep -q 'Funcionalidades e recursos do Software' /tmp/qs-contact.html; then break; fi
+            echo "Aguardando novo formulário comercial — tentativa $attempt"
             sleep 5
-            check_file "/software/apresentacao/?versao_modulos=$attempt" /tmp/qs-contact.html 200
+            check_file "/software/apresentacao/?interesses=$attempt" /tmp/qs-contact.html 200
           done
-          grep -q 'Demonstração geral do QHealth Software' /tmp/qs-contact.html
-          grep -q 'Gestão de Riscos Assistenciais' /tmp/qs-contact.html
-          grep -q 'Central de Pendências' /tmp/qs-contact.html
-          ! grep -q 'option value="Qualidade e melhoria contínua"' /tmp/qs-contact.html
+          grep -q 'Apresentação do QHealth Software' /tmp/qs-contact.html
+          grep -q 'Demonstração da plataforma' /tmp/qs-contact.html
+          grep -q 'Funcionalidades e recursos do Software' /tmp/qs-contact.html
+          grep -q 'Planos, valores e contratação' /tmp/qs-contact.html
+          grep -q 'Implantação e configuração do Software' /tmp/qs-contact.html
+          grep -q 'Dúvidas comerciais sobre o Software' /tmp/qs-contact.html
+          ! grep -q '<optgroup' /tmp/qs-contact.html
+          ! grep -q '<option value="Gestão de Riscos Assistenciais"' /tmp/qs-contact.html
           for attempt in $(seq 1 30); do
             if grep -q 'site.css?v=20261129-16' /tmp/qs-contact.html; then break; fi
             echo "Aguardando formulário ajustado no domínio — tentativa $attempt"

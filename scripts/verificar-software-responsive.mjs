@@ -64,7 +64,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?modulos='+attempt,{cache:'no-store'});
       const html=r.ok?await r.text():'';
-      optionsLive=html.includes('Demonstração geral do QHealth Software')&&html.includes('Central de Pendências');
+      optionsLive=html.includes('Planos, valores e contratação')&&html.includes('Funcionalidades e recursos do Software')&&!html.includes('<optgroup');
       if(optionsLive){console.log('Lista de interesses do QHealth Software publicada');break;}
     }catch(error){console.log('Conferindo lista de módulos:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -196,20 +196,18 @@ try {
           assert.equal(feedback.text,'',context+' aviso técnico ainda aparece por padrão');
           assert.equal(feedback.display,'none',context+' espaço vazio do aviso técnico continua visível');
           const options=await page.locator('#software-contact-form select[name="interesse"] option').allTextContents();
-          const expectedSoftwareModules=[
-            'Não Conformidades e Ações Corretivas','Indicadores e Análise Crítica',
-            'Auditorias e Evidências','Ferramentas da Qualidade',
-            'Gestão de Riscos Assistenciais','Notificações e Incidentes',
-            'Investigação e Planos de Ação','Experiência do Paciente',
-            'Documentos, POPs e Protocolos','Comissões e Comitês',
-            'Acordos e Responsabilidades','Acreditação e Requisitos',
-            'Treinamentos e Educação Permanente','Gestão Estratégica',
-            'Processos e Fluxos','Central de Pendências'
+          const commercialTopics=[
+            'Selecione o assunto',
+            'Apresentação do QHealth Software',
+            'Demonstração da plataforma',
+            'Funcionalidades e recursos do Software',
+            'Planos, valores e contratação',
+            'Implantação e configuração do Software',
+            'Dúvidas comerciais sobre o Software'
           ];
-          assert.equal(options.length,20,context+' número de assuntos divergente');
-          for(const label of expectedSoftwareModules)assert.ok(options.includes(label),context+' módulo ausente: '+label);
-          for(const old of ['Qualidade e melhoria contínua','Riscos e segurança do paciente','Auditorias e conformidade'])
-            assert.ok(!options.includes(old),context+' opção genérica antiga ainda presente: '+old);
+          assert.deepEqual(options,commercialTopics,context+' opções comerciais do Software divergentes');
+          assert.equal(await page.locator('#software-contact-form select[name="interesse"] optgroup').count(),0,
+            context+' não deve haver grupos nem listas de módulos');
           const contact=await page.evaluate(()=>{
             const header=document.querySelector('.topbar').getBoundingClientRect();
             const panel=document.querySelector('.contact-panel').getBoundingClientRect();
