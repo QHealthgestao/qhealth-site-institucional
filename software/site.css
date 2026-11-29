@@ -516,3 +516,19 @@ body,main,section{min-width:0}
 @media(max-width:380px){
   .page-features .capabilities>.container{width:calc(100% - 28px)}
 }
+
+
+/* Monitores altos: distribuir espaço adicional entre as duas fileiras de
+   cartões, mantendo as margens laterais e o fechamento comercial visível. */
+@media(min-width:1181px) and (min-height:950px){
+  .page-features .capabilities{
+    min-height:calc(100svh - var(--header-h) - 65px);
+  }
+  .page-features .capabilities>.container{
+    min-height:calc(100svh - var(--header-h) - 118px);
+  }
+  .page-features .capability-grid{
+    flex:1;
+    grid-template-rows:repeat(2,minmax(180px,1fr));
+  }
+}

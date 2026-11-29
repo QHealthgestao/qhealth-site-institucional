@@ -63,7 +63,7 @@ jobs:
           grep -q 'page-contact' /tmp/qs-contact.html
           grep -q 'software-contact-form' /tmp/qs-contact.html
 
-          check_file "/software/site.css?v=20261129-9" /tmp/qs-css 200
+          check_file "/software/site.css?v=20261129-10" /tmp/qs-css 200
           grep -q '.software-page' /tmp/qs-css
           grep -q '.how-journey' /tmp/qs-css
           check_file "/software/site.js?v=20261129-2" /tmp/qs-js 200
