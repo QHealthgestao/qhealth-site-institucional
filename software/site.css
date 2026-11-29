@@ -239,6 +239,100 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
  .footer-grid{grid-template-columns:1fr;gap:21px}
  .footer-right{align-items:flex-start}.footer-right small{text-align:left}
 }
+
+/* Funcionalidades: enquadramento integral e alinhamento conforme layout aprovado.
+   Regra isolada desta seção: não afeta as demais páginas ou seções. */
+.capabilities{
+  scroll-margin-top:84px;
+  min-height:calc(100svh - 84px);
+  display:flex;
+  align-items:center;
+  padding:clamp(18px,2.5svh,26px) 0;
+}
+.capabilities .section-heading.split{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  max-width:none;
+  margin:0 0 29px;
+}
+.capabilities .section-heading .section-title{
+  max-width:none;
+  margin:17px 0 0;
+  font-size:clamp(35px,3.05vw,50px);
+  line-height:1.11;
+}
+.capabilities .section-heading.split .section-lead{
+  margin:0;
+  max-width:1050px;
+  font-size:15px;
+  line-height:1.46;
+}
+.capabilities .capability-grid{
+  gap:13px;
+  align-items:stretch;
+}
+.capabilities .capability-feature{
+  min-height:211px;
+  height:auto;
+  padding:19px 20px;
+  display:flex;
+  flex-direction:column;
+}
+.capabilities .capability-feature h3{
+  max-width:none;
+  font-size:clamp(17px,1.14vw,19px);
+  line-height:1.24;
+  letter-spacing:-.05em;
+  margin:10px 0 7px;
+}
+.capabilities .capability-feature>p{
+  max-width:none;
+  line-height:1.5;
+}
+.capabilities .module-list{
+  margin-top:auto;
+  padding-top:11px;
+  row-gap:7px;
+}
+.capabilities .capability-note{
+  margin:9px 0 0;
+  line-height:1.5;
+}
+@media(min-width:1300px){
+  .capabilities .section-heading .section-title{white-space:nowrap}
+}
+@media(min-width:1500px){
+  .capabilities .capability-feature h3{white-space:nowrap}
+}
+@media(max-width:1299px){
+  .capabilities .section-heading .section-title{
+    white-space:normal;
+    font-size:clamp(32px,3.3vw,43px);
+  }
+}
+@media(max-width:1050px){
+  .capabilities{
+    min-height:auto;
+    display:block;
+    padding:clamp(36px,5vw,60px) 0;
+  }
+  .capabilities .section-heading.split{margin-bottom:22px;gap:10px}
+  .capabilities .capability-feature{min-height:0}
+  .capabilities .capability-feature h3{white-space:normal}
+}
+@media(max-width:700px){
+  .capabilities{scroll-margin-top:73px;padding:34px 0 40px}
+  .capabilities .section-heading .section-title{
+    font-size:clamp(31px,7.9vw,42px);
+    margin-top:13px;
+  }
+  .capabilities .section-heading.split .section-lead{font-size:14px}
+  .capabilities .capability-feature{padding:19px}
+  .capabilities .capability-feature h3{font-size:20px}
+  .capabilities .module-list{margin-top:14px;padding-top:12px}
+}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
