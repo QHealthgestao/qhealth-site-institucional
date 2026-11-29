@@ -781,3 +781,6 @@ body,main,section{min-width:0}
   }
   .page-contact .contact-panel{padding:16px}
 }
+
+/* Feedback de envio aparece somente quando houver uma mensagem real. */
+.page-contact .form-feedback:empty{display:none}

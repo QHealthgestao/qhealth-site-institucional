@@ -53,7 +53,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=20261129-15')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=20261129-16')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -189,6 +189,12 @@ try {
         }
         if(route.cls==='page-contact'){
           assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
+          const feedback=await page.locator('#form-feedback').evaluate(el=>({
+            text:el.textContent.trim(),
+            display:getComputedStyle(el).display
+          }));
+          assert.equal(feedback.text,'',context+' aviso técnico ainda aparece por padrão');
+          assert.equal(feedback.display,'none',context+' espaço vazio do aviso técnico continua visível');
           const options=await page.locator('#software-contact-form select[name="interesse"] option').allTextContents();
           const expectedSoftwareModules=[
             'Não Conformidades e Ações Corretivas','Indicadores e Análise Crítica',
