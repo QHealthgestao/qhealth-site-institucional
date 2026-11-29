@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-13';
+  const expectedVersion='site.css?v=20261129-17';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -42,7 +42,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/como-funciona/?v='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      howLive=markup.includes('site.css?v=20261129-14')&&markup.includes('class="how-journey"');
+      howLive=markup.includes('site.css?v=20261129-17')&&markup.includes('class="how-journey"');
       if(howLive){console.log('Como funciona atualizado no domínio');break;}
     }catch(error){console.log('Conferindo a rota Como funciona:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -53,7 +53,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=20261129-16')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=20261129-17')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -114,6 +114,20 @@ try {
         assert.ok(state.mainText.includes(route.expected),context+' conteúdo errado');
         assert.equal(state.current,route.current,context+' menu ativo incorreto');
         assert.equal(state.brandTarget,'/software/',context+' logo aponta fora da Visão geral');
+        const logoStyle=await page.locator('.topbar .brand-product').evaluate(el=>{
+          const style=getComputedStyle(el);
+          const bounds=el.getBoundingClientRect();
+          return {text:el.textContent.trim(),fontSize:parseFloat(style.fontSize),
+            gradient:style.backgroundImage,clip:style.backgroundClip,
+            left:bounds.left,right:bounds.right};
+        });
+        assert.equal(logoStyle.text,'SOFTWARE',context+' nome da marca alterado');
+        assert.ok(logoStyle.gradient.includes('linear-gradient'),context+' falta degradê da marca HEALTH');
+        assert.ok(logoStyle.clip.includes('text'),context+' degradê não aplicado às letras');
+        const minLogoSize=width>1230?25:width>700?19:width>380?14:11;
+        assert.ok(logoStyle.fontSize>=minLogoSize,context+' SOFTWARE pequeno demais no cabeçalho: '+logoStyle.fontSize);
+        assert.ok(logoStyle.left>=0&&logoStyle.right<=width+1,context+' SOFTWARE fora da tela');
+
         assert.equal(state.institutionalMenuPresent,false,context+' menu institucional não removido');
         assert.ok(state.scrollWidth<=state.width+2,context+' rolagem horizontal '+(state.scrollWidth-state.width));
         assert.deepEqual(state.bad,[],context+' elementos fora da tela');

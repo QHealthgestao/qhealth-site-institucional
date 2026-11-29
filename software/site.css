@@ -784,3 +784,37 @@ body,main,section{min-width:0}
 
 /* Feedback de envio aparece somente quando houver uma mensagem real. */
 .page-contact .form-feedback:empty{display:none}
+
+
+/* Identidade QHealth Software: mesma linguagem cromática do lettering HEALTH.
+   O logotipo original permanece intocado; o complemento SOFTWARE é tipográfico
+   e responsivo em todas as seis páginas do site. */
+.software-page .topbar .brand-product{
+  display:inline-block;
+  flex:none;
+  white-space:nowrap;
+  color:#4bd9b8;
+  font-family:Manrope,Arial,sans-serif;
+  font-size:26px;
+  font-weight:850;
+  line-height:1;
+  letter-spacing:-.055em;
+}
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .software-page .topbar .brand-product{
+    background-image:linear-gradient(105deg,#24c0e2 0%,#23d4ba 38%,#44e276 76%,#83da37 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+}
+@media(max-width:1230px){
+  .software-page .topbar .brand-product{font-size:20px}
+}
+@media(max-width:700px){
+  .software-page .topbar .brand-product{font-size:15px;letter-spacing:-.045em}
+}
+@media(max-width:380px){
+  .software-page .topbar .brand-product{font-size:12px;letter-spacing:-.04em}
+}
