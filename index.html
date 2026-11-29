@@ -293,6 +293,7 @@
   dialog .contact-consent{display:flex;align-items:flex-start;gap:9px;margin:15px 0 0;font-size:11px;line-height:1.55;color:#48636c;font-weight:500}
   dialog .contact-consent input{width:16px;height:16px;margin:1px 0 0;flex:none;accent-color:#0c987a}
   dialog .modal-note{font-size:11px;color:#53747c;background:#eff7f6;padding:11px 13px;border-radius:9px;line-height:1.6;margin:13px 0}
+  dialog .modal-note:empty{display:none}
   dialog .modal-note[data-state="success"]{background:#eaf8f1;color:#096d58}
   dialog .modal-note[data-state="error"]{background:#fff1ed;color:#963d26}
   dialog .modal-note[data-state="pending"]{background:#fff8e7;color:#785516}
@@ -587,7 +588,7 @@
       <div class="field"><label for="contact-message">Como podemos ajudar? <span class="required-sign">*</span></label><textarea id="contact-message" name="mensagem" required minlength="12" maxlength="2500" rows="4" placeholder="Conte brevemente o que sua instituição procura."></textarea></div>
       <div class="contact-honey" aria-hidden="true"><label for="contact-check">Não preencha este campo</label><input id="contact-check" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
       <label class="contact-consent" for="contact-consent"><input id="contact-consent" type="checkbox" required><span>Concordo com o uso dos meus dados para responder a esta solicitação. Eles serão transmitidos ao serviço de envio de formulários FormSubmit. Não inclua dados identificáveis de pacientes ou informações clínicas sensíveis.</span></label>
-      <div class="modal-note" role="status" aria-live="polite" id="form-status" data-state="neutral">Os dados serão enviados diretamente ao setor escolhido. É necessária uma ativação inicial de cada endereço destinatário antes da entrega de mensagens.</div>
+      <div class="modal-note" role="status" aria-live="polite" id="form-status" data-state="neutral"></div>
       <button class="btn btn-primary contact-submit" type="submit" id="contact-submit">Enviar mensagem <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </form>
   </dialog>
