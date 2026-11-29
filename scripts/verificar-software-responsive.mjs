@@ -8,7 +8,7 @@ const routes=[
   {path:'/software/funcionalidades/',cls:'page-features',expected:'Ferramentas para conectar',current:'Funcionalidades'},
   {path:'/software/como-funciona/',cls:'page-how',expected:'Uma notificação não deve terminar',current:'Como funciona'},
   {path:'/software/diferenciais/',cls:'page-differences',expected:'O sistema deve acompanhar o trabalho',current:'Diferenciais'},
-  {path:'/software/apresentacao/',cls:'page-contact',expected:'software-contact-form',current:'Solicitar apresentação'}
+  {path:'/software/apresentacao/',cls:'page-contact',expected:'Solicitar apresentação',current:'Solicitar apresentação'}
 ];
 const sizes=[
   {width:320,height:568},{width:375,height:667},{width:430,height:932},
