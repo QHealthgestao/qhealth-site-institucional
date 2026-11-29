@@ -11,7 +11,7 @@ const routes=[
 ];
 const widths=[
   [320,568],[375,667],[430,932],[768,800],[1024,768],
-  [1280,720],[1366,768],[1440,650],[1647,864],[1728,864],[1920,1080]
+  [1280,720],[1366,768],[1440,650],[1647,790],[1647,864],[1728,864],[1920,1080]
 ];
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/consultoria',{recursive:true});
@@ -91,6 +91,22 @@ try{
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' conteudo sob o menu');
         assert.ok(state.footerTop>=height-2,context+' rodape cortado na primeira tela');
         assert.equal(await page.locator(route.selector).count(),route.items,context+' elementos ausentes');
+        if(route.cls==='consulting-services'){
+          const cta=await page.locator('.consult-bottom-cta').boundingBox();
+          assert.ok(cta,context+' faixa final não renderizada');
+          const fullyVisible=cta.y+cta.height<=height-6;
+          const entirelyBelow=cta.y>=height-1;
+          assert.ok(fullyVisible||entirelyBelow,
+            context+' faixa de proposta cortada na primeira tela: '+JSON.stringify({
+              y:cta.y,height:cta.height,viewport:height
+            }));
+          if(width===1647&&height===790){
+            assert.ok(fullyVisible,context+' faixa de proposta precisa aparecer inteira no monitor do print');
+          }
+          const grid=await page.locator('.consult-service-grid').boundingBox();
+          assert.ok(grid&&grid.x>=0&&grid.x+grid.width<=width+2,
+            context+' cartões ultrapassam as margens');
+        }
         if(route.cls==='consulting-contact'){
           assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulario ausente');
           assert.equal(await page.locator('#consultoria-contact-form select[name="interesse"] optgroup').count(),0,

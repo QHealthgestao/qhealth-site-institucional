@@ -56,6 +56,9 @@ jobs:
           grep -q 'consult-contact-email' /tmp/consult-contact
           check "/consultoria/site.css?v=20261129-1" /tmp/consult-css 200
           grep -q '.consult-hero-grid' /tmp/consult-css
+          check "/consultoria/site.css?v=20261129-2" /tmp/consult-services-css 200
+          grep -q 'Consultoria / Serviços' /tmp/consult-services-css
+          grep -q 'site.css?v=20261129-2' /tmp/consult-services
           check "/consultoria/site.js?v=20261129-1" /tmp/consult-js 200
           grep -q 'consultoria-contact-form' /tmp/consult-js
           check "/" /tmp/consult-institutional 200
