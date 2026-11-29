@@ -140,6 +140,23 @@ jobs:
           check_file "/qhealth-notificacoes.png" /tmp/qs-notificacoes 200
           check_file "/qhealth-logo-oficial.webp" /tmp/qs-logo 200
           check_file "/" /tmp/qs-institucional.html 200
-          grep -q 'href="software/"' /tmp/qs-institucional.html
+          # Conferir após o deploy: as abas abrem as apresentações internas.
+          for attempt in $(seq 1 30); do
+            if grep -q '<a href="#software">Software</a>' /tmp/qs-institucional.html &&
+               grep -q '<a href="#software">Explorar o Software' /tmp/qs-institucional.html; then break; fi
+            echo "Aguardando menu institucional atualizado — tentativa $attempt"
+            sleep 5
+            check_file "/?pagina=software-apresentacao-$attempt" /tmp/qs-institucional.html 200
+          done
+          grep -q '<a href="#software">Software</a>' /tmp/qs-institucional.html
+          grep -q '<a href="#consultoria">Consultoria</a>' /tmp/qs-institucional.html
+          grep -q '<a href="#academia">Academia</a>' /tmp/qs-institucional.html
+          grep -q '<a href="#software">Explorar o Software' /tmp/qs-institucional.html
+          grep -q 'class="section software-section" id="software"' /tmp/qs-institucional.html
+          grep -q 'class="qh-service qh-consultoria" id="consultoria"' /tmp/qs-institucional.html
+          grep -q 'class="qh-service qh-academia" id="academia"' /tmp/qs-institucional.html
+          grep -q 'href="software/">Conhecer o QHealth Software' /tmp/qs-institucional.html
+          grep -q 'href="#contato" data-qh-interest="QHealth Consultoria"' /tmp/qs-institucional.html
+          grep -q 'href="https://qhealth.com.br/academia/"' /tmp/qs-institucional.html
           check_file "/academia/" /tmp/qs-academia.html 200
           echo "SUCESSO: cinco páginas QHealth Software, imagens, scripts, estilo e sites existentes acessíveis."
