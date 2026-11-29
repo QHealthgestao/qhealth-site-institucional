@@ -1,0 +1,52 @@
+name: QHealth Software - validar página oficial
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - software/**
+      - index.html
+      - .github/workflows/verificar-software-rota.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Conferir publicação no domínio oficial
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://qhealth.com.br"
+          check_file() {
+            local path="$1" target="$2" expected="$3"
+            local code=""
+            for attempt in $(seq 1 18); do
+              code=$(curl --retry 2 --retry-delay 2 -sSL --max-time 15 -o "$target" -w '%{http_code}' "$BASE$path" || true)
+              if [[ "$code" == "$expected" ]]; then return 0; fi
+              echo "$path HTTP $code — tentativa $attempt"
+              sleep 5
+            done
+            echo "FALHA HTTP $code na rota $path"
+            head -c 500 "$target" || true
+            return 1
+          }
+          check_file "/software/" "/tmp/qhealth-software-home" 200
+          grep -q "A qualidade acontece quando" /tmp/qhealth-software-home
+          grep -q 'software-contact-form' /tmp/qhealth-software-home
+          grep -q '../qhealth-gestao-riscos.png' /tmp/qhealth-software-home
+          check_file "/software/site.css?v=20261128-1" "/tmp/qhealth-software-css" 200
+          grep -q 'hero-layout' /tmp/qhealth-software-css
+          check_file "/software/site.js?v=20261128-1" "/tmp/qhealth-software-js" 200
+          grep -q 'software-contact-form' /tmp/qhealth-software-js
+          check_file "/qhealth-gestao-riscos.png" "/tmp/qhealth-riscos" 200
+          check_file "/qhealth-notificacoes.png" "/tmp/qhealth-notificacoes" 200
+          check_file "/qhealth-logo-oficial.webp" "/tmp/qhealth-logo" 200
+          check_file "/" "/tmp/qhealth-institucional" 200
+          grep -q 'href="software/"' /tmp/qhealth-institucional
+          check_file "/academia/" "/tmp/qhealth-academia" 200
+          echo "SUCESSO — Software, página principal, imagens, estilos, scripts e Academia respondendo no domínio."
