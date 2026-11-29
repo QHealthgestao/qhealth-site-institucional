@@ -621,3 +621,18 @@ body,main,section{min-width:0}
     display:flex;
   }
 }
+
+
+/* Funcionalidades — reservar toda a primeira tela para o conteúdo claro.
+   O rodapé escuro só começa abaixo da borda inferior da janela, sem
+   mexer nas larguras e margens dos cartões já aprovados. */
+.page-features .software-main{
+  min-height:calc(100svh - var(--header-h));
+  display:flex;
+  flex-direction:column;
+}
+.page-features .software-main>.capabilities{
+  flex:1 0 auto;
+  min-height:0;
+  display:block;
+}

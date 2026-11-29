@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-10';
+  const expectedVersion='site.css?v=20261129-13';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -85,6 +85,15 @@ try {
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' topo coberto pelo menu');
         if(route.cls==='page-home') assert.deepEqual(state.sectionIds,['visao-geral'],context+' seções misturadas na home');
         if(route.cls==='page-features'){
+          const fold=await page.evaluate(()=>{
+            const footer=document.querySelector('.site-footer').getBoundingClientRect();
+            const main=document.querySelector('.software-main').getBoundingClientRect();
+            const content=document.querySelector('.capabilities').getBoundingClientRect();
+            return {footerTop:footer.top,mainBottom:main.bottom,contentBottom:content.bottom,viewport:innerHeight};
+          });
+          assert.ok(fold.footerTop>=height-2,context+' rodapé escuro aparecendo cortado: '+JSON.stringify(fold));
+          assert.ok(fold.mainBottom>=height-2,context+' área branca não preenche a tela: '+JSON.stringify(fold));
+          assert.ok(Math.abs(fold.contentBottom-fold.footerTop)<=3,context+' espaço imprevisto antes do rodapé');
           assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
           const cta=await page.locator('.capabilities-cta').boundingBox();
           const contentBox=await page.locator('.page-features .capabilities>.container').boundingBox();
