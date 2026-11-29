@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {chromium} from 'playwright';
+const BASE='https://qhealth.com.br';
+const routes=[
+  {url:'/consultoria/',cls:'consulting-home',title:'Qualidade se constrói',active:'Visão geral',items:4,selector:'.consult-overview-steps li'},
+  {url:'/consultoria/servicos/',cls:'consulting-services',title:'Soluções para fortalecer',active:'Serviços',items:6,selector:'.consult-service-card'},
+  {url:'/consultoria/como-funciona/',cls:'consulting-method',title:'Um caminho estruturado',active:'Como funciona',items:4,selector:'.consult-method-steps li'},
+  {url:'/consultoria/diferenciais/',cls:'consulting-differences',title:'Mais do que recomendações',active:'Diferenciais',items:3,selector:'.consult-diff-grid article'},
+  {url:'/consultoria/proposta/',cls:'consulting-contact',title:'Toda melhoria começa',active:'Solicitar proposta',items:6,selector:'#consultoria-contact-form select[name="interesse"] option:not([value=""])'}
+];
+const widths=[
+  [320,568],[375,667],[430,932],[768,800],[1024,768],
+  [1280,720],[1366,768],[1440,650],[1647,864],[1728,864],[1920,1080]
+];
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+await mkdir('test-evidence/consultoria',{recursive:true});
+let failed=false;
+try{
+  let ready=false;
+  for(let n=1;n<=48;n++){
+    try{
+      const [home,styles,script,sub]=await Promise.all([
+        fetch(BASE+'/consultoria/?validacao='+n,{cache:'no-store'}),
+        fetch(BASE+'/consultoria/site.css?v=20261129-1',{cache:'no-store'}),
+        fetch(BASE+'/consultoria/site.js?v=20261129-1',{cache:'no-store'}),
+        fetch(BASE+'/consultoria/proposta/?validacao='+n,{cache:'no-store'})
+      ]);
+      const [h,c,j,p]=await Promise.all([home.text(),styles.text(),script.text(),sub.text()]);
+      ready=home.ok&&styles.ok&&script.ok&&sub.ok
+        &&h.includes('consulting-home')
+        &&h.includes('/consultoria/site.css?v=20261129-1')
+        &&c.includes('consult-hero-grid')
+        &&j.includes('consultoria-contact-form')
+        &&p.includes('consulting-contact');
+      if(ready){console.log('Site Consultoria publicado e arquivos confirmados');break;}
+    }catch(e){console.log('Conferindo publicacao:',String(e.message||e));}
+    await new Promise(res=>setTimeout(res,3000));
+  }
+  assert.ok(ready,'Novo site Consultoria ainda nao esta publicado com CSS/JS no dominio oficial');
+  for(const [width,height] of widths){
+    const page=await browser.newPage({
+      viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',
+      isMobile:width<=430,hasTouch:width<=430
+    });
+    try{
+      for(const route of routes){
+        const response=await page.goto(BASE+route.url,{waitUntil:'domcontentloaded',timeout:30000});
+        assert.equal(response.status(),200,'HTTP em '+route.url);
+        await page.evaluate(()=>document.fonts?.ready);
+        const state=await page.evaluate(()=>{
+          const topbar=document.querySelector('.topbar').getBoundingClientRect();
+          const main=document.querySelector('.consult-main').getBoundingClientRect();
+          const footer=document.querySelector('.site-footer').getBoundingClientRect();
+          const section=document.querySelector('.consult-main section').getBoundingClientRect();
+          const elems=['.topbar .brand','.topbar .brand-product','.consult-main>.consult-hero>.container',
+            '.consult-main>.consult-light-section>.container',
+            '.consult-main>.consult-dark-section>.container',
+            '.consult-overview','.consult-service-grid','.consult-service-card',
+            '.consult-method-steps','.consult-diff-grid','.consult-assurance',
+            '.consult-form-panel','.site-footer .footer-grid'];
+          const overflow=[];
+          for(const selector of elems)for(const el of document.querySelectorAll(selector)){
+            const st=getComputedStyle(el);
+            if(st.display==='none'||st.visibility==='hidden')continue;
+            const r=el.getBoundingClientRect();
+            if(r.width>0&&(r.left< -2||r.right>innerWidth+2))overflow.push({selector,left:r.left,right:r.right});
+          }
+          return {
+            width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+            bodyClass:document.body.className,headerBottom:topbar.bottom,
+            mainTop:main.top,mainBottom:main.bottom,footerTop:footer.top,
+            sectionTop:section.top,sectionBottom:section.bottom,
+            brandHref:document.querySelector('.topbar .brand').getAttribute('href'),
+            brandName:document.querySelector('.topbar .brand-product').textContent.trim(),
+            active:document.querySelector('.menu [aria-current="page"]')?.textContent?.trim(),
+            footerYearCount:document.querySelectorAll('#footer-year').length,
+            overflow
+          };
+        });
+        const context=route.url+' '+width+'x'+height;
+        assert.ok(state.bodyClass.includes(route.cls),context+' classe da pagina errada');
+        assert.equal(await page.locator('main h1').count(),1,context+' deve haver um h1 unico');
+        assert.ok((await page.locator('main h1').textContent()).includes(route.title),context+' titulo ausente');
+        assert.equal(state.active,route.active,context+' destaque do menu errado');
+        assert.equal(state.brandHref,'/consultoria/',context+' logo nao retorna a visao geral');
+        assert.equal(state.brandName,'CONSULTORIA',context+' marca errada');
+        assert.equal(state.footerYearCount,1,context+' ano duplicado');
+        assert.equal(state.overflow.length,0,context+' elemento fora da largura: '+JSON.stringify(state.overflow));
+        assert.ok(state.scrollWidth<=width+2,context+' rolagem horizontal');
+        assert.ok(state.sectionTop>=state.headerBottom-3,context+' conteudo sob o menu');
+        assert.ok(state.footerTop>=height-2,context+' rodape cortado na primeira tela');
+        assert.equal(await page.locator(route.selector).count(),route.items,context+' elementos ausentes');
+        if(route.cls==='consulting-contact'){
+          assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulario ausente');
+          assert.equal(await page.locator('#consultoria-contact-form select[name="interesse"] optgroup').count(),0,
+            context+' formulario com lista longa indevida');
+          assert.equal(await page.locator('#form-feedback').textContent(),'',
+            context+' aviso tecnico aparece sem envio');
+          const btn=page.locator('#consultoria-contact-form button[type="submit"]');
+          assert.ok(await btn.isEnabled(),context+' envio bloqueado inicialmente');
+          if(width>=1280&&height>=800){
+            const r=await btn.boundingBox();
+            assert.ok(r.y+r.height<=height-4,context+' botao de proposta fora da primeira tela');
+          }
+        }
+        if([375,1647].includes(width)){
+          await page.screenshot({path:'test-evidence/consultoria/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
+        }
+        console.log('OK',context,'sem corte horizontal e com rodape fora da primeira dobra');
+      }
+      if(width<=1024){
+        await page.goto(BASE+'/consultoria/',{waitUntil:'domcontentloaded'});
+        const toggle=page.locator('.menu-toggle');
+        await toggle.click();
+        assert.equal(await toggle.getAttribute('aria-expanded'),'true','Menu móvel não abre '+width);
+        await page.locator('.menu a[href="/consultoria/servicos/"]').click();
+        await page.waitForURL('**/consultoria/servicos/');
+        assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'false','Menu móvel não fecha '+width);
+        console.log('OK menu móvel '+width);
+      }
+    }catch(err){
+      failed=true;console.error('FALHA '+width+'x'+height+' '+err.message);
+      await page.screenshot({path:'test-evidence/consultoria/erro-'+width+'x'+height+'.png',fullPage:true}).catch(()=>{});
+    }finally{await page.close();}
+  }
+  for(const p of ['/','/software/','/academia/']){
+    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+    try{
+      const response=await page.goto(BASE+p,{waitUntil:'domcontentloaded',timeout:30000});
+      assert.equal(response.status(),200,p+' indisponivel');
+      const size=await page.evaluate(()=>({w:innerWidth,s:document.documentElement.scrollWidth}));
+      assert.ok(size.s<=size.w+2,p+' largura incorreta');
+      if(p==='/'){
+        const cta=page.locator('#consultoria .qh-service-cta');
+        assert.equal(await cta.getAttribute('href'),'/consultoria/','Botão institucional não abre o site novo');
+        assert.ok((await cta.textContent()).includes('Conhecer a QHealth Consultoria'));
+      }
+      console.log('OK integridade',p);
+    }catch(err){failed=true;console.error('FALHA integridade '+p,err.message);}
+    finally{await page.close();}
+  }
+}finally{await browser.close();}
+if(failed)process.exitCode=1;

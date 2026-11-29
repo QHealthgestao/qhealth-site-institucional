@@ -1,0 +1,94 @@
+name: QHealth Consultoria - publicar e validar site oficial
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - consultoria/**
+      - index.html
+      - scripts/verificar-consultoria-responsive.mjs
+      - .github/workflows/verificar-consultoria.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  conferir-publicacao:
+    name: Conferir rotas públicas da Consultoria
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - name: Validar cinco páginas, materiais e apresentação institucional
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://qhealth.com.br"
+          check() {
+            local route="$1" dest="$2" expect="$3" code=""
+            for attempt in $(seq 1 40); do
+              code=$(curl -sSL --max-time 18 -o "$dest" -w '%{http_code}' "$BASE$route" || true)
+              if [[ "$code" == "$expect" ]]; then return 0; fi
+              echo "$route HTTP $code — tentativa $attempt"
+              sleep 4
+            done
+            echo "FALHA HTTP $code: $route"
+            return 1
+          }
+          for attempt in $(seq 1 40); do
+            check "/consultoria/?v=$attempt" /tmp/consult-home 200
+            if grep -q 'consulting-home' /tmp/consult-home; then break; fi
+            echo "Esperando novas paginas Consultoria — $attempt"
+            sleep 4
+          done
+          grep -q 'consulting-home' /tmp/consult-home
+          grep -q 'Qualidade se constrói' /tmp/consult-home
+          check "/consultoria/servicos/" /tmp/consult-services 200
+          grep -q 'consulting-services' /tmp/consult-services
+          grep -q 'Gestão de riscos e NSP' /tmp/consult-services
+          check "/consultoria/como-funciona/" /tmp/consult-method 200
+          grep -q 'consulting-method' /tmp/consult-method
+          check "/consultoria/diferenciais/" /tmp/consult-differences 200
+          grep -q 'consulting-differences' /tmp/consult-differences
+          check "/consultoria/proposta/" /tmp/consult-contact 200
+          grep -q 'consulting-contact' /tmp/consult-contact
+          grep -q 'id="consultoria-contact-form"' /tmp/consult-contact
+          grep -q 'consultoria@qhealth.com.br' /tmp/consult-contact
+          check "/consultoria/site.css?v=20261129-1" /tmp/consult-css 200
+          grep -q '.consult-hero-grid' /tmp/consult-css
+          check "/consultoria/site.js?v=20261129-1" /tmp/consult-js 200
+          grep -q 'consultoria-contact-form' /tmp/consult-js
+          check "/" /tmp/consult-institutional 200
+          for attempt in $(seq 1 30); do
+            if grep -q 'href="/consultoria/">Conhecer a QHealth Consultoria' /tmp/consult-institutional; then break; fi
+            echo "Aguardando integração institucional — $attempt"
+            sleep 4
+            check "/?consultoria=$attempt" /tmp/consult-institutional 200
+          done
+          grep -q 'href="/consultoria/">Conhecer a QHealth Consultoria' /tmp/consult-institutional
+          check "/software/" /tmp/consult-software 200
+          check "/academia/" /tmp/consult-academia 200
+          echo "SUCESSO: Consultoria publicada, cinco páginas, identidade e integração preservadas."
+
+  testar-responsividade:
+    name: Validar em 11 resoluções com navegador
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador
+        run: |
+          npm install --no-save playwright@1.58.0
+          npx playwright install --with-deps chromium
+      - name: Testar as páginas em celular tablet e desktop
+        run: node scripts/verificar-consultoria-responsive.mjs
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qhealth-consultoria-evidencias
+          path: test-evidence/consultoria
+          if-no-files-found: ignore

@@ -53,3 +53,15 @@ As seções comerciais foram distribuídas em páginas reais e independentes par
 - `/software/apresentacao/`: formulário comercial.
 
 As antigas URLs com `#funcionalidades`, `#fluxo`, `#diferenciais` e `#contato` são encaminhadas no navegador às respectivas páginas. Os arquivos de imagem, estilos, scripts e links institucionais usam caminhos absolutos para funcionar em qualquer profundidade. A navegação e os cinco endereços devem passar nos testes com dez larguras de tela.
+
+## QHealth Consultoria — site próprio (29/11/2026)
+
+A página institucional `/#consultoria` permanece apenas como apresentação da frente Consultoria e encaminha ao novo site por meio do botão **Conhecer a QHealth Consultoria**. O site independente mantém o padrão visual da marca, sem alterar a operação do Software ou da Academia.
+
+- `/consultoria/`: visão geral, proposta de valor e jornada de quatro etapas.
+- `/consultoria/servicos/`: seis frentes de atuação em qualidade, segurança do paciente, processos, auditorias, acreditação e indicadores.
+- `/consultoria/como-funciona/`: diagnóstico, planejamento, implementação e acompanhamento.
+- `/consultoria/diferenciais/`: abordagem contextualizada, construção com equipes e evidências.
+- `/consultoria/proposta/`: formulário comercial com seis opções, direcionado a `consultoria@qhealth.com.br` pelo FormSubmit.
+
+O formulário informa o resultado confirmado pelo serviço e não promete entrega quando o destinatário ainda precisar de ativação. Não armazenar dados de pacientes nem inserir informações de saúde. O CSS e o JS são independentes em `consultoria/`. A workflow `verificar-consultoria.yml` confere o domínio real e usa testes de navegador em 11 resoluções.

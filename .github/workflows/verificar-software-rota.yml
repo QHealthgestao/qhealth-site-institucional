@@ -156,7 +156,7 @@ jobs:
           grep -q 'class="qh-service qh-consultoria" id="consultoria"' /tmp/qs-institucional.html
           grep -q 'class="qh-service qh-academia" id="academia"' /tmp/qs-institucional.html
           grep -q 'href="software/">Conhecer o QHealth Software' /tmp/qs-institucional.html
-          grep -q 'href="#contato" data-qh-interest="QHealth Consultoria"' /tmp/qs-institucional.html
+          grep -q 'href="/consultoria/">Conhecer a QHealth Consultoria' /tmp/qs-institucional.html
           grep -q 'href="https://qhealth.com.br/academia/"' /tmp/qs-institucional.html
           check_file "/academia/" /tmp/qs-academia.html 200
           echo "SUCESSO: cinco páginas QHealth Software, imagens, scripts, estilo e sites existentes acessíveis."
