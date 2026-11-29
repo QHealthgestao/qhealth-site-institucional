@@ -318,3 +318,36 @@ body,main,section{min-width:0}
  html{scroll-behavior:auto}
  *,*:before,*:after{transition:none!important;animation:none!important}
 }
+/* QHealth Software: rotas independentes por assunto; sem seções do menu misturadas. */
+.software-page{min-height:100svh;display:flex;flex-direction:column}
+.software-page>.topbar{flex:none}
+.software-page>.software-main{flex:1 0 auto;min-width:0}
+.software-page>.site-footer{flex:none}
+.menu a[aria-current="page"]:not(.btn){color:#6de8c3}
+.menu a[aria-current="page"].btn{box-shadow:0 0 0 2px rgba(206,255,239,.44),0 12px 30px rgba(31,199,159,.2)}
+.software-page .software-main>section[id]{scroll-margin-top:calc(var(--header-h) + 5px)}
+.page-home .hero{min-height:calc(100svh - var(--header-h) - var(--strip-h))}
+.page-features .capabilities{min-height:calc(100svh - var(--header-h));display:block;padding:clamp(26px,4svh,52px) 0}
+.page-features .section-heading.split{gap:12px}
+.page-features .capabilities .section-heading{margin-bottom:clamp(18px,3svh,30px)}
+.page-features .capabilities .section-heading .section-title{margin-top:12px}
+.page-how .section-intro{padding:clamp(35px,5vw,80px) 0}
+.page-how .flow-section{padding:clamp(46px,6vw,90px) 0}
+.page-how .product-proof{padding:clamp(50px,6vw,90px) 0}
+.page-differences .differentials{min-height:calc(100svh - var(--header-h) - 150px);display:flex;align-items:center}
+.page-differences .differentials>.container{width:min(1360px,calc(100% - 52px))}
+.page-contact .contact-section{min-height:calc(100svh - var(--header-h));display:flex;align-items:center}
+.page-contact .contact-section>.container{width:min(1360px,calc(100% - 52px))}
+@media(max-width:1180px){
+ .page-features .capabilities{min-height:0;padding:clamp(30px,5vw,55px) 0}
+ .page-differences .differentials{min-height:0;display:block}
+ .page-contact .contact-section{min-height:0;display:block}
+}
+@media(max-width:700px){
+ .page-home .hero{min-height:0}
+ .page-features .capabilities{padding:32px 0 42px}
+ .page-differences .differentials>.container,
+ .page-contact .contact-section>.container{width:calc(100% - 34px)}
+ .page-how .section-intro,.page-how .flow-section,.page-how .product-proof{padding:46px 0}
+ .page-contact .contact-section{padding:46px 0}
+}

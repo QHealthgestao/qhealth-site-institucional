@@ -41,3 +41,15 @@ O formulário estático prepara um e-mail para `danielfernando@qhealth.com.br`. 
 - Usa as capturas reais existentes `qhealth-gestao-riscos.png` e `qhealth-notificacoes.png`.
 - Formulário comercial utiliza FormSubmit, conforme o site institucional; a ativação do endereço de destino é um requisito externo e falhas não são apresentadas como entregas concluídas.
 - Conferir navegação móvel, formulário, imagens, arquivos estáticos e integridade do domínio institucional após publicar.
+
+## Navegação separada por página — QHealth Software (novembro/2026)
+
+As seções comerciais foram distribuídas em páginas reais e independentes para evitar sobreposição de conteúdos nas âncoras da antiga página única:
+
+- `/software/`: visão geral, imagem real da plataforma e faixa de valor.
+- `/software/funcionalidades/`: módulos e áreas funcionais.
+- `/software/como-funciona/`: metodologia, jornada da notificação à melhoria e exemplo de tela real.
+- `/software/diferenciais/`: diferenciais e requisitos de acesso.
+- `/software/apresentacao/`: formulário comercial.
+
+As antigas URLs com `#funcionalidades`, `#fluxo`, `#diferenciais` e `#contato` são encaminhadas no navegador às respectivas páginas. Os arquivos de imagem, estilos, scripts e links institucionais usam caminhos absolutos para funcionar em qualquer profundidade. A navegação e os cinco endereços devem passar nos testes com dez larguras de tela.

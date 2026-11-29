@@ -1,4 +1,18 @@
 (() => {
+  // Enderecos antigos da pagina unica continuam abrindo a pagina certa.
+  const legacyRoutes=Object.freeze({
+    '#visao-geral':'/software/',
+    '#funcionalidades':'/software/funcionalidades/',
+    '#fluxo':'/software/como-funciona/',
+    '#diferenciais':'/software/diferenciais/',
+    '#contato':'/software/apresentacao/'
+  });
+  if((location.pathname==='/software/'||location.pathname==='/software/index.html')
+    && Object.hasOwn(legacyRoutes,location.hash)){
+    const next=legacyRoutes[location.hash];
+    if(next!==location.pathname)location.replace(next+location.search);
+  }
+
   const year = document.getElementById('footer-year');
   if (year) year.textContent = String(new Date().getFullYear());
   const menu = document.getElementById('site-menu');
