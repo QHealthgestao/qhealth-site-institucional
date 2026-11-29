@@ -23,7 +23,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          set -x
           BASE="https://qhealth.com.br"
           check() {
             local route="$1" dest="$2" expect="$3" code=""
@@ -54,7 +53,7 @@ jobs:
           check "/consultoria/proposta/" /tmp/consult-contact 200
           grep -q 'consulting-contact' /tmp/consult-contact
           grep -q 'id="consultoria-contact-form"' /tmp/consult-contact
-          grep -q 'consultoria@qhealth.com.br' /tmp/consult-contact
+          grep -q 'consult-contact-email' /tmp/consult-contact
           check "/consultoria/site.css?v=20261129-1" /tmp/consult-css 200
           grep -q '.consult-hero-grid' /tmp/consult-css
           check "/consultoria/site.js?v=20261129-1" /tmp/consult-js 200
