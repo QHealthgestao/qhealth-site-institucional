@@ -39,6 +39,15 @@ jobs:
           grep -q 'page-home' /tmp/qs-home.html
           grep -q 'class="brand" href="/software/"' /tmp/qs-home.html
           grep -q '<span class="brand-product">SOFTWARE</span>' /tmp/qs-home.html
+          # Aguardar o Cloudflare disponibilizar o rodapé novo antes de verificá-lo.
+          for attempt in $(seq 1 30); do
+            if grep -q 'site.css?v=20261129-18' /tmp/qs-home.html &&
+               grep -q 'class="footer-copyright"' /tmp/qs-home.html; then break; fi
+            echo "Aguardando rodapé atualizado no site oficial — tentativa $attempt"
+            sleep 5
+            check_file "/software/?rodape=$attempt" /tmp/qs-home.html 200
+          done
+          grep -q 'site.css?v=20261129-18' /tmp/qs-home.html
           grep -q 'class="footer-copyright"' /tmp/qs-home.html
           ! grep -q '<span>Gestão inteligente. Saúde mais segura.</span>' /tmp/qs-home.html
           grep -q 'https://www.linkedin.com/company/qhealthgestao' /tmp/qs-home.html
