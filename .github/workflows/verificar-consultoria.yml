@@ -56,9 +56,17 @@ jobs:
           grep -q 'consult-contact-email' /tmp/consult-contact
           check "/consultoria/site.css?v=20261129-1" /tmp/consult-css 200
           grep -q '.consult-hero-grid' /tmp/consult-css
+          # Cloudflare pode atualizar o HTML após este workflow iniciar.
+          # Aguardar o HTML apontar ao CSS publicado antes de validá-lo.
+          for attempt in $(seq 1 36); do
+            if grep -q 'site.css?v=20261129-2' /tmp/consult-services; then break; fi
+            echo "Aguardando Serviços atualizado no domínio — tentativa $attempt"
+            sleep 4
+            check "/consultoria/servicos/?versao=$attempt" /tmp/consult-services 200
+          done
+          grep -q 'site.css?v=20261129-2' /tmp/consult-services
           check "/consultoria/site.css?v=20261129-2" /tmp/consult-services-css 200
           grep -q 'Consultoria / Serviços' /tmp/consult-services-css
-          grep -q 'site.css?v=20261129-2' /tmp/consult-services
           check "/consultoria/site.js?v=20261129-1" /tmp/consult-js 200
           grep -q 'consultoria-contact-form' /tmp/consult-js
           check "/" /tmp/consult-institutional 200
