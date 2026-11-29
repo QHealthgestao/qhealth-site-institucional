@@ -58,6 +58,14 @@ jobs:
           grep -q 'page-how' /tmp/qs-how.html
           grep -q 'Uma notificação não deve terminar' /tmp/qs-how.html
           grep -q 'how-journey' /tmp/qs-how.html
+          # Esperar a nova versão publicada de Como funciona antes de conferir.
+          for attempt in $(seq 1 30); do
+            if grep -q 'site.css?v=20261129-14' /tmp/qs-how.html; then break; fi
+            echo "Conferindo publicação de Como funciona — tentativa $attempt"
+            sleep 5
+            check_file "/software/como-funciona/?v=$attempt" /tmp/qs-how.html 200
+          done
+          grep -q 'site.css?v=20261129-14' /tmp/qs-how.html
           grep -q 'href="/software/como-funciona/tela-real/"' /tmp/qs-how.html
           ! grep -q 'class="section section-intro"' /tmp/qs-how.html
           check_file "/software/como-funciona/tela-real/" /tmp/qs-real.html 200

@@ -35,6 +35,19 @@ try {
     await new Promise(resolve=>setTimeout(resolve,3000));
   }
   assert.ok(live,'A versão publicada das páginas independentes ainda não apareceu');
+  // A página Como funciona usa a versão atualizada do CSS,
+  // independentemente da versão que a página Funcionalidades mantém.
+  let howLive=false;
+  for(let attempt=1;attempt<=36;attempt++){
+    try{
+      const r=await fetch(BASE+'/software/como-funciona/?v='+attempt,{cache:'no-store'});
+      const markup=r.ok?await r.text():'';
+      howLive=markup.includes('site.css?v=20261129-14')&&markup.includes('class="how-journey"');
+      if(howLive){console.log('Como funciona atualizado no domínio');break;}
+    }catch(error){console.log('Conferindo a rota Como funciona:',String(error.message||error));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(howLive,'A nova versão de Como funciona ainda não apareceu no domínio oficial');
 
   for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
@@ -111,6 +124,15 @@ try {
           }
         }
         if(route.cls==='page-how'){
+          const fold=await page.evaluate(()=>{
+            const footer=document.querySelector('.site-footer').getBoundingClientRect();
+            const main=document.querySelector('.software-main').getBoundingClientRect();
+            const section=document.querySelector('.how-journey').getBoundingClientRect();
+            return {footerTop:footer.top,mainBottom:main.bottom,sectionBottom:section.bottom,viewport:innerHeight};
+          });
+          assert.ok(fold.footerTop>=height-2,context+' rodapé cortado na primeira tela: '+JSON.stringify(fold));
+          assert.ok(fold.mainBottom>=height-2,context+' área principal não ocupa a primeira tela: '+JSON.stringify(fold));
+          assert.ok(Math.abs(fold.sectionBottom-fold.footerTop)<=3,context+' diferença entre a seção e o rodapé');
           assert.deepEqual(state.sectionIds,['fluxo'],context+' Como funciona dividido em múltiplas seções');
           const journey=await page.locator('.how-journey').boundingBox();
           const hasLink=await page.locator('a[href="/software/como-funciona/tela-real/"]').count();

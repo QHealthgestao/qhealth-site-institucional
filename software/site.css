@@ -636,3 +636,19 @@ body,main,section{min-width:0}
   min-height:0;
   display:block;
 }
+
+
+/* Como funciona: a primeira tela contém só o fluxo de melhoria aprovado.
+   O rodapé continua disponível pela rolagem, mas nunca aparece parcialmente
+   na parte inferior da primeira dobra, inclusive em monitores baixos. */
+.page-how .software-main{
+  min-height:calc(100svh - var(--header-h));
+  display:flex;
+  flex-direction:column;
+}
+.page-how .software-main>.how-journey{
+  min-height:0;
+  flex:1 0 auto;
+  display:flex;
+  align-items:center;
+}
