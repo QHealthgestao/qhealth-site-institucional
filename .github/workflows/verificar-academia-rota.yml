@@ -1,0 +1,44 @@
+name: Verificar endereço oficial da QHealth Academia
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conferir rota, arquivos e API sem modificar dados
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://qhealth.com.br"
+          get_ok() {
+            local path="$1" file="$2" expected="$3"
+            local status=""
+            for attempt in $(seq 1 12); do
+              status=$(curl -sSL --max-time 18 -o "$file" -w '%{http_code}' "$BASE$path" || true)
+              if [[ "$status" == "$expected" ]]; then return 0; fi
+              echo "$path: status $status; nova tentativa $attempt"
+              sleep 5
+            done
+            echo "FALHA $path (HTTP $status)"
+            head -c 400 "$file" || true
+            return 1
+          }
+          get_ok "/academia/" /tmp/academia-home.html 200
+          grep -qi 'QHealth Academia' /tmp/academia-home.html
+          get_ok "/academia/src/app.js" /tmp/academia-app.js 200
+          grep -q 'function how' /tmp/academia-app.js
+          get_ok "/academia/validar.html" /tmp/academia-verificar.html 200
+          grep -q 'Verificação oficial de certificados' /tmp/academia-verificar.html
+          get_ok "/api/academia/config" /tmp/academia-config.json 200
+          grep -q '"provider":"cloudflare-d1"' /tmp/academia-config.json
+          get_ok "/" /tmp/institucional.html 200
+          grep -q 'https://qhealth.com.br/academia/' /tmp/institucional.html
+          echo "SUCESSO: institucional, academia, scripts, certificados e API respondem."
