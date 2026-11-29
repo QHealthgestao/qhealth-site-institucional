@@ -23,6 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          set -x
           BASE="https://qhealth.com.br"
           check() {
             local route="$1" dest="$2" expect="$3" code=""
