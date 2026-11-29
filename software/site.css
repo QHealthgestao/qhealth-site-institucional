@@ -818,3 +818,61 @@ body,main,section{min-width:0}
 @media(max-width:380px){
   .software-page .topbar .brand-product{font-size:12px;letter-spacing:-.04em}
 }
+
+
+/* Rodapé Software com as redes oficiais do site institucional.
+   Sem slogan duplicado: copyright imediatamente abaixo do logotipo. */
+.software-page .site-footer .footer-grid{
+  grid-template-columns:minmax(0,1.13fr) minmax(0,.78fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(22px,3vw,44px);
+}
+.software-page .site-footer .footer-identity{
+  display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;
+}
+.software-page .site-footer .footer-identity img{
+  display:block;width:185px;max-width:100%;height:auto;
+}
+.software-page .site-footer .footer-copyright{
+  font-size:11px;line-height:1.6;color:#8caab1;white-space:normal;
+}
+.software-page .site-footer .footer-right{
+  display:flex;flex-direction:column;align-items:flex-end;
+  justify-content:center;gap:13px;min-width:0;
+}
+.software-page .site-footer .footer-email{font-size:12px}
+.software-page .site-footer .footer-social{
+  display:flex;flex-direction:row;justify-content:flex-end;
+  align-items:center;flex-wrap:wrap;gap:11px;
+}
+.software-page .site-footer .footer-social-link,
+.software-page .site-footer .footer-social-pending{
+  width:45px;height:45px;display:inline-flex;align-items:center;
+  justify-content:center;flex:none;border:1px solid rgba(113,218,200,.27);
+  border-radius:13px;background:rgba(255,255,255,.04);color:#c2e7e4;
+  transition:border-color .2s,color .2s,background .2s,transform .2s;
+}
+.software-page .site-footer .footer-social-link:hover{
+  border-color:#38d0b0;color:#54e1c0;
+  background:rgba(50,211,175,.12);transform:translateY(-2px);
+}
+.software-page .site-footer .footer-social-link:focus-visible{
+  outline:3px solid #2ccbac;outline-offset:3px;
+}
+.software-page .site-footer .footer-social-pending{
+  color:#7899a2;opacity:.7;cursor:default;
+}
+.software-page .site-footer .footer-social .icon{width:23px;height:23px}
+@media(max-width:1180px){
+  .software-page .site-footer .footer-grid{
+    grid-template-columns:minmax(0,1fr);gap:22px;justify-items:start;
+  }
+  .software-page .site-footer .footer-right{align-items:flex-start}
+  .software-page .site-footer .footer-social{justify-content:flex-start}
+}
+@media(max-width:700px){
+  .software-page .site-footer .footer-grid{gap:20px}
+  .software-page .site-footer .footer-social{gap:9px}
+  .software-page .site-footer .footer-social-link,
+  .software-page .site-footer .footer-social-pending{width:43px;height:43px}
+}

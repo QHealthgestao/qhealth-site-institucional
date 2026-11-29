@@ -39,6 +39,12 @@ jobs:
           grep -q 'page-home' /tmp/qs-home.html
           grep -q 'class="brand" href="/software/"' /tmp/qs-home.html
           grep -q '<span class="brand-product">SOFTWARE</span>' /tmp/qs-home.html
+          grep -q 'class="footer-copyright"' /tmp/qs-home.html
+          ! grep -q '<span>Gestão inteligente. Saúde mais segura.</span>' /tmp/qs-home.html
+          grep -q 'https://www.linkedin.com/company/qhealthgestao' /tmp/qs-home.html
+          grep -q 'https://www.instagram.com/qhealthgestao' /tmp/qs-home.html
+          grep -q 'https://www.facebook.com/qhealthgestao' /tmp/qs-home.html
+          grep -q 'class="footer-social-pending"' /tmp/qs-home.html
           ! grep -q 'class="menu-institutional"' /tmp/qs-home.html
           grep -q 'A qualidade acontece quando' /tmp/qs-home.html
           grep -q 'href="/software/funcionalidades/"' /tmp/qs-home.html
@@ -48,12 +54,12 @@ jobs:
           grep -q 'Ferramentas para conectar' /tmp/qs-features.html
           # Confirmar a versão pública antes de medir a primeira dobra.
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261129-17' /tmp/qs-features.html; then break; fi
+            if grep -q 'site.css?v=20261129-18' /tmp/qs-features.html; then break; fi
             echo "Aguardando versão atualizada de Funcionalidades — tentativa $attempt"
             sleep 5
             check_file "/software/funcionalidades/?v=$attempt" /tmp/qs-features.html 200
           done
-          grep -q 'site.css?v=20261129-17' /tmp/qs-features.html
+          grep -q 'site.css?v=20261129-18' /tmp/qs-features.html
 
           check_file "/software/como-funciona/" /tmp/qs-how.html 200
           grep -q 'page-how' /tmp/qs-how.html
@@ -61,12 +67,12 @@ jobs:
           grep -q 'how-journey' /tmp/qs-how.html
           # Esperar a nova versão publicada de Como funciona antes de conferir.
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261129-17' /tmp/qs-how.html; then break; fi
+            if grep -q 'site.css?v=20261129-18' /tmp/qs-how.html; then break; fi
             echo "Conferindo publicação de Como funciona — tentativa $attempt"
             sleep 5
             check_file "/software/como-funciona/?v=$attempt" /tmp/qs-how.html 200
           done
-          grep -q 'site.css?v=20261129-17' /tmp/qs-how.html
+          grep -q 'site.css?v=20261129-18' /tmp/qs-how.html
           grep -q 'href="/software/como-funciona/tela-real/"' /tmp/qs-how.html
           ! grep -q 'class="section section-intro"' /tmp/qs-how.html
           check_file "/software/como-funciona/tela-real/" /tmp/qs-real.html 200
@@ -78,12 +84,12 @@ jobs:
           # O deploy no Cloudflare pode ser concluído depois do início do workflow:
           # aguardar a versão nova antes de considerar a validação reprovada.
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261129-17' /tmp/qs-diff.html; then break; fi
+            if grep -q 'site.css?v=20261129-18' /tmp/qs-diff.html; then break; fi
             echo "Aguardando estilos atualizados no domínio oficial — tentativa $attempt"
             sleep 5
             check_file "/software/diferenciais/?v=$attempt" /tmp/qs-diff.html 200
           done
-          grep -q 'site.css?v=20261129-17' /tmp/qs-diff.html
+          grep -q 'site.css?v=20261129-18' /tmp/qs-diff.html
 
           check_file "/software/apresentacao/" /tmp/qs-contact.html 200
           grep -q 'page-contact' /tmp/qs-contact.html
@@ -105,16 +111,16 @@ jobs:
           ! grep -q '<optgroup' /tmp/qs-contact.html
           ! grep -q '<option value="Gestão de Riscos Assistenciais"' /tmp/qs-contact.html
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261129-17' /tmp/qs-contact.html; then break; fi
+            if grep -q 'site.css?v=20261129-18' /tmp/qs-contact.html; then break; fi
             echo "Aguardando formulário ajustado no domínio — tentativa $attempt"
             sleep 5
             check_file "/software/apresentacao/?v=$attempt" /tmp/qs-contact.html 200
           done
-          grep -q 'site.css?v=20261129-17' /tmp/qs-contact.html
+          grep -q 'site.css?v=20261129-18' /tmp/qs-contact.html
           ! grep -q 'O canal comercial pode exigir ativação' /tmp/qs-contact.html
           grep -q 'id="form-feedback" role="status" aria-live="polite"></p>' /tmp/qs-contact.html
 
-          check_file "/software/site.css?v=20261129-17" /tmp/qs-css 200
+          check_file "/software/site.css?v=20261129-18" /tmp/qs-css 200
           grep -q '.software-page' /tmp/qs-css
           grep -q 'linear-gradient(105deg,#24c0e2' /tmp/qs-css
           grep -q '.how-journey' /tmp/qs-css

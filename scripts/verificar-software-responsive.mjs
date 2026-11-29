@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-17';
+  const expectedVersion='site.css?v=20261129-18';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -42,7 +42,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/como-funciona/?v='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      howLive=markup.includes('site.css?v=20261129-17')&&markup.includes('class="how-journey"');
+      howLive=markup.includes('site.css?v=20261129-18')&&markup.includes('class="how-journey"');
       if(howLive){console.log('Como funciona atualizado no domínio');break;}
     }catch(error){console.log('Conferindo a rota Como funciona:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -53,7 +53,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=20261129-17')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=20261129-18')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -114,6 +114,39 @@ try {
         assert.ok(state.mainText.includes(route.expected),context+' conteúdo errado');
         assert.equal(state.current,route.current,context+' menu ativo incorreto');
         assert.equal(state.brandTarget,'/software/',context+' logo aponta fora da Visão geral');
+        const socialFooter=await page.evaluate(()=>{
+          const identity=document.querySelector('.site-footer .footer-identity');
+          const copyright=identity.querySelector('.footer-copyright');
+          const img=identity.querySelector('img').getBoundingClientRect();
+          const copy=copyright.getBoundingClientRect();
+          const social=document.querySelector('.site-footer .footer-social');
+          const socialRect=social.getBoundingClientRect();
+          return {
+            yearCount:document.querySelectorAll('#footer-year').length,
+            text:copyright.textContent.trim(),
+            copyrightBelowLogo:copy.top>=img.bottom-2,
+            hasDuplicateSlogan:Boolean(identity.querySelector(':scope>span')),
+            links:[...social.querySelectorAll('a.footer-social-link')].map(a=>a.href),
+            icons:[...social.querySelectorAll('svg use')].map(el=>el.getAttribute('href')),
+            whatsappPending:social.querySelectorAll('.footer-social-pending').length,
+            allVisible: socialRect.left>=0&&socialRect.right<=innerWidth+2
+          };
+        });
+        assert.equal(socialFooter.yearCount,1,context+' ano duplicado');
+        assert.ok(socialFooter.text.includes('Todos os direitos reservados'),context+' copyright não está sob a logo');
+        assert.ok(socialFooter.copyrightBelowLogo,context+' copyright acima da logo');
+        assert.equal(socialFooter.hasDuplicateSlogan,false,context+' slogan duplicado');
+        assert.deepEqual(socialFooter.links,[
+          'https://www.linkedin.com/company/qhealthgestao',
+          'https://www.instagram.com/qhealthgestao',
+          'https://www.facebook.com/qhealthgestao'
+        ],context+' links de redes não correspondem ao institucional');
+        assert.deepEqual(socialFooter.icons,[
+          '#s-social-linkedin','#s-social-instagram','#s-social-whatsapp','#s-social-facebook'
+        ],context+' ícones não correspondem aos oficiais');
+        assert.equal(socialFooter.whatsappPending,1,context+' WhatsApp sem número indevidamente clicável');
+        assert.ok(socialFooter.allVisible,context+' ícones fora da tela');
+
         const logoStyle=await page.locator('.topbar .brand-product').evaluate(el=>{
           const style=getComputedStyle(el);
           const bounds=el.getBoundingClientRect();
