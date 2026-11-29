@@ -39,7 +39,7 @@ jobs:
           grep -q "A qualidade acontece quando" /tmp/qhealth-software-home
           grep -q 'software-contact-form' /tmp/qhealth-software-home
           grep -q '../qhealth-gestao-riscos.png' /tmp/qhealth-software-home
-          check_file "/software/site.css?v=20261128-1" "/tmp/qhealth-software-css" 200
+          check_file "/software/site.css?v=20261129-2" "/tmp/qhealth-software-css" 200
           grep -q 'hero-layout' /tmp/qhealth-software-css
           check_file "/software/site.js?v=20261128-1" "/tmp/qhealth-software-js" 200
           grep -q 'software-contact-form' /tmp/qhealth-software-js
