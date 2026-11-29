@@ -58,6 +58,14 @@ jobs:
           check_file "/software/diferenciais/" /tmp/qs-diff.html 200
           grep -q 'page-differences' /tmp/qs-diff.html
           grep -q 'O sistema deve acompanhar o trabalho' /tmp/qs-diff.html
+          # O deploy no Cloudflare pode ser concluído depois do início do workflow:
+          # aguardar a versão nova antes de considerar a validação reprovada.
+          for attempt in $(seq 1 30); do
+            if grep -q 'site.css?v=20261129-11' /tmp/qs-diff.html; then break; fi
+            echo "Aguardando estilos atualizados no domínio oficial — tentativa $attempt"
+            sleep 5
+            check_file "/software/diferenciais/?v=$attempt" /tmp/qs-diff.html 200
+          done
           grep -q 'site.css?v=20261129-11' /tmp/qs-diff.html
 
           check_file "/software/apresentacao/" /tmp/qs-contact.html 200
