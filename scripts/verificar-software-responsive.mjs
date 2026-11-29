@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-7';
+  const expectedVersion='site.css?v=20261129-8';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -84,7 +84,15 @@ try {
         assert.deepEqual(state.bad,[],context+' elementos fora da tela');
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' topo coberto pelo menu');
         if(route.cls==='page-home') assert.deepEqual(state.sectionIds,['visao-geral'],context+' seções misturadas na home');
-        if(route.cls==='page-features')assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
+        if(route.cls==='page-features'){
+          assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
+          const cta=await page.locator('.capabilities-cta').boundingBox();
+          assert.ok(cta&&cta.width>0,context+' faixa de apresentação ausente');
+          if(width>=1280&&height>=800){
+            assert.ok(cta.y+cta.height<=height+8,context+' faixa final ultrapassa a altura visível');
+            assert.ok(height-(cta.y+cta.height)<115,context+' sobra excessiva abaixo do conteúdo');
+          }
+        }
         if(route.cls==='page-how'){
           assert.deepEqual(state.sectionIds,['fluxo'],context+' Como funciona dividido em múltiplas seções');
           const journey=await page.locator('.how-journey').boundingBox();
