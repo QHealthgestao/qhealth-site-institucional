@@ -48,6 +48,17 @@ try {
     await new Promise(resolve=>setTimeout(resolve,3000));
   }
   assert.ok(howLive,'A nova versão de Como funciona ainda não apareceu no domínio oficial');
+  let contactLive=false;
+  for(let attempt=1;attempt<=36;attempt++){
+    try{
+      const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
+      const markup=r.ok?await r.text():'';
+      contactLive=markup.includes('site.css?v=20261129-15')&&markup.includes('software-contact-form');
+      if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
+    }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(contactLive,'A nova versão de apresentação ainda não apareceu no domínio oficial');
 
   for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
@@ -165,7 +176,28 @@ try {
           assert.ok(reference.width<=maxWidth+2,context+' largura maior que o container');
           assert.equal(await page.locator('.differential-grid article').count(),3,context+' diferenciais alterados');
         }
-        if(route.cls==='page-contact')assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
+        if(route.cls==='page-contact'){
+          assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
+          const contact=await page.evaluate(()=>{
+            const header=document.querySelector('.topbar').getBoundingClientRect();
+            const panel=document.querySelector('.contact-panel').getBoundingClientRect();
+            const submit=document.querySelector('#software-contact-form button[type="submit"]').getBoundingClientRect();
+            const footer=document.querySelector('.site-footer').getBoundingClientRect();
+            const main=document.querySelector('.software-main').getBoundingClientRect();
+            return {headerBottom:header.bottom,panelTop:panel.top,panelBottom:panel.bottom,
+              submitBottom:submit.bottom,footerTop:footer.top,mainBottom:main.bottom,
+              viewportHeight:innerHeight};
+          });
+          assert.ok(contact.panelTop>=contact.headerBottom-2,context+' formulário sob o cabeçalho '+JSON.stringify(contact));
+          assert.ok(contact.footerTop>=height-2,context+' rodapé parcial na primeira tela '+JSON.stringify(contact));
+          if(width>=1280&&height>=720){
+            assert.ok(contact.submitBottom<=height-8,context+' botão de envio oculto abaixo da primeira tela '+JSON.stringify(contact));
+            assert.ok(contact.panelBottom<=height-5,context+' cartão de formulário cortado '+JSON.stringify(contact));
+          }
+          await page.locator('#software-contact-form button[type="submit"]').scrollIntoViewIfNeeded();
+          const button=await page.locator('#software-contact-form button[type="submit"]').boundingBox();
+          assert.ok(button&&button.y>=0&&button.y+button.height<=height+2,context+' botão inacessível por rolagem');
+        }
         if([375,1366,1728].includes(width)){
           await page.screenshot({path:'test-evidence/software/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
         }

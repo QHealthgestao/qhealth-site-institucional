@@ -652,3 +652,132 @@ body,main,section{min-width:0}
   display:flex;
   align-items:center;
 }
+
+
+/* Apresentação — primeira tela com formulário completo em monitores desktop.
+   CSS exclusivo da página: outras rotas do Software permanecem inalteradas. */
+.page-contact .software-main{
+  min-height:calc(100svh - var(--header-h));
+  display:flex;
+  flex-direction:column;
+}
+.page-contact .software-main>.contact-section{
+  flex:1 0 auto;
+  min-height:calc(100svh - var(--header-h));
+  display:flex;
+  align-items:center;
+  padding:clamp(18px,2.6svh,34px) 0;
+}
+.page-contact .contact-section>.container{
+  width:min(1360px,calc(100% - 52px));
+  margin-inline:auto;
+  min-width:0;
+}
+.page-contact .contact-layout{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(28px,3.9vw,67px);
+  align-items:center;
+}
+.page-contact .contact-copy{
+  padding-top:0;
+  min-width:0;
+}
+.page-contact .contact-copy h2{
+  font-size:clamp(2.55rem,3.5vw,3.85rem);
+  line-height:1.09;
+  margin:13px 0 17px;
+}
+.page-contact .contact-copy p{
+  font-size:clamp(14px,1.04vw,16px);
+  line-height:1.64;
+}
+.page-contact .contact-direct{
+  margin-top:23px;
+}
+.page-contact .contact-panel{
+  padding:clamp(20px,2.1vw,29px);
+  border-radius:18px;
+}
+.page-contact .contact-panel h3{
+  font-size:clamp(23px,2vw,28px);
+  line-height:1.2;
+}
+.page-contact .contact-panel>p{
+  margin-bottom:12px;
+  line-height:1.48;
+}
+.page-contact .contact-panel form{
+  gap:9px;
+}
+.page-contact .fields-two{
+  gap:9px 12px;
+}
+.page-contact .contact-panel label{
+  gap:5px;
+  line-height:1.35;
+}
+.page-contact .contact-panel input:not([type=checkbox]),
+.page-contact .contact-panel select,
+.page-contact .contact-panel textarea{
+  min-height:40px;
+  padding:9px 12px;
+}
+.page-contact .contact-panel textarea{
+  height:72px;
+  min-height:72px;
+}
+.page-contact .contact-panel .consent{
+  line-height:1.4;
+  font-size:10.5px;
+  gap:10px;
+}
+.page-contact .form-feedback{
+  font-size:10.5px;
+  line-height:1.4;
+}
+.page-contact .form-submit{
+  min-height:44px;
+  padding:12px 18px;
+}
+@media(max-width:1180px){
+  .page-contact .software-main>.contact-section{
+    display:block;
+    padding:clamp(28px,4.5vw,56px) 0;
+  }
+  .page-contact .contact-layout{
+    grid-template-columns:1fr;
+    gap:27px;
+  }
+  .page-contact .contact-copy h2{
+    max-width:800px;
+    font-size:clamp(2.55rem,5vw,3.55rem);
+  }
+  .page-contact .contact-panel{
+    max-width:850px;
+    margin-inline:auto;
+    width:100%;
+  }
+}
+@media(max-width:700px){
+  .page-contact .software-main>.contact-section{
+    padding:32px 0 42px;
+  }
+  .page-contact .contact-section>.container{
+    width:calc(100% - 34px);
+  }
+  .page-contact .contact-copy h2{
+    font-size:clamp(2.25rem,9vw,3.3rem);
+  }
+  .page-contact .contact-panel{
+    padding:19px;
+  }
+  .page-contact .fields-two{
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:380px){
+  .page-contact .contact-section>.container{
+    width:calc(100% - 28px);
+  }
+  .page-contact .contact-panel{padding:16px}
+}
