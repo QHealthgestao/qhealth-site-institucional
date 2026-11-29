@@ -62,7 +62,7 @@ jobs:
           grep -q 'Planos com responsáveis, prazos e critérios' /tmp/consult-differences
           grep -q 'Verificação dos resultados e da efetividade' /tmp/consult-differences
           check "/consultoria/site.css?v=20261129-4" /tmp/consult-diff-css 200
-          grep -q 'Diferenciais da Consultoria' /tmp/consult-diff-css
+          grep -q '.consulting-differences .consult-diff-grid article' /tmp/consult-diff-css
           check "/consultoria/proposta/" /tmp/consult-contact 200
           grep -q 'consulting-contact' /tmp/consult-contact
           grep -q 'id="consultoria-contact-form"' /tmp/consult-contact
