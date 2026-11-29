@@ -3,6 +3,13 @@ import {mkdir} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
 const BASE='https://qhealth.com.br';
+const routes=[
+  {path:'/software/',cls:'page-home',expected:'A qualidade acontece quando',current:'Visão geral'},
+  {path:'/software/funcionalidades/',cls:'page-features',expected:'Ferramentas para conectar',current:'Funcionalidades'},
+  {path:'/software/como-funciona/',cls:'page-how',expected:'Uma notificação não deve terminar',current:'Como funciona'},
+  {path:'/software/diferenciais/',cls:'page-differences',expected:'O sistema deve acompanhar o trabalho',current:'Diferenciais'},
+  {path:'/software/apresentacao/',cls:'page-contact',expected:'software-contact-form',current:'Solicitar apresentação'}
+];
 const sizes=[
   {width:320,height:568},{width:375,height:667},{width:430,height:932},
   {width:768,height:800},{width:1024,height:768},{width:1280,height:720},
@@ -12,115 +19,105 @@ const sizes=[
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
-try{
-  // Cloudflare pode publicar apos o inicio do job; conferir a versao efetiva
-  // antes de abrir capturas e verificar ancoras no dominio publico.
-  const publishedVersion='site.css?v=20261129-5';
+try {
+  const expectedVersion='site.css?v=20261129-6';
   let live=false;
-  for(let attempt=1;attempt<=48;attempt++){
+  for (let attempt=1;attempt<=48;attempt++){
     try{
-      const home=await fetch(BASE+'/software/?check_version='+attempt,{cache:'no-store'});
-      const markup=home.ok?await home.text():'';
-      const stylesheet=await fetch(BASE+'/software/'+publishedVersion,{cache:'no-store'});
-      const css=stylesheet.ok?await stylesheet.text():'';
-      live=markup.includes(publishedVersion)&&css.includes('main>section[id]{scroll-margin-top:0}');
-      if(live){console.log('Versao publica conferida:',publishedVersion);break;}
-    }catch(error){console.log('Aguardando publicacao real:',String(error.message||error));}
+      const r=await fetch(BASE+'/software/funcionalidades/?check_version='+attempt,{cache:'no-store'});
+      const html=r.ok?await r.text():'';
+      const cssResp=await fetch(BASE+'/software/'+expectedVersion,{cache:'no-store'});
+      const css=cssResp.ok?await cssResp.text():'';
+      live=html.includes('page-features')&&html.includes(expectedVersion)&&css.includes('.software-page');
+      if(live){console.log('Site novo confirmado no domínio:',expectedVersion);break;}
+    }catch(e){console.log('Verificando publicação:',String(e.message||e));}
     await new Promise(resolve=>setTimeout(resolve,3000));
   }
-  assert.ok(live,'A versao corrigida ainda nao foi disponibilizada pelo Cloudflare');
-  for (const {width,height} of sizes) {
+  assert.ok(live,'A versão publicada das páginas independentes ainda não apareceu');
+
+  for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
       reducedMotion:'reduce',isMobile:width<=430,hasTouch:width<=430});
-    try {
-      const resp=await page.goto(BASE+'/software/',{waitUntil:'domcontentloaded',timeout:30000});
-      assert.equal(resp.status(),200,'HTML nao abriu '+width+'x'+height);
-      await page.evaluate(()=>document.fonts?.ready);
-      await page.evaluate(()=>scrollTo(0,0));
-
-      const inspect=async label=>{
-        const data=await page.evaluate(()=>{
-          const sw=document.documentElement.scrollWidth;
-          const w=window.innerWidth;
-          const selectors=['.brand','.hero-copy','.hero-copy h1','.hero-visual',
-            '.value-strip-inner','.capabilities .section-heading','.capability-feature',
-            '.flow-layout','.proof-layout','.differential-grid','.assurance-layout',
-            '.contact-panel','.footer-grid'];
-          const wrong=[];
-          for(const selector of selectors){
+    try{
+      for(const route of routes){
+        const resp=await page.goto(BASE+route.path,{waitUntil:'domcontentloaded',timeout:30000});
+        assert.equal(resp.status(),200,route.path+' HTTP '+resp.status());
+        await page.evaluate(()=>document.fonts?.ready);
+        const state=await page.evaluate(()=>{
+          const h=document.querySelector('.topbar').getBoundingClientRect();
+          const main=document.querySelector('main');
+          const section=main?.querySelector('section');
+          const r=section?.getBoundingClientRect();
+          const header=document.querySelector('.menu a[aria-current="page"]');
+          const bad=[];
+          for(const selector of ['.brand','.hero-copy','.hero-visual','.value-strip-inner',
+             '.capability-feature','.section-heading','.flow-layout','.proof-layout',
+             '.differential-grid','.contact-panel','.footer-grid']){
             for(const el of document.querySelectorAll(selector)){
-              const st=getComputedStyle(el);
-              if(st.display==='none'||st.visibility==='hidden')continue;
-              const r=el.getBoundingClientRect();
-              if(r.width>0&&(r.left< -2||r.right>w+2))wrong.push({selector,left:Math.round(r.left),right:Math.round(r.right)});
+              const display=getComputedStyle(el);
+              if(display.display==='none'||display.visibility==='hidden')continue;
+              const b=el.getBoundingClientRect();
+              if(b.width>0&&(b.left< -2||b.right>innerWidth+2))bad.push({selector,left:Math.round(b.left),right:Math.round(b.right)});
             }
           }
-          return {scrollWidth:sw,viewport:w,wrong};
+          return {
+            width:innerWidth,scrollWidth:document.documentElement.scrollWidth,
+            headerBottom:h.bottom,sectionTop:r?.top??-999,
+            current:header?.textContent?.trim()||null,
+            bodyClass:document.body.className,
+            bad,mainText:main?.textContent||'',
+            sectionIds:[...main.querySelectorAll('section[id]')].map(n=>n.id)
+          };
         });
-        assert.ok(data.scrollWidth<=data.viewport+2,label+': scroll horizontal de '+(data.scrollWidth-data.viewport)+'px');
-        assert.deepEqual(data.wrong,[],label+': elementos fora da tela');
-      };
-      await inspect('Software '+width+'x'+height);
-      const top=await page.evaluate(()=>{
-        const header=document.querySelector('.topbar').getBoundingClientRect();
-        const eyebrow=document.querySelector('.hero-copy .eyebrow').getBoundingClientRect();
-        return {headerBottom:header.bottom,eyebrowTop:eyebrow.top};
-      });
-      assert.ok(top.eyebrowTop>=top.headerBottom-2,'Inicio oculto pelo cabecalho em '+width+'x'+height+': '+JSON.stringify(top));
-      for(const id of ['funcionalidades','fluxo','diferenciais','contato']){
-        await page.locator('#'+id).evaluate(el=>el.scrollIntoView());
-        await inspect('#'+id+' '+width+'x'+height);
-        const state=await page.locator('#'+id).evaluate(el=>{
-          const r=el.getBoundingClientRect(),h=document.querySelector('.topbar').getBoundingClientRect();
-          return {top:r.top,headerBottom:h.bottom};
-        });
-        assert.ok(state.top>=state.headerBottom-5,'Ancora #'+id+' atras do menu em '+width+'x'+height+': '+JSON.stringify(state));
+        const context=route.path+' '+width+'x'+height;
+        assert.ok(state.bodyClass.includes(route.cls),context+' classe incorreta');
+        assert.ok(state.mainText.includes(route.expected),context+' conteúdo errado');
+        assert.equal(state.current,route.current,context+' menu ativo incorreto');
+        assert.ok(state.scrollWidth<=state.width+2,context+' rolagem horizontal '+(state.scrollWidth-state.width));
+        assert.deepEqual(state.bad,[],context+' elementos fora da tela');
+        assert.ok(state.sectionTop>=state.headerBottom-3,context+' topo coberto pelo menu');
+        if(route.cls==='page-home') assert.deepEqual(state.sectionIds,['visao-geral'],context+' seções misturadas na home');
+        if(route.cls==='page-features')assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
+        if(route.cls==='page-contact')assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
+        if([375,1366,1728].includes(width)){
+          await page.screenshot({path:'test-evidence/software/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
+        }
+        console.log('OK',context,'sem cortes nem seções misturadas');
       }
-      const deepLink=BASE+'/software/?utm_source=chatgpt.com#funcionalidades';
-      const deepResp=await page.goto(deepLink,{waitUntil:'domcontentloaded',timeout:30000});
-      assert.equal(deepResp.status(),200,'Deep link nao abriu '+width+'x'+height);
-      await page.evaluate(()=>document.fonts?.ready);
-      await page.waitForTimeout(150);
-      const placement=await page.evaluate(()=>{
-        const header=document.querySelector('.topbar').getBoundingClientRect();
-        const section=document.getElementById('funcionalidades').getBoundingClientRect();
-        const prior=document.querySelector('.intro-principles').getBoundingClientRect();
-        const eyebrow=document.querySelector('#funcionalidades .eyebrow').getBoundingClientRect();
-        return {headerBottom:header.bottom,sectionTop:section.top,priorBottom:prior.bottom,eyebrowTop:eyebrow.top};
-      });
-      assert.ok(placement.sectionTop>=placement.headerBottom-5&&placement.sectionTop<=placement.headerBottom+26,
-        'Anchor abre com parte anterior ou espaco excessivo em '+width+'x'+height+': '+JSON.stringify(placement));
-      assert.ok(placement.eyebrowTop>=placement.headerBottom+3&&placement.eyebrowTop<=placement.headerBottom+75,
-        'Título da seção distante do menu em '+width+'x'+height+': '+JSON.stringify(placement));
-      await inspect('Deep link #funcionalidades '+width+'x'+height);
       if(width<=1024){
+        await page.goto(BASE+'/software/funcionalidades/',{waitUntil:'domcontentloaded'});
         const toggle=page.locator('.menu-toggle');
         await toggle.click();
-        assert.equal(await toggle.getAttribute('aria-expanded'),'true','Menu movel nao abriu');
-        await page.locator('.menu a[href="#funcionalidades"]').click();
-        assert.equal(await toggle.getAttribute('aria-expanded'),'false','Menu movel nao fechou');
-        await inspect('Menu '+width+'x'+height);
+        assert.equal(await toggle.getAttribute('aria-expanded'),'true','Menu não abre '+width);
+        await page.locator('.menu a[href="/software/como-funciona/"]').click();
+        await page.waitForURL('**/software/como-funciona/');
+        assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'false','Menu não fecha '+width);
+        console.log('OK',width,'navegação móvel entre páginas');
       }
-      if([375,1366,1728].includes(width)){
-        await page.evaluate(()=>scrollTo(0,0));
-        await page.screenshot({path:'test-evidence/software/'+width+'x'+height+'.png',fullPage:true});
-      }
-      console.log('OK',width,height,'sem corte/horizontal, ancora e menu');
-    }catch(error){
-      failed=true;console.error('FALHA',width,height,error.message);
+    }catch(e){
+      failed=true;
+      console.error('FALHA',width,height,e.message);
       await page.screenshot({path:'test-evidence/software/falha-'+width+'x'+height+'.png',fullPage:true}).catch(()=>{});
     }finally{await page.close();}
   }
-  for(const url of ['/','/academia/']){
-    const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+  const redirect=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});
+  try{
+    await redirect.goto(BASE+'/software/?utm_source=chatgpt.com#funcionalidades',{waitUntil:'domcontentloaded',timeout:30000});
+    await redirect.waitForURL('**/software/funcionalidades/?utm_source=chatgpt.com',{timeout:15000});
+    assert.ok(redirect.url().includes('/software/funcionalidades/'),'Link antigo não encaminhado');
+    console.log('OK link antigo #funcionalidades preservado');
+  }catch(e){failed=true;console.error('FALHA link antigo',e.message);}
+  finally{await redirect.close();}
+  for(const route of ['/','/academia/']){
+    const p=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     try{
-      const resp=await page.goto(BASE+url,{waitUntil:'domcontentloaded',timeout:30000});
-      assert.equal(resp.status(),200,url+' nao carregou');
-      const data=await page.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth}));
-      assert.ok(data.sw<=data.w+2,url+' tem rolagem horizontal de '+(data.sw-data.w)+'px');
-      console.log('OK integridade',url);
-    }catch(error){failed=true;console.error('FALHA integridade',url,error.message);}
-    finally{await page.close();}
+      const r=await p.goto(BASE+route,{waitUntil:'domcontentloaded',timeout:30000});
+      assert.equal(r.status(),200,route+' indisponível');
+      const size=await p.evaluate(()=>({w:innerWidth,sw:document.documentElement.scrollWidth}));
+      assert.ok(size.sw<=size.w+2,route+' com largura acima da tela');
+      console.log('OK integridade',route);
+    }catch(e){failed=true;console.error('FALHA integridade',route,e.message);}
+    finally{await p.close();}
   }
 }finally{await browser.close();}
 if(failed)process.exitCode=1;

@@ -1,4 +1,4 @@
-name: QHealth Software - validar página oficial
+name: QHealth Software - validar páginas oficiais
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - name: Conferir publicação no domínio oficial
+      - name: Conferir as cinco páginas publicadas no domínio oficial
         shell: bash
         run: |
           set -euo pipefail
@@ -25,28 +25,46 @@ jobs:
           check_file() {
             local path="$1" target="$2" expected="$3"
             local code=""
-            for attempt in $(seq 1 18); do
+            for attempt in $(seq 1 24); do
               code=$(curl --retry 2 --retry-delay 2 -sSL --max-time 15 -o "$target" -w '%{http_code}' "$BASE$path" || true)
               if [[ "$code" == "$expected" ]]; then return 0; fi
               echo "$path HTTP $code — tentativa $attempt"
               sleep 5
             done
-            echo "FALHA HTTP $code na rota $path"
+            echo "FALHA HTTP $code em $path"
             head -c 500 "$target" || true
             return 1
           }
-          check_file "/software/" "/tmp/qhealth-software-home" 200
-          grep -q "A qualidade acontece quando" /tmp/qhealth-software-home
-          grep -q 'software-contact-form' /tmp/qhealth-software-home
-          grep -q '../qhealth-gestao-riscos.png' /tmp/qhealth-software-home
-          check_file "/software/site.css?v=20261129-5" "/tmp/qhealth-software-css" 200
-          grep -q 'hero-layout' /tmp/qhealth-software-css
-          check_file "/software/site.js?v=20261128-1" "/tmp/qhealth-software-js" 200
-          grep -q 'software-contact-form' /tmp/qhealth-software-js
-          check_file "/qhealth-gestao-riscos.png" "/tmp/qhealth-riscos" 200
-          check_file "/qhealth-notificacoes.png" "/tmp/qhealth-notificacoes" 200
-          check_file "/qhealth-logo-oficial.webp" "/tmp/qhealth-logo" 200
-          check_file "/" "/tmp/qhealth-institucional" 200
-          grep -q 'href="software/"' /tmp/qhealth-institucional
-          check_file "/academia/" "/tmp/qhealth-academia" 200
-          echo "SUCESSO — Software, página principal, imagens, estilos, scripts e Academia respondendo no domínio."
+          check_file "/software/" /tmp/qs-home.html 200
+          grep -q 'page-home' /tmp/qs-home.html
+          grep -q 'A qualidade acontece quando' /tmp/qs-home.html
+          grep -q 'href="/software/funcionalidades/"' /tmp/qs-home.html
+
+          check_file "/software/funcionalidades/" /tmp/qs-features.html 200
+          grep -q 'page-features' /tmp/qs-features.html
+          grep -q 'Ferramentas para conectar' /tmp/qs-features.html
+
+          check_file "/software/como-funciona/" /tmp/qs-how.html 200
+          grep -q 'page-how' /tmp/qs-how.html
+          grep -q 'Uma notificação não deve terminar' /tmp/qs-how.html
+
+          check_file "/software/diferenciais/" /tmp/qs-diff.html 200
+          grep -q 'page-differences' /tmp/qs-diff.html
+          grep -q 'O sistema deve acompanhar o trabalho' /tmp/qs-diff.html
+
+          check_file "/software/apresentacao/" /tmp/qs-contact.html 200
+          grep -q 'page-contact' /tmp/qs-contact.html
+          grep -q 'software-contact-form' /tmp/qs-contact.html
+
+          check_file "/software/site.css?v=20261129-6" /tmp/qs-css 200
+          grep -q '.software-page' /tmp/qs-css
+          check_file "/software/site.js?v=20261129-2" /tmp/qs-js 200
+          grep -q 'legacyRoutes' /tmp/qs-js
+          grep -q 'software-contact-form' /tmp/qs-js
+          check_file "/qhealth-gestao-riscos.png" /tmp/qs-riscos 200
+          check_file "/qhealth-notificacoes.png" /tmp/qs-notificacoes 200
+          check_file "/qhealth-logo-oficial.webp" /tmp/qs-logo 200
+          check_file "/" /tmp/qs-institucional.html 200
+          grep -q 'href="software/"' /tmp/qs-institucional.html
+          check_file "/academia/" /tmp/qs-academia.html 200
+          echo "SUCESSO: cinco páginas QHealth Software, imagens, scripts, estilo e sites existentes acessíveis."
