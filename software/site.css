@@ -414,3 +414,88 @@ body,main,section{min-width:0}
  .page-how-real .product-proof{display:block;min-height:0;padding:36px 0}
  .page-how-real .product-proof>.container{width:calc(100% - 34px)}
 }
+
+
+/* Uso integral da página de Funcionalidades, sem comprimir conteúdo nem criar
+   alturas fixas: os cartões crescem com a tela e o fechamento ocupa a base. */
+.page-features .capabilities{
+  display:flex;
+  align-items:stretch;
+  padding:clamp(20px,2.8svh,35px) 0;
+}
+.page-features .capabilities>.container{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.page-features .capabilities .section-heading{
+  margin-bottom:clamp(16px,2.2svh,26px);
+}
+.page-features .capability-grid{
+  flex:1;
+  grid-template-rows:repeat(2,minmax(195px,1fr));
+  gap:clamp(13px,1.5svh,18px);
+}
+.page-features .capability-feature{
+  justify-content:space-between;
+  padding:clamp(19px,1.8vw,27px);
+}
+.page-features .capability-feature>p{
+  font-size:13px;
+  line-height:1.62;
+}
+.page-features .capability-feature .module-list{
+  padding-top:clamp(11px,1.5svh,17px);
+}
+.page-features .capability-note{
+  margin:clamp(9px,1.4svh,15px) 0 0;
+}
+.capabilities-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px 30px;
+  min-width:0;
+  margin-top:clamp(13px,1.7svh,20px);
+  padding:clamp(14px,1.7svh,20px) clamp(20px,2vw,30px);
+  border:1px solid rgba(31,183,163,.26);
+  border-radius:14px;
+  background:linear-gradient(110deg,#092a33,#0e3440);
+  color:white;
+}
+.capabilities-cta-copy{min-width:0}
+.capabilities-cta-copy span{
+  display:block;
+  margin-bottom:3px;
+  color:#75dcbc;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+}
+.capabilities-cta-copy p{
+  margin:0;
+  font-size:clamp(13px,1vw,15px);
+  line-height:1.45;
+  font-weight:700;
+  color:#e2f5f5;
+}
+.capabilities-cta>.btn{flex:none}
+@media(max-width:1180px){
+  .page-features .capabilities{
+    display:block;
+    min-height:0;
+    padding:clamp(26px,4vw,46px) 0;
+  }
+  .page-features .capabilities>.container{display:block}
+  .page-features .capability-grid{
+    grid-template-rows:auto;
+  }
+  .page-features .capability-feature{min-height:195px}
+}
+@media(max-width:700px){
+  .page-features .capabilities{padding:30px 0 37px}
+  .page-features .capability-feature{min-height:0;padding:20px}
+  .capabilities-cta{flex-direction:column;align-items:stretch;padding:20px;gap:13px}
+  .capabilities-cta .btn{width:100%}
+}
