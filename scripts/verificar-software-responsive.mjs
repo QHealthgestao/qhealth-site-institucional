@@ -13,6 +13,22 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try{
+  // Cloudflare pode publicar apos o inicio do job; conferir a versao efetiva
+  // antes de abrir capturas e verificar ancoras no dominio publico.
+  const publishedVersion='site.css?v=20261129-5';
+  let live=false;
+  for(let attempt=1;attempt<=48;attempt++){
+    try{
+      const home=await fetch(BASE+'/software/?check_version='+attempt,{cache:'no-store'});
+      const markup=home.ok?await home.text():'';
+      const stylesheet=await fetch(BASE+'/software/'+publishedVersion,{cache:'no-store'});
+      const css=stylesheet.ok?await stylesheet.text():'';
+      live=markup.includes(publishedVersion)&&css.includes('main>section[id]{scroll-margin-top:0}');
+      if(live){console.log('Versao publica conferida:',publishedVersion);break;}
+    }catch(error){console.log('Aguardando publicacao real:',String(error.message||error));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(live,'A versao corrigida ainda nao foi disponibilizada pelo Cloudflare');
   for (const {width,height} of sizes) {
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
       reducedMotion:'reduce',isMobile:width<=430,hasTouch:width<=430});
