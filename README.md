@@ -32,3 +32,12 @@ O formulário estático prepara um e-mail para `danielfernando@qhealth.com.br`. 
 - Não altera o projeto, o banco D1, os materiais R2 nem o login da Academia.
 - O subdomínio `academia.qhealth.com.br` permanece ativo para compatibilidade com links anteriores e certificados já emitidos.
 - O novo caminho público requer a ativação de Pages Functions na publicação do site institucional. Conferir depois do deploy `/academia/`, `/academia/validar.html`, os recursos `/academia/src/`, as APIs e o login.
+
+## QHealth Software — página institucional dedicada
+
+- Endereço: **https://qhealth.com.br/software/**.
+- Implementação em `software/` (HTML, CSS e JS), sem conexão com bancos, APIs privadas ou repositórios da aplicação QHealth Software.
+- Respeita cores, fontes e estilo da página institucional principal.
+- Usa as capturas reais existentes `qhealth-gestao-riscos.png` e `qhealth-notificacoes.png`.
+- Formulário comercial utiliza FormSubmit, conforme o site institucional; a ativação do endereço de destino é um requisito externo e falhas não são apresentadas como entregas concluídas.
+- Conferir navegação móvel, formulário, imagens, arquivos estáticos e integridade do domínio institucional após publicar.
