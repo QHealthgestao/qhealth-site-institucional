@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261129-18';
+  const expectedVersion='site.css?v=20261130-3';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
