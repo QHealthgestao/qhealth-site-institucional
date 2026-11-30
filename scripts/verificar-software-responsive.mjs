@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261130-3';
+  const expectedVersion='site.css?v=20261129-18';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -37,6 +37,19 @@ try {
   assert.ok(live,'A versão publicada das páginas independentes ainda não apareceu');
   // A página Como funciona usa a versão atualizada do CSS,
   // independentemente da versão que a página Funcionalidades mantém.
+  // A versão do CSS da página Diferenciais carrega os 17 cartões migrados.
+  let diffLive=false;
+  for(let attempt=1;attempt<=36;attempt++){
+    try{
+      const r=await fetch(BASE+'/software/diferenciais/?ver='+attempt,{cache:'no-store'});
+      const markup=r.ok?await r.text():'';
+      diffLive=markup.includes('site.css?v=20261130-4')&&
+        markup.includes('id="software-detail-grid"')&&markup.includes('Não é sobre ter mais telas');
+      if(diffLive){console.log('Diferenciais do Software atualizados');break;}
+    }catch(e){console.log('Conferindo publicação dos Diferenciais:',String(e.message||e));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(diffLive,'Os cartões antigos ainda não aparecem na rota Diferenciais do Software');
   let howLive=false;
   for(let attempt=1;attempt<=36;attempt++){
     try{
