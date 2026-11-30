@@ -115,15 +115,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .proof-highlights{margin-top:24px;border-top:1px solid #dfeaea}
 .proof-highlights>div{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #dfeaea;font-size:13px;color:#244b55;font-weight:700}
 .proof-highlights .icon{width:21px;height:21px;color:#0d9c85}
-.differentials{background:linear-gradient(130deg,#f4f9fa,#eef7f7)}
-.differentials .section-heading{margin-bottom:45px}
-.differentials .section-heading .section-lead{margin-top:15px}
-.differential-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.differential-grid article{position:relative;padding:27px 30px 30px 0;border-top:2px solid #b8d8d6}
-.diff-index{font:800 11px Manrope,Arial,sans-serif;color:#0c9681;letter-spacing:.08em}
-.differential-grid .icon{width:28px;height:28px;color:#138b81;margin:18px 0 13px;display:block}
-.differential-grid h3{margin:0 0 12px;font:800 21px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.04em}
-.differential-grid p{margin:0;color:#597481;line-height:1.69;font-size:14px;max-width:350px}
 .assurance{padding:49px 0;background:#e6f2f1;border-top:1px solid #cde1e0;border-bottom:1px solid #cde1e0}
 .assurance-layout{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:20px;align-items:center}
 .assurance-symbol{width:67px;height:67px;border:1px solid #badbd3;border-radius:13px;background:#f6fbf9;display:grid;place-items:center}
@@ -331,19 +322,15 @@ body,main,section{min-width:0}
 .page-features .section-heading.split{gap:12px}
 .page-features .capabilities .section-heading{margin-bottom:clamp(18px,3svh,30px)}
 .page-features .capabilities .section-heading .section-title{margin-top:12px}
-.page-differences .differentials{min-height:calc(100svh - var(--header-h) - 150px);display:flex;align-items:center}
-.page-differences .differentials>.container{width:min(1360px,calc(100% - 52px))}
 .page-contact .contact-section{min-height:calc(100svh - var(--header-h));display:flex;align-items:center}
 .page-contact .contact-section>.container{width:min(1360px,calc(100% - 52px))}
 @media(max-width:1180px){
  .page-features .capabilities{min-height:0;padding:clamp(30px,5vw,55px) 0}
- .page-differences .differentials{min-height:0;display:block}
  .page-contact .contact-section{min-height:0;display:block}
 }
 @media(max-width:700px){
  .page-home .hero{min-height:0}
  .page-features .capabilities{padding:32px 0 42px}
- .page-differences .differentials>.container,
  .page-contact .contact-section>.container{width:calc(100% - 34px)}
  .page-contact .contact-section{padding:46px 0}
 }
@@ -534,94 +521,22 @@ body,main,section{min-width:0}
 }
 
 
-/* Diferenciais: todas as áreas compartilham as mesmas margens e eixos. */
-.page-differences .differentials{
- display:block;min-height:0;
- padding:clamp(32px,5svh,52px) 0 clamp(34px,5.5svh,60px);
-}
-.page-differences .differentials>.container,
-.page-differences .assurance>.container{
- box-sizing:border-box;width:min(1200px,calc(100% - 52px));
- max-width:1200px;min-width:0;margin-inline:auto;
-}
-.page-differences .differentials .section-heading{
- width:100%;max-width:none;margin:0 0 clamp(29px,4svh,45px);
-}
-.page-differences .differentials .section-title{
- max-width:100%;font-size:clamp(30px,2.5vw,42px);
- line-height:1.17;letter-spacing:-.055em;margin:15px 0 12px;
- text-wrap:balance;overflow-wrap:break-word;
-}
-.page-differences .differentials .section-lead{
- max-width:1100px;margin:0;font-size:clamp(13px,1.05vw,16px);line-height:1.65;
-}
-.page-differences .differential-grid{
- width:100%;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:clamp(20px,2.15vw,34px);align-items:stretch;
-}
-.page-differences .differential-grid article{
- min-width:0;padding:clamp(19px,2.8svh,28px) 8px 10px 0;
- display:flex;flex-direction:column;align-items:flex-start;
-}
-.page-differences .differential-grid .icon{margin:clamp(14px,2svh,20px) 0 12px}
-.page-differences .differential-grid h3{margin:0 0 10px;font-size:clamp(18px,1.35vw,21px)}
-.page-differences .differential-grid p{max-width:none;margin:0;line-height:1.65}
-.page-differences .assurance{padding:clamp(29px,4.4svh,43px) 0}
-.page-differences .assurance-layout{
- display:grid;grid-template-columns:68px minmax(0,1fr) auto;
- gap:20px;align-items:center;
-}
+/* Faixa complementar da página Diferenciais, com largura alinhada aos 17 recursos. */
+.page-differences .assurance{padding:clamp(30px,4svh,46px) 0}
+.page-differences .assurance>.container{width:min(1510px,calc(100% - 64px))}
+.page-differences .assurance-layout{grid-template-columns:68px minmax(0,1fr) auto;gap:20px;align-items:center}
 .page-differences .assurance-layout>div:nth-child(2){min-width:0}
-.page-differences .assurance .text-link{justify-self:end;white-space:nowrap}
-.page-differences .assurance p{max-width:100%}
-@media(max-width:1180px){
- .page-differences .differentials{padding:clamp(28px,4svh,48px) 0}
- .page-differences .differentials .section-title{font-size:clamp(30px,3.6vw,41px)}
- .page-differences .assurance-layout{
-  grid-template-columns:65px minmax(0,1fr);gap:16px;
- }
+.page-differences .assurance .text-link{justify-self:end}
+.page-differences .software-main{min-height:calc(100svh - var(--header-h))}
+@media(max-width:850px){
+ .page-differences .assurance-layout{grid-template-columns:65px minmax(0,1fr)}
  .page-differences .assurance .text-link{grid-column:2;justify-self:start}
 }
-@media(max-width:700px){
- .page-differences .differentials>.container,
+@media(max-width:650px){
  .page-differences .assurance>.container{width:calc(100% - 34px)}
- .page-differences .differentials{padding:32px 0 38px}
- .page-differences .differentials .section-title{font-size:clamp(29px,7.9vw,38px)}
- .page-differences .differentials .section-heading{margin-bottom:27px}
- .page-differences .differential-grid{grid-template-columns:1fr;gap:14px}
- .page-differences .differential-grid article{padding:19px 0 13px}
- .page-differences .assurance{padding:28px 0}
  .page-differences .assurance-layout{grid-template-columns:1fr;gap:12px}
  .page-differences .assurance .text-link{grid-column:auto}
 }
-@media(max-width:380px){
- .page-differences .differentials>.container,
- .page-differences .assurance>.container{width:calc(100% - 28px)}
-}
-
-
-/* Diferenciais: manter as duas áreas claras completas na primeira dobra.
-   O rodapé institucional não deve aparecer parcialmente na base do navegador.
-   O conteúdo segue rolável em telas baixas, sem cortar qualquer informação. */
-.page-differences .software-main{
-  display:flex;
-  flex-direction:column;
-  min-height:calc(100svh - var(--header-h));
-}
-.page-differences .software-main>.differentials{
-  flex:1 0 auto;
-  display:flex;
-  align-items:center;
-}
-.page-differences .software-main>.assurance{
-  flex:none;
-}
-@media(max-width:1180px){
-  .page-differences .software-main>.differentials{
-    display:flex;
-  }
-}
-
 
 /* Funcionalidades — reservar toda a primeira tela para o conteúdo claro.
    O rodapé escuro só começa abaixo da borda inferior da janela, sem
@@ -877,37 +792,42 @@ body,main,section{min-width:0}
   .software-page .site-footer .footer-social-pending{width:43px;height:43px}
 }
 
-/* Diretório de recursos do Software, migrado da página institucional.
-   Escopo exclusivo da rota Funcionalidades, sem interferir em outros produtos. */
-.page-features .software-detail-section{padding:clamp(34px,4.8vw,64px) 0;background:linear-gradient(128deg,#f1f8f8,#eaf5f4)}
-.page-features .software-detail-head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.85fr);align-items:center;gap:clamp(24px,3vw,52px);margin-bottom:22px}
-.page-features .software-detail-head .section-title{font-size:clamp(30px,2.8vw,44px);margin:12px 0 0}
-.page-features .software-detail-head .section-lead{max-width:420px;line-height:1.65;font-size:14px}
-.page-features .software-detail-filters{display:flex;flex-wrap:wrap;gap:10px}
-.page-features .software-detail-filter{padding:11px 18px;border-radius:28px;border:1px solid #cde1e2;background:#fff;color:#426675;font-weight:800;font-size:12px;transition:background .2s,color .2s,border-color .2s}
-.page-features .software-detail-filter.active,.page-features .software-detail-filter:hover{background:#0b3b3e;color:#fff;border-color:#0b3b3e}
-.page-features .software-detail-count{font-size:11px;color:#58727e;margin:12px 0 17px}
-.page-features .software-detail-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
-.page-features .software-detail-card{position:relative;min-width:0;display:flex;flex-direction:column;padding:clamp(16px,1.45vw,22px);border-radius:15px;border:1px solid #d3e4e6;background:#fff;box-shadow:0 12px 28px rgba(9,58,71,.065);overflow:hidden}
-.page-features .software-detail-card[hidden]{display:none!important}
-.page-features .software-detail-card:before{content:"";height:3px;position:absolute;top:0;left:0;right:0;background:linear-gradient(95deg,#14b69a,#3dc5ca 70%,#65b5e4)}
-.page-features .software-detail-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;border:1px solid #c7e8de;background:#eaf8f4;color:#0a927d;margin-bottom:16px}
-.page-features .software-detail-icon .icon{width:24px;height:24px}
-.page-features .software-detail-card h3{margin:0 0 9px;font:800 clamp(15px,1.15vw,18px)/1.25 Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#10303c}
-.page-features .software-detail-card p{font-size:13px;line-height:1.58;color:#55717e;margin:0}
-.page-features .software-detail-tag{margin-top:auto;padding-top:20px;color:#088575;font-size:10px;line-height:1.45;text-transform:uppercase;letter-spacing:.055em;font-weight:800}
+/* Diferenciais do Software: 17 recursos originais, com filtros por área. */
+.page-differences .software-detail-section{padding:clamp(34px,4.8vw,64px) 0;background:linear-gradient(128deg,#f1f8f8,#eaf5f4)}
+.page-differences .software-detail-head{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.85fr);align-items:center;gap:clamp(24px,3vw,52px);margin-bottom:22px}
+.page-differences .software-detail-head .section-title{font-size:clamp(30px,2.8vw,44px);margin:12px 0 0}
+.page-differences .software-detail-head .section-lead{max-width:420px;line-height:1.65;font-size:14px}
+.page-differences .software-detail-filters{display:flex;flex-wrap:wrap;gap:10px}
+.page-differences .software-detail-filter{padding:11px 18px;border-radius:28px;border:1px solid #cde1e2;background:#fff;color:#426675;font-weight:800;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+.page-differences .software-detail-filter.active,.page-differences .software-detail-filter:hover{background:#0b3b3e;color:#fff;border-color:#0b3b3e}
+.page-differences .software-detail-count{font-size:11px;color:#58727e;margin:12px 0 17px}
+.page-differences .software-detail-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch}
+.page-differences .software-detail-card{position:relative;min-width:0;display:flex;flex-direction:column;padding:clamp(16px,1.45vw,22px);border-radius:15px;border:1px solid #d3e4e6;background:#fff;box-shadow:0 12px 28px rgba(9,58,71,.065);overflow:hidden}
+.page-differences .software-detail-card[hidden]{display:none!important}
+.page-differences .software-detail-card:before{content:"";height:3px;position:absolute;top:0;left:0;right:0;background:linear-gradient(95deg,#14b69a,#3dc5ca 70%,#65b5e4)}
+.page-differences .software-detail-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;border:1px solid #c7e8de;background:#eaf8f4;color:#0a927d;margin-bottom:16px}
+.page-differences .software-detail-icon .icon{width:24px;height:24px}
+.page-differences .software-detail-card h3{margin:0 0 9px;font:800 clamp(15px,1.15vw,18px)/1.25 Manrope,Arial,sans-serif;letter-spacing:-.035em;color:#10303c}
+.page-differences .software-detail-card p{font-size:13px;line-height:1.58;color:#55717e;margin:0}
+.page-differences .software-detail-tag{margin-top:auto;padding-top:20px;color:#088575;font-size:10px;line-height:1.45;text-transform:uppercase;letter-spacing:.055em;font-weight:800}
 @media(max-width:1230px){
- .page-features .software-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .page-differences .software-detail-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:900px){
- .page-features .software-detail-head{grid-template-columns:1fr;gap:9px}
- .page-features .software-detail-head .section-lead{max-width:780px}
- .page-features .software-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-differences .software-detail-head{grid-template-columns:1fr;gap:9px}
+ .page-differences .software-detail-head .section-lead{max-width:780px}
+ .page-differences .software-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
- .page-features .software-detail-section>.container{width:calc(100% - 34px)}
- .page-features .software-detail-grid{grid-template-columns:1fr}
- .page-features .software-detail-card{padding:21px}
- .page-features .software-detail-filters{gap:8px}
- .page-features .software-detail-filter{padding:10px 15px}
+ .page-differences .software-detail-section>.container{width:calc(100% - 34px)}
+ .page-differences .software-detail-grid{grid-template-columns:1fr}
+ .page-differences .software-detail-card{padding:21px}
+ .page-differences .software-detail-filters{gap:8px}
+ .page-differences .software-detail-filter{padding:10px 15px}
+}
+
+.page-differences .software-detail-section>.container{width:min(1510px,calc(100% - 64px))}
+.page-differences .software-detail-card{min-height:245px}
+@media(max-width:600px){
+ .page-differences .software-detail-card{min-height:205px}
 }

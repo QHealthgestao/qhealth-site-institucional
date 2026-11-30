@@ -90,7 +90,7 @@ try {
           const bad=[];
           for(const selector of ['.brand','.hero-copy','.hero-visual','.value-strip-inner',
              '.capability-feature','.section-heading','.flow-layout','.proof-layout',
-             '.differential-grid','.software-detail-grid','.software-detail-card','.contact-panel','.footer-grid']){
+             '.software-detail-grid','.software-detail-card','.contact-panel','.footer-grid']){
             for(const el of document.querySelectorAll(selector)){
               const display=getComputedStyle(el);
               if(display.display==='none'||display.visibility==='hidden')continue;
@@ -169,31 +169,13 @@ try {
         if(route.cls==='page-features'){
           const fold=await page.evaluate(()=>{
             const footer=document.querySelector('.site-footer').getBoundingClientRect();
-            const main=document.querySelector('.software-main').getBoundingClientRect();
             const content=document.querySelector('.capabilities').getBoundingClientRect();
-            const directory=document.querySelector('.software-detail-section').getBoundingClientRect();
-            return {footerTop:footer.top,mainBottom:main.bottom,contentBottom:content.bottom,
-              directoryTop:directory.top,directoryBottom:directory.bottom,viewport:innerHeight};
+            return {footerTop:footer.top,contentBottom:content.bottom,viewport:innerHeight};
           });
-          assert.ok(fold.footerTop>=height-2,context+' rodapé escuro aparecendo cortado: '+JSON.stringify(fold));
-          assert.ok(fold.mainBottom>=height-2,context+' área branca não preenche a tela: '+JSON.stringify(fold));
-          assert.ok(Math.abs(fold.contentBottom-fold.directoryTop)<=3,
-            context+' espaço inesperado entre apresentação geral e recursos detalhados');
-          assert.ok(Math.abs(fold.directoryBottom-fold.footerTop)<=3,
-            context+' espaço inesperado entre os recursos do Software e o rodapé');
-          assert.deepEqual(state.sectionIds,['funcionalidades','recursos-por-area'],
-            context+' estrutura de duas seções do Software alterada');
-          const resources=page.locator('.software-detail-card');
-          const tabs=page.locator('.software-detail-filter');
-          assert.equal(await resources.count(),17,context+' recursos do Software incompletos');
-          assert.equal(await tabs.count(),5,context+' filtros ausentes');
-          assert.equal(await resources.filter({visible:true}).count(),5,context+' desempenho inicial incorreto');
-          await page.locator('[data-feature-filter="governanca"]').click();
-          assert.equal(await resources.filter({visible:true}).count(),4,context+' filtro Governança incorreto');
-          await page.locator('[data-feature-filter="todos"]').click();
-          assert.equal(await resources.filter({visible:true}).count(),17,context+' filtro Todos incorreto');
-          await page.locator('[data-feature-filter="desempenho"]').click();
-          assert.equal(await resources.filter({visible:true}).count(),5,context+' retorno para Desempenho incorreto');
+          assert.ok(fold.footerTop>=height-2,context+' rodapé entrou na primeira tela');
+          assert.ok(Math.abs(fold.contentBottom-fold.footerTop)<=3,context+' espaçamento estranho entre Funcionalidades e rodapé');
+          assert.deepEqual(state.sectionIds,['funcionalidades'],context+' Funcionalidades deve ser uma única seção');
+          assert.equal(await page.locator('.software-detail-card').count(),0,context+' os cartões foram duplicados fora de Diferenciais');
           const cta=await page.locator('.capabilities-cta').boundingBox();
           const contentBox=await page.locator('.page-features .capabilities>.container').boundingBox();
           const cards=await page.locator('.capability-grid').boundingBox();
@@ -229,27 +211,30 @@ try {
           const fold=await page.evaluate(()=>{
             const footer=document.querySelector('.site-footer').getBoundingClientRect();
             const main=document.querySelector('.software-main').getBoundingClientRect();
-            const assurance=document.querySelector('.page-differences .assurance').getBoundingClientRect();
-            return {footerTop:footer.top,mainBottom:main.bottom,assuranceBottom:assurance.bottom,viewport:innerHeight};
+            const assurance=document.querySelector('.assurance').getBoundingClientRect();
+            const directory=document.querySelector('.software-detail-section').getBoundingClientRect();
+            return {footerTop:footer.top,mainBottom:main.bottom,assuranceBottom:assurance.bottom,
+              directoryBottom:directory.bottom,viewport:innerHeight};
           });
-          assert.ok(fold.footerTop>=height-2,context+' rodapé entrou na primeira dobra: '+JSON.stringify(fold));
-          assert.ok(fold.mainBottom>=height-2,context+' área principal não preenche toda a tela: '+JSON.stringify(fold));
-          assert.ok(Math.abs(fold.assuranceBottom-fold.footerTop)<=3,context+' espaço indevido entre a faixa inferior e o rodapé');
-          const coords=await page.evaluate(()=>{
-            const selectors=['.page-differences .differentials>.container',
-              '.page-differences .differentials .section-heading',
-              '.page-differences .differential-grid',
-              '.page-differences .assurance>.container'];
-            return selectors.map(s=>{const r=document.querySelector(s).getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};});
-          });
-          const reference=coords[0];
-          for(const coordinate of coords.slice(1)){
-            assert.ok(Math.abs(reference.left-coordinate.left)<=2,context+' eixo esquerdo desalinhado');
-            assert.ok(Math.abs(reference.right-coordinate.right)<=2,context+' eixo direito desalinhado');
+          assert.ok(fold.footerTop>=height-2,context+' rodapé entrou na primeira dobra');
+          assert.ok(fold.mainBottom>=height-2,context+' área principal não preenche a tela');
+          assert.ok(Math.abs(fold.directoryBottom-(await page.locator('.assurance').boundingBox()).y)<=3,
+            context+' lacuna entre recursos e faixa de acesso');
+          assert.ok(Math.abs(fold.assuranceBottom-fold.footerTop)<=3,
+            context+' espaço entre a faixa inferior e rodapé');
+          assert.deepEqual(state.sectionIds,['diferenciais'],context+' rota deve conter os diferenciais do Software');
+          const resources=page.locator('.software-detail-card');
+          assert.equal(await resources.count(),17,context+' cartões originais incompletos');
+          assert.equal(await page.locator('.software-detail-filter').count(),4,context+' filtros originais ausentes');
+          assert.equal(await resources.filter({visible:true}).count(),5,context+' filtro inicial Desempenho incorreto');
+          for(const [category,expected] of [['governanca',4],['pessoas',4],['seguranca',4],['desempenho',5]]){
+            await page.locator('[data-feature-filter="'+category+'"]').click();
+            assert.equal(await resources.filter({visible:true}).count(),expected,
+              context+' filtro '+category+' incorreto');
           }
-          const maxWidth=Math.min(1200,width-(width<=380?28:width<=700?34:52));
-          assert.ok(reference.width<=maxWidth+2,context+' largura maior que o container');
-          assert.equal(await page.locator('.differential-grid article').count(),3,context+' diferenciais alterados');
+          const directory=await page.locator('.software-detail-grid').boundingBox();
+          assert.ok(directory&&directory.x>=-2&&directory.x+directory.width<=width+2,
+            context+' grade de diferenciais fora da tela');
         }
         if(route.cls==='page-contact'){
           assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');

@@ -27,7 +27,7 @@
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click',() => setMenuOpen(false)));
   window.addEventListener('keydown',e => {if(e.key === 'Escape')setMenuOpen(false);});
 
-  // Filtros dos recursos pertencem exclusivamente à página de Funcionalidades.
+  // Filtros dos 17 recursos pertencem exclusivamente à página Diferenciais do Software.
   const featureButtons=[...document.querySelectorAll('.software-detail-filter')];
   const featureCards=[...document.querySelectorAll('.software-detail-card')];
   const featureCount=document.getElementById('software-detail-visible-count');

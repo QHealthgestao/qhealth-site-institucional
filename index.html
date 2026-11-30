@@ -101,51 +101,43 @@
   .pillar a{margin-top:auto;display:inline-flex;align-items:center;gap:9px;color:#087d70;font-size:13px;font-weight:800;padding-top:12px;border-top:1px solid #dce8e9}
   .pillar a:hover{color:#086eaf}
   .pillar a .icon{width:17px;height:17px}
-  /* Diferenciais institucionais: complementaridade entre Software, Consultoria e Academia. */
-  .institutional-diff{background:linear-gradient(125deg,#f4f9fa,#eaf5f5);display:flex;align-items:center;min-height:calc(100svh - 82px);padding-block:clamp(25px,4svh,46px)}
+  /* Diferenciais QHealth: benefícios da abordagem, distintos das três frentes do Ecossistema. */
+  .institutional-diff{background:linear-gradient(122deg,#f4f9fa,#eaf5f5);min-height:calc(100svh - 82px);display:flex;align-items:center;padding-block:clamp(30px,4svh,48px)}
   .institutional-diff>.container{width:min(1510px,calc(100% - 64px))}
-  .institutional-diff-head{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(275px,.85fr);align-items:center;gap:clamp(26px,4vw,66px);margin-bottom:clamp(20px,2.8svh,29px)}
-  .institutional-diff-head .section-title{max-width:990px;font-size:clamp(2.5rem,3.35vw,3.55rem);line-height:1.13;letter-spacing:-.056em;margin:13px 0 0}
-  .institutional-diff-head .gradient-text{background:linear-gradient(100deg,#098f79,#22baaf 58%,#278cbe);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .institutional-diff-head .section-lead{color:#516e7b;font-size:clamp(14px,1vw,16px);line-height:1.65;max-width:430px}
-  .institutional-diff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.4vw,20px);align-items:stretch}
-  .institutional-diff-card{--accent:#079f87;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,1.9vw,30px);border-radius:17px;border:1px solid #d0e1e4;background:#fff;box-shadow:0 14px 38px rgba(11,63,74,.075);position:relative;overflow:hidden}
-  .institutional-diff-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
-  .institutional-diff-card.diff-consultoria{--accent:#258ec0}
-  .institutional-diff-card.diff-academia{--accent:#24a87c}
-  .institutional-diff-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent)}
-  .institutional-diff-top span{font:800 11px/1.3 Manrope,Arial,sans-serif;letter-spacing:.09em}
-  .institutional-diff-top .icon{width:28px;height:28px}
-  .institutional-diff-card h3{font:800 clamp(21px,1.55vw,26px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.045em;color:#102c3b;margin:23px 0 11px}
-  .institutional-diff-card p{font-size:clamp(13px,.91vw,15px);line-height:1.65;color:#4e6977;margin:0}
-  .institutional-diff-purpose{margin-top:20px;padding:16px 0 15px;border-top:1px solid #dfebec;display:grid;gap:4px}
-  .institutional-diff-purpose strong{color:#087d6b;font-size:11px;text-transform:uppercase;letter-spacing:.055em}
-  .institutional-diff-purpose span{color:#4a6672;font-size:13px;line-height:1.43}
-  .institutional-diff-card a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;width:fit-content;font-size:13px;color:#087c70;font-weight:800;padding-top:6px}
-  .institutional-diff-card a:hover{color:#086eaf}
-  .institutional-diff-card a .icon{width:18px;height:18px}
-  .institutional-diff-conclusion{margin-top:clamp(16px,2.4svh,24px);display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:20px clamp(20px,2.7vw,35px);border-radius:14px;background:#0a343c;color:#d5eeee}
-  .institutional-diff-conclusion>span{flex:0 0 255px;color:#75dcbc;font-size:11px;font-weight:850;letter-spacing:.11em;line-height:1.5}
-  .institutional-diff-conclusion p{font-size:clamp(12px,.92vw,14px);line-height:1.63;margin:0;color:#d4eaea}
-  .institutional-diff-conclusion strong{color:#fff;font-weight:800}
-  @media(max-width:1000px){
+  .institutional-diff-head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(275px,.8fr);gap:clamp(30px,4vw,68px);align-items:center;margin-bottom:clamp(22px,3svh,33px)}
+  .institutional-diff-head .section-title{max-width:970px;font-size:clamp(2.4rem,3.15vw,3.45rem);line-height:1.13;letter-spacing:-.056em;margin:12px 0 0}
+  .institutional-diff-head .gradient-text{background:linear-gradient(100deg,#058f7b,#1cb8ac 58%,#298bc0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .institutional-diff-head .section-lead{max-width:450px;color:#516e7b;font-size:clamp(14px,1vw,16px);line-height:1.65}
+  .institutional-diff-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,18px)}
+  .institutional-diff-step{display:flex;flex-direction:column;min-width:0;padding:clamp(20px,1.85vw,28px);border-radius:16px;border:1px solid #cddfe2;background:#fff;box-shadow:0 12px 32px rgba(10,57,70,.065);position:relative;overflow:hidden}
+  .institutional-diff-step:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(100deg,#12b89a,#54c1d5)}
+  .institutional-diff-step-top{display:flex;justify-content:space-between;align-items:center;color:#0a9681}
+  .institutional-diff-step-top>span{font:800 13px Manrope,Arial,sans-serif;letter-spacing:.085em}
+  .institutional-diff-step-top .icon{width:30px;height:30px}
+  .institutional-diff-step h3{font:800 clamp(18px,1.38vw,22px)/1.25 Manrope,Arial,sans-serif;letter-spacing:-.037em;color:#113541;margin:23px 0 11px}
+  .institutional-diff-step p{font-size:clamp(12.5px,.91vw,14px);line-height:1.66;color:#516f7c;margin:0}
+  .institutional-diff-outcome{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:clamp(18px,3svh,30px);padding:20px 27px;background:#0b313b;border-radius:13px;color:#e2f3f2}
+  .institutional-diff-outcome>div{min-width:0}
+  .institutional-diff-label{font-size:10px;font-weight:850;color:#78e0ba;letter-spacing:.13em}
+  .institutional-diff-outcome p{font-size:clamp(12px,.9vw,14px);line-height:1.55;margin:7px 0 0;max-width:790px}
+  .institutional-diff-outcome a{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-size:12px;font-weight:800;color:#78e0c4}
+  .institutional-diff-outcome a:hover{color:#fff}
+  .institutional-diff-outcome .icon{width:17px;height:17px}
+  @media(max-width:1050px){
     .institutional-diff{display:block;min-height:0}
-    .institutional-diff-head{grid-template-columns:1fr;gap:12px}
-    .institutional-diff-head .section-lead{max-width:800px}
-    .institutional-diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .institutional-diff-card:last-child{grid-column:1/-1}
-    .institutional-diff-conclusion{align-items:flex-start;flex-direction:column;gap:7px}
-    .institutional-diff-conclusion>span{flex:none}
+    .institutional-diff-head{grid-template-columns:1fr;gap:13px}
+    .institutional-diff-head .section-lead{max-width:820px}
+    .institutional-diff-journey{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media(max-width:650px){
     .institutional-diff{padding:48px 0}
     .institutional-diff>.container{width:calc(100% - 34px)}
-    .institutional-diff-head .section-title{font-size:clamp(2.05rem,8.4vw,2.7rem)}
-    .institutional-diff-grid{grid-template-columns:1fr}
-    .institutional-diff-card:last-child{grid-column:auto}
-    .institutional-diff-card{padding:23px}
-    .institutional-diff-card h3{margin-top:17px}
-    .institutional-diff-conclusion{padding:19px 20px}
+    .institutional-diff-head .section-title{font-size:clamp(2.1rem,8vw,2.75rem)}
+    .institutional-diff-journey{grid-template-columns:1fr}
+    .institutional-diff-step{padding:22px}
+    .institutional-diff-step h3{margin-top:15px}
+    .institutional-diff-outcome{flex-direction:column;align-items:flex-start;padding:20px}
+    .institutional-diff-outcome a{white-space:normal}
   }
   /* QHealth Software: seção comercial de produto com a captura real intacta. */
   .software-section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(96,210,205,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(96,210,205,.18) 1px,transparent 1px);background-size:60px 60px;z-index:-1}
@@ -457,39 +449,26 @@
       </div>
     </section>
 
+    
     <section class="section institutional-diff" id="diferenciais" aria-labelledby="institutional-diff-heading">
       <div class="container">
         <div class="institutional-diff-head">
           <div>
-            <span class="eyebrow">O DIFERENCIAL DA QHEALTH</span>
-            <h2 class="section-title" id="institutional-diff-heading">Três frentes. <span class="gradient-text">Uma visão completa da qualidade em saúde.</span></h2>
+            <span class="eyebrow">O QUE NOS DIFERENCIA</span>
+            <h2 class="section-title" id="institutional-diff-heading">Da necessidade à melhoria. <span class="gradient-text">Sem perder a continuidade.</span></h2>
           </div>
-          <p class="section-lead">Mais do que soluções isoladas, a QHealth reúne tecnologia, orientação especializada e educação para apoiar diferentes necessidades da gestão em saúde.</p>
+          <p class="section-lead">O diferencial está em olhar para a jornada de gestão como um todo: entender o contexto, transformar decisões em práticas e acompanhar o que muda na rotina.</p>
         </div>
-        <div class="institutional-diff-grid">
-          <article class="institutional-diff-card diff-software">
-            <div class="institutional-diff-top"><span>01 / TECNOLOGIA</span><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></div>
-            <h3>QHealth Software</h3>
-            <p>Organiza e conecta rotinas da qualidade, da segurança do paciente e da gestão, oferecendo mais visibilidade sobre informações, responsabilidades e ações.</p>
-            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Organização, rastreabilidade e acompanhamento.</span></div>
-            <a href="/software/">Conhecer o Software <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="institutional-diff-card diff-consultoria">
-            <div class="institutional-diff-top"><span>02 / ESTRATÉGIA</span><svg class="icon" aria-hidden="true"><use href="#i-brief"/></svg></div>
-            <h3>QHealth Consultoria</h3>
-            <p>Ajuda as instituições a diagnosticar desafios, estruturar processos, estabelecer prioridades e preparar equipes e serviços para a melhoria e a acreditação.</p>
-            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Método, direcionamento e aplicação prática.</span></div>
-            <a href="/consultoria/">Conhecer a Consultoria <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
-          <article class="institutional-diff-card diff-academia">
-            <div class="institutional-diff-top"><span>03 / CONHECIMENTO</span><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></div>
-            <h3>QHealth Academia</h3>
-            <p>Desenvolve conhecimentos e competências para profissionais e equipes, fortalecendo a aplicação de boas práticas e a cultura de qualidade e segurança.</p>
-            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Capacitação, autonomia e desenvolvimento contínuo.</span></div>
-            <a href="/academia/">Conhecer a Academia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </article>
+        <div class="institutional-diff-journey" aria-label="Quatro fundamentos da abordagem QHealth">
+          <article class="institutional-diff-step"><div class="institutional-diff-step-top"><span>01</span><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Entender antes de agir</h3><p>Reconhecer necessidades, prioridades e maturidade de cada instituição, sem aplicar respostas genéricas a realidades diferentes.</p></article>
+          <article class="institutional-diff-step"><div class="institutional-diff-step-top"><span>02</span><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg></div><h3>Conectar decisões à prática</h3><p>Relacionar objetivos a processos, responsabilidades e ações que façam sentido no trabalho das equipes.</p></article>
+          <article class="institutional-diff-step"><div class="institutional-diff-step-top"><span>03</span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></div><h3>Envolver quem realiza</h3><p>Valorizar o desenvolvimento das pessoas e a participação dos profissionais na construção de rotinas mais seguras.</p></article>
+          <article class="institutional-diff-step"><div class="institutional-diff-step-top"><span>04</span><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div><h3>Acompanhar a evolução</h3><p>Buscar evidências de progresso, revisar resultados e sustentar a melhoria contínua com acompanhamento consistente.</p></article>
         </div>
-        <div class="institutional-diff-conclusion"><span>O DIFERENCIAL ESTÁ NA COMPLEMENTARIDADE</span><p><strong>Software para organizar.</strong> <strong>Consultoria para orientar.</strong> <strong>Academia para desenvolver.</strong> Três frentes que podem atuar de forma complementar, conforme a realidade de cada instituição.</p></div>
+        <div class="institutional-diff-outcome">
+          <div><span class="institutional-diff-label">NOSSA PROPOSTA DE VALOR</span><p>Não se trata de oferecer mais ferramentas ou atividades isoladas, mas de apoiar uma gestão que aprende, executa e evolui.</p></div>
+          <a href="#contato">Conversar sobre os desafios da instituição <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
     </section>
 
