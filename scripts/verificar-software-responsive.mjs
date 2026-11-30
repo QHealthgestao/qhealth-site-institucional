@@ -90,7 +90,7 @@ try {
           const bad=[];
           for(const selector of ['.brand','.hero-copy','.hero-visual','.value-strip-inner',
              '.capability-feature','.section-heading','.flow-layout','.proof-layout',
-             '.differential-grid','.contact-panel','.footer-grid']){
+             '.differential-grid','.software-detail-grid','.software-detail-card','.contact-panel','.footer-grid']){
             for(const el of document.querySelectorAll(selector)){
               const display=getComputedStyle(el);
               if(display.display==='none'||display.visibility==='hidden')continue;
@@ -171,12 +171,29 @@ try {
             const footer=document.querySelector('.site-footer').getBoundingClientRect();
             const main=document.querySelector('.software-main').getBoundingClientRect();
             const content=document.querySelector('.capabilities').getBoundingClientRect();
-            return {footerTop:footer.top,mainBottom:main.bottom,contentBottom:content.bottom,viewport:innerHeight};
+            const directory=document.querySelector('.software-detail-section').getBoundingClientRect();
+            return {footerTop:footer.top,mainBottom:main.bottom,contentBottom:content.bottom,
+              directoryTop:directory.top,directoryBottom:directory.bottom,viewport:innerHeight};
           });
           assert.ok(fold.footerTop>=height-2,context+' rodapé escuro aparecendo cortado: '+JSON.stringify(fold));
           assert.ok(fold.mainBottom>=height-2,context+' área branca não preenche a tela: '+JSON.stringify(fold));
-          assert.ok(Math.abs(fold.contentBottom-fold.footerTop)<=3,context+' espaço imprevisto antes do rodapé');
-          assert.deepEqual(state.sectionIds,['funcionalidades'],context+' seções misturadas em funcionalidades');
+          assert.ok(Math.abs(fold.contentBottom-fold.directoryTop)<=3,
+            context+' espaço inesperado entre apresentação geral e recursos detalhados');
+          assert.ok(Math.abs(fold.directoryBottom-fold.footerTop)<=3,
+            context+' espaço inesperado entre os recursos do Software e o rodapé');
+          assert.deepEqual(state.sectionIds,['funcionalidades','recursos-por-area'],
+            context+' estrutura de duas seções do Software alterada');
+          const resources=page.locator('.software-detail-card');
+          const tabs=page.locator('.software-detail-filter');
+          assert.equal(await resources.count(),17,context+' recursos do Software incompletos');
+          assert.equal(await tabs.count(),5,context+' filtros ausentes');
+          assert.equal(await resources.filter({visible:true}).count(),5,context+' desempenho inicial incorreto');
+          await page.locator('[data-feature-filter="governanca"]').click();
+          assert.equal(await resources.filter({visible:true}).count(),4,context+' filtro Governança incorreto');
+          await page.locator('[data-feature-filter="todos"]').click();
+          assert.equal(await resources.filter({visible:true}).count(),17,context+' filtro Todos incorreto');
+          await page.locator('[data-feature-filter="desempenho"]').click();
+          assert.equal(await resources.filter({visible:true}).count(),5,context+' retorno para Desempenho incorreto');
           const cta=await page.locator('.capabilities-cta').boundingBox();
           const contentBox=await page.locator('.page-features .capabilities>.container').boundingBox();
           const cards=await page.locator('.capability-grid').boundingBox();
