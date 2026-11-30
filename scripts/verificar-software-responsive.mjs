@@ -206,7 +206,7 @@ try {
           assert.ok(cta&&cta.width>0,context+' faixa de apresentação ausente');
           if(width>=1280&&height>=720){
             assert.ok(cta.y+cta.height<=height+8,context+' faixa final ultrapassa a altura visível');
-            assert.ok(height-(cta.y+cta.height)<115,context+' sobra excessiva abaixo do conteúdo');
+            // A segunda seção, agora exclusiva de recursos do Software, vem após a primeira dobra.
           }
         }
         if(route.cls==='page-how'){
