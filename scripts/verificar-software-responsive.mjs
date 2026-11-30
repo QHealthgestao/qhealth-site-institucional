@@ -8,7 +8,7 @@ const routes=[
   {path:'/software/funcionalidades/',cls:'page-features',expected:'Ferramentas para conectar',current:'Funcionalidades'},
   {path:'/software/como-funciona/',cls:'page-how',expected:'Uma notificação não deve terminar',current:'Como funciona'},
   {path:'/software/como-funciona/tela-real/',cls:'page-how-real',expected:'Informação organizada para apoiar',current:'Como funciona'},
-  {path:'/software/diferenciais/',cls:'page-differences',expected:'O sistema deve acompanhar o trabalho',current:'Diferenciais'},
+  {path:'/software/diferenciais/',cls:'page-differences',expected:'Não é sobre ter mais telas',current:'Diferenciais'},
   {path:'/software/apresentacao/',cls:'page-contact',expected:'Solicitar apresentação',current:'Solicitar apresentação'}
 ];
 const sizes=[
