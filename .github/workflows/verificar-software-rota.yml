@@ -63,12 +63,14 @@ jobs:
           grep -q 'Ferramentas para conectar' /tmp/qs-features.html
           # Confirmar a versão pública antes de medir a primeira dobra.
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261129-18' /tmp/qs-features.html; then break; fi
+            if grep -q 'site.css?v=20261130-3' /tmp/qs-features.html && grep -q 'id="software-detail-grid"' /tmp/qs-features.html; then break; fi
             echo "Aguardando versão atualizada de Funcionalidades — tentativa $attempt"
             sleep 5
             check_file "/software/funcionalidades/?v=$attempt" /tmp/qs-features.html 200
           done
-          grep -q 'site.css?v=20261129-18' /tmp/qs-features.html
+          grep -q 'site.css?v=20261130-3' /tmp/qs-features.html
+          grep -q 'id="software-detail-grid"' /tmp/qs-features.html
+          grep -q 'Indicadores e Análise Crítica' /tmp/qs-features.html
 
           check_file "/software/como-funciona/" /tmp/qs-how.html 200
           grep -q 'page-how' /tmp/qs-how.html
@@ -156,6 +158,8 @@ jobs:
           grep -q 'class="qh-service qh-consultoria" id="consultoria"' /tmp/qs-institucional.html
           grep -q 'class="qh-service qh-academia" id="academia"' /tmp/qs-institucional.html
           grep -q 'href="software/">Conhecer o QHealth Software' /tmp/qs-institucional.html
+          grep -q 'id="institutional-diff-heading"' /tmp/qs-institucional.html
+          ! grep -q 'id="feature-grid"' /tmp/qs-institucional.html
           grep -q 'href="/consultoria/">Conhecer a QHealth Consultoria' /tmp/qs-institucional.html
           grep -q 'href="https://qhealth.com.br/academia/"' /tmp/qs-institucional.html
           check_file "/academia/" /tmp/qs-academia.html 200

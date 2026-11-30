@@ -27,6 +27,28 @@
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click',() => setMenuOpen(false)));
   window.addEventListener('keydown',e => {if(e.key === 'Escape')setMenuOpen(false);});
 
+  // Filtros dos recursos pertencem exclusivamente à página de Funcionalidades.
+  const featureButtons=[...document.querySelectorAll('.software-detail-filter')];
+  const featureCards=[...document.querySelectorAll('.software-detail-card')];
+  const featureCount=document.getElementById('software-detail-visible-count');
+  const applyFeatureFilter=(category)=>{
+    let visible=0;
+    for(const card of featureCards){
+      card.hidden=category!=='todos'&&!card.dataset.categories.split(' ').includes(category);
+      if(!card.hidden)visible++;
+    }
+    for(const button of featureButtons){
+      const selected=button.dataset.featureFilter===category;
+      button.classList.toggle('active',selected);
+      button.setAttribute('aria-pressed',String(selected));
+    }
+    if(featureCount)featureCount.textContent=String(visible);
+  };
+  if(featureButtons.length&&featureCards.length){
+    featureButtons.forEach(button=>button.addEventListener('click',()=>applyFeatureFilter(button.dataset.featureFilter)));
+    applyFeatureFilter('desempenho');
+  }
+
   const form = document.getElementById('software-contact-form');
   const feedback = document.getElementById('form-feedback');
   const submit = form?.querySelector('button[type=submit]');

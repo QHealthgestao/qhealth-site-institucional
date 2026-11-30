@@ -101,27 +101,52 @@
   .pillar a{margin-top:auto;display:inline-flex;align-items:center;gap:9px;color:#087d70;font-size:13px;font-weight:800;padding-top:12px;border-top:1px solid #dce8e9}
   .pillar a:hover{color:#086eaf}
   .pillar a .icon{width:17px;height:17px}
-  /* Difference features */
-  .capabilities{background:linear-gradient(125deg,#f4f9fa,#eef7f7);min-height:calc(100svh - 82px);display:flex;align-items:center;padding-block:clamp(26px,4svh,46px)}
-  .capabilities>.container{width:min(1510px,calc(100% - 64px))}
-  .cap-top{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(280px,.9fr);align-items:center;gap:clamp(30px,4vw,74px)}
-  .cap-top .section-title{max-width:1030px;font-size:clamp(2.5rem,3.5vw,3.65rem);line-height:1.1;letter-spacing:-.057em;margin:11px 0 0}
-  .cap-top .section-title .gradient-text{background:linear-gradient(100deg,#049c7e,#1dbcae 52%,#2585bb);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .cap-top .section-lead{max-width:425px;font-size:clamp(14px,1.05vw,17px);line-height:1.7;color:#526c7b}
-  .filters{display:flex;gap:11px;flex-wrap:wrap;margin:clamp(19px,3svh,27px) 0 18px}
-  .filter{padding:12px 22px;border-radius:30px;border:1px solid #cce1e2;background:#fff;color:#496878;font-size:13px;font-weight:800;transition:background .2s,border-color .2s,color .2s,transform .2s}
-  .filter.active,.filter:hover{background:#0b3b3e;border-color:#0b3b3e;color:#edfffc}
-  .filter:active{transform:translateY(1px)}
-  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr));gap:clamp(12px,1.15vw,19px);align-items:stretch}
-  .feature{min-height:clamp(235px,35svh,315px);background:linear-gradient(165deg,#fff 30%,#fbfdfd);border:1px solid #cedfe2;border-radius:16px;padding:clamp(17px,1.5vw,25px);transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(10,57,70,.07);position:relative;overflow:hidden}
-  .feature:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(95deg,#19b999,#3cc6ca 70%,#64b7e7)}
-  .feature:hover{transform:translateY(-3px);border-color:#70c8c0;box-shadow:0 18px 43px rgba(10,57,70,.14)}
-  .feature[hidden]{display:none!important}
-  .feature .glyph{width:51px;height:51px;border:1px solid #c6eae2;border-radius:13px;display:grid;place-items:center;color:#078e78;background:#e9f8f2;margin-bottom:clamp(15px,2svh,22px)}
-  .feature .glyph .icon{width:25px;height:25px}
-  .feature h3{font:800 clamp(15px,1.08vw,18px)/1.27 Manrope,Arial,sans-serif;letter-spacing:-.032em;color:#102637;margin:0 0 12px}
-  .feature p{font-size:clamp(12px,.95vw,14px);color:#526d7b;line-height:1.65;margin:0}
-  .feature-tag{margin-top:auto;padding-top:16px;color:#087f73;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.055em}
+  /* Diferenciais institucionais: complementaridade entre Software, Consultoria e Academia. */
+  .institutional-diff{background:linear-gradient(125deg,#f4f9fa,#eaf5f5);display:flex;align-items:center;min-height:calc(100svh - 82px);padding-block:clamp(25px,4svh,46px)}
+  .institutional-diff>.container{width:min(1510px,calc(100% - 64px))}
+  .institutional-diff-head{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(275px,.85fr);align-items:center;gap:clamp(26px,4vw,66px);margin-bottom:clamp(20px,2.8svh,29px)}
+  .institutional-diff-head .section-title{max-width:990px;font-size:clamp(2.5rem,3.35vw,3.55rem);line-height:1.13;letter-spacing:-.056em;margin:13px 0 0}
+  .institutional-diff-head .gradient-text{background:linear-gradient(100deg,#098f79,#22baaf 58%,#278cbe);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .institutional-diff-head .section-lead{color:#516e7b;font-size:clamp(14px,1vw,16px);line-height:1.65;max-width:430px}
+  .institutional-diff-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.4vw,20px);align-items:stretch}
+  .institutional-diff-card{--accent:#079f87;display:flex;flex-direction:column;min-width:0;padding:clamp(20px,1.9vw,30px);border-radius:17px;border:1px solid #d0e1e4;background:#fff;box-shadow:0 14px 38px rgba(11,63,74,.075);position:relative;overflow:hidden}
+  .institutional-diff-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+  .institutional-diff-card.diff-consultoria{--accent:#258ec0}
+  .institutional-diff-card.diff-academia{--accent:#24a87c}
+  .institutional-diff-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent)}
+  .institutional-diff-top span{font:800 11px/1.3 Manrope,Arial,sans-serif;letter-spacing:.09em}
+  .institutional-diff-top .icon{width:28px;height:28px}
+  .institutional-diff-card h3{font:800 clamp(21px,1.55vw,26px)/1.2 Manrope,Arial,sans-serif;letter-spacing:-.045em;color:#102c3b;margin:23px 0 11px}
+  .institutional-diff-card p{font-size:clamp(13px,.91vw,15px);line-height:1.65;color:#4e6977;margin:0}
+  .institutional-diff-purpose{margin-top:20px;padding:16px 0 15px;border-top:1px solid #dfebec;display:grid;gap:4px}
+  .institutional-diff-purpose strong{color:#087d6b;font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+  .institutional-diff-purpose span{color:#4a6672;font-size:13px;line-height:1.43}
+  .institutional-diff-card a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;width:fit-content;font-size:13px;color:#087c70;font-weight:800;padding-top:6px}
+  .institutional-diff-card a:hover{color:#086eaf}
+  .institutional-diff-card a .icon{width:18px;height:18px}
+  .institutional-diff-conclusion{margin-top:clamp(16px,2.4svh,24px);display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding:20px clamp(20px,2.7vw,35px);border-radius:14px;background:#0a343c;color:#d5eeee}
+  .institutional-diff-conclusion>span{flex:0 0 255px;color:#75dcbc;font-size:11px;font-weight:850;letter-spacing:.11em;line-height:1.5}
+  .institutional-diff-conclusion p{font-size:clamp(12px,.92vw,14px);line-height:1.63;margin:0;color:#d4eaea}
+  .institutional-diff-conclusion strong{color:#fff;font-weight:800}
+  @media(max-width:1000px){
+    .institutional-diff{display:block;min-height:0}
+    .institutional-diff-head{grid-template-columns:1fr;gap:12px}
+    .institutional-diff-head .section-lead{max-width:800px}
+    .institutional-diff-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .institutional-diff-card:last-child{grid-column:1/-1}
+    .institutional-diff-conclusion{align-items:flex-start;flex-direction:column;gap:7px}
+    .institutional-diff-conclusion>span{flex:none}
+  }
+  @media(max-width:650px){
+    .institutional-diff{padding:48px 0}
+    .institutional-diff>.container{width:calc(100% - 34px)}
+    .institutional-diff-head .section-title{font-size:clamp(2.05rem,8.4vw,2.7rem)}
+    .institutional-diff-grid{grid-template-columns:1fr}
+    .institutional-diff-card:last-child{grid-column:auto}
+    .institutional-diff-card{padding:23px}
+    .institutional-diff-card h3{margin-top:17px}
+    .institutional-diff-conclusion{padding:19px 20px}
+  }
   /* QHealth Software: seção comercial de produto com a captura real intacta. */
   .software-section:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(96,210,205,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(96,210,205,.18) 1px,transparent 1px);background-size:60px 60px;z-index:-1}
   .software-section>.container{position:relative;width:min(1510px,calc(100% - 64px))}
@@ -301,10 +326,10 @@
   dialog .contact-submit:disabled{cursor:wait;opacity:.65}
   dialog .contact-honey{position:absolute!important;left:-9999px!important;height:1px!important;width:1px!important;overflow:hidden!important}
   @media(max-width:600px){dialog .field-row{grid-template-columns:1fr}dialog{max-height:92svh;padding:21px}dialog .field{margin-top:12px}}
-  @media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.capabilities{display:block;min-height:auto}.cap-top{display:block}.cap-top .section-lead{max-width:650px;margin-top:14px}}
+  
   @media(max-width:1050px){.menu{gap:15px}.hero-inner{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr);gap:32px}.float-card.one{right:-5px}.mock-body{grid-template-columns:95px 1fr}.stat-grid{gap:5px}.stat{padding:9px 7px}.pillars{padding:24px}}
   @media(max-width:850px){.ecosystem,.software-section{display:block;min-height:0}.menu{position:absolute;top:75px;left:0;right:0;background:#09232e;border-bottom:1px solid rgba(255,255,255,.15);padding:18px 26px;flex-direction:column;align-items:stretch;gap:18px;display:none}.menu.open{display:flex}.menu-toggle{display:flex}.intro-viewport{display:block;min-height:auto}.hero{display:block;min-height:auto;padding:133px 0 65px}.hero-inner{grid-template-columns:1fr;gap:35px}.hero h1{max-width:760px}.showcase{max-width:610px;margin:0 auto;width:100%}.ecosystem-top,.cap-top{display:block}.ecosystem .section-lead{max-width:600px}.pillar-grid{grid-template-columns:1fr 1fr}.pillar:last-child{grid-column:1/-1;min-height:280px}.contact-layout{grid-template-columns:1fr}.contact-actions{justify-content:flex-start}}
-  @media(max-width:600px){.container{width:calc(100% - 34px)}.section{padding:54px 0}.hero{padding:125px 0 62px;min-height:auto}.hero h1{font-size:clamp(2.45rem,10.9vw,3.5rem)}.hero-sub{font-size:14px}.hero-actions{flex-direction:column;align-items:stretch}.hero-proof{margin-top:26px}.showcase{padding:18px 4px 10px}.app-preview{transform:none}.mock-body{grid-template-columns:75px 1fr;min-height:280px}.mock-sidebar{padding:10px 5px}.mock-logo{font-size:10px;margin:0 3px 15px}.side-item{padding:8px 4px;font-size:7px;gap:4px}.side-item .icon{width:10px;height:10px}.mock-main{padding:13px 9px}.mock-heading{font-size:14px}.mock-small{font-size:8px}.stat-grid{gap:3px}.stat{padding:8px 4px}.stat b{font-size:8px}.stat p{font-size:6px}.activity{gap:4px}.mock-card{padding:8px}.mock-card h4{font-size:8px}.activity-row{gap:4px}.activity-row .mini-circle{width:16px;height:16px}.activity-row b{font-size:7px}.activity-row em{font-size:6px}.float-card{font-size:9px;padding:8px}.float-card.one{right:0;top:-5px}.float-card.two{bottom:-12px;left:0}.float-card small{font-size:7px}.ticker .container{justify-content:start;gap:12px 24px}.ticker span{font-size:11px}.pillar-grid,.feature-grid{grid-template-columns:1fr}.pillar,.pillar:last-child{grid-column:auto;min-height:295px}.pillar-number{margin-bottom:0}.capabilities>.container{width:calc(100% - 34px)}.filters{gap:8px}.filter{padding:10px 15px;font-size:12px}.feature{min-height:225px;padding:20px}.feature .glyph{margin-bottom:14px}.section-title{font-size:clamp(2rem,8vw,2.8rem)}.feature{min-height:175px}.final-screen{min-height:calc(100svh - 75px)}.contact{padding:55px 0}.contact>.container,.final-screen footer .container{width:calc(100% - 34px)}.contact h2{font-size:clamp(2.3rem,9vw,3.25rem)}.footer-social{justify-content:flex-start}.contact-actions{flex-direction:column;align-items:stretch}.contact-actions .btn{justify-content:center}.final-screen footer .container{grid-template-columns:1fr}.footer-social{justify-content:flex-start}.brand{font-size:23px}}
+  @media(max-width:600px){.container{width:calc(100% - 34px)}.section{padding:54px 0}.hero{padding:125px 0 62px;min-height:auto}.hero h1{font-size:clamp(2.45rem,10.9vw,3.5rem)}.hero-sub{font-size:14px}.hero-actions{flex-direction:column;align-items:stretch}.hero-proof{margin-top:26px}.showcase{padding:18px 4px 10px}.app-preview{transform:none}.mock-body{grid-template-columns:75px 1fr;min-height:280px}.mock-sidebar{padding:10px 5px}.mock-logo{font-size:10px;margin:0 3px 15px}.side-item{padding:8px 4px;font-size:7px;gap:4px}.side-item .icon{width:10px;height:10px}.mock-main{padding:13px 9px}.mock-heading{font-size:14px}.mock-small{font-size:8px}.stat-grid{gap:3px}.stat{padding:8px 4px}.stat b{font-size:8px}.stat p{font-size:6px}.activity{gap:4px}.mock-card{padding:8px}.mock-card h4{font-size:8px}.activity-row{gap:4px}.activity-row .mini-circle{width:16px;height:16px}.activity-row b{font-size:7px}.activity-row em{font-size:6px}.float-card{font-size:9px;padding:8px}.float-card.one{right:0;top:-5px}.float-card.two{bottom:-12px;left:0}.float-card small{font-size:7px}.ticker .container{justify-content:start;gap:12px 24px}.ticker span{font-size:11px}.pillar-grid{grid-template-columns:1fr}.pillar,.pillar:last-child{grid-column:auto;min-height:295px}.pillar-number{margin-bottom:0}.section-title{font-size:clamp(2rem,8vw,2.8rem)}.final-screen{min-height:calc(100svh - 75px)}.contact{padding:55px 0}.contact>.container,.final-screen footer .container{width:calc(100% - 34px)}.contact h2{font-size:clamp(2.3rem,9vw,3.25rem)}.footer-social{justify-content:flex-start}.contact-actions{flex-direction:column;align-items:stretch}.contact-actions .btn{justify-content:center}.final-screen footer .container{grid-template-columns:1fr}.footer-social{justify-content:flex-start}.brand{font-size:23px}}
   @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
   /* Identidade institucional e imagem real integradas diretamente no layout. */
@@ -432,28 +457,41 @@
       </div>
     </section>
 
-    <section class="section capabilities" id="diferenciais"><div class="container"><div class="cap-top"><div><span class="eyebrow">Diferenciais que fazem sentido na prática</span><h2 class="section-title">Não é sobre ter mais telas. É sobre <span class="gradient-text">fazer tudo conversar.</span></h2></div><p class="section-lead">Conheça as soluções que conectam pessoas, processos e resultados, transformando rotinas isoladas em uma gestão integrada, segura e rastreável.</p></div>
-      <div class="filters" role="group" aria-label="Filtrar funcionalidades"><button class="filter" data-filter="governanca" aria-pressed="false">Governança</button><button class="filter" data-filter="pessoas" aria-pressed="false">Pessoas</button><button class="filter" data-filter="seguranca" aria-pressed="false">Segurança</button><button class="filter active" data-filter="desempenho" aria-pressed="true">Desempenho</button></div>
-      <div class="feature-grid" id="feature-grid">
-        <article class="feature" data-categories="governanca"><div class="glyph"><svg class="icon"><use href="#i-users"/></svg></div><h3>Comissões e Comitês</h3><p>Composição, reuniões, atas, deliberações e acompanhamento dos encaminhamentos institucionais.</p><div class="feature-tag">Governança clínica</div></article>
-        <article class="feature" data-categories="governanca"><div class="glyph"><svg class="icon"><use href="#i-calendar"/></svg></div><h3>Reuniões, Agendas e Atas</h3><p>Registros formais, decisões, responsabilidades, prazos e histórico de reuniões.</p><div class="feature-tag">Decisão com continuidade</div></article>
-        <article class="feature" data-categories="pessoas"><div class="glyph"><svg class="icon"><use href="#i-school"/></svg></div><h3>Treinamentos e Certificados</h3><p>Convocação, ciência, presença, assinaturas e certificados com evidências da capacitação.</p><div class="feature-tag">Aprendizado rastreável</div></article>
-        <article class="feature" data-categories="pessoas"><div class="glyph"><svg class="icon"><use href="#i-users"/></svg></div><h3>Perfis e Responsabilidades</h3><p>Acessos por perfil, atuação por setor e responsabilidades definidas para cada colaborador.</p><div class="feature-tag">Atuação com clareza</div></article>
-        <article class="feature" data-categories="pessoas"><div class="glyph"><svg class="icon"><use href="#i-filecheck"/></svg></div><h3>Ciência de Documentos</h3><p>Leitura de documentos institucionais, registro de ciência e acompanhamento das pendências de conhecimento.</p><div class="feature-tag">Conhecimento comprovado</div></article>
-        <article class="feature" data-categories="governanca"><div class="glyph"><svg class="icon"><use href="#i-doc"/></svg></div><h3>Documentos e Protocolos</h3><p>Elaboração, aprovação, versões, vigência, revisões e comprovação de conhecimento.</p><div class="feature-tag">Controle documental</div></article>
-        <article class="feature" data-categories="seguranca"><div class="glyph"><svg class="icon"><use href="#i-bell"/></svg></div><h3>Notificações e Não Conformidades</h3><p>Registro de ocorrências, investigação de causas e acompanhamento estruturado das tratativas.</p><div class="feature-tag">Cultura de segurança</div></article>
-        <article class="feature" data-categories="desempenho"><div class="glyph"><svg class="icon"><use href="#i-chart"/></svg></div><h3>Indicadores e Análise Crítica</h3><p>Metas, evolução do desempenho, análises por setor e apoio à decisão gerencial.</p><div class="feature-tag">Gestão baseada em dados</div></article>
-        <article class="feature" data-categories="seguranca"><div class="glyph"><svg class="icon"><use href="#i-risk"/></svg></div><h3>Gestão de Riscos</h3><p>Matrizes, avaliações, controles, planos de tratamento, revisões e acompanhamento.</p><div class="feature-tag">Prevenção estruturada</div></article>
-        <article class="feature" data-categories="seguranca"><div class="glyph"><svg class="icon"><use href="#i-audit"/></svg></div><h3>Auditorias e Evidências</h3><p>Planejamento, requisitos, apontamentos, evidências e planos de melhoria conectados.</p><div class="feature-tag">Conformidade</div></article>
-        <article class="feature" data-categories="seguranca"><div class="glyph"><svg class="icon"><use href="#i-heart"/></svg></div><h3>Experiência do Paciente</h3><p>Pesquisas, QR Codes, jornada, ouvidoria e análise estruturada da percepção assistencial.</p><div class="feature-tag">Escuta ativa</div></article>
-        <article class="feature" data-categories="desempenho"><div class="glyph"><svg class="icon"><use href="#i-shield"/></svg></div><h3>Acreditação e Requisitos</h3><p>Organização de evidências, análise de lacunas, conformidade e acompanhamento da prontidão institucional.</p><div class="feature-tag">Preparação para avaliação</div></article>
-        <article class="feature" data-categories="governanca"><div class="glyph"><svg class="icon"><use href="#i-filecheck"/></svg></div><h3>Acordos e Fornecedores</h3><p>Compromissos entre áreas, critérios, responsáveis, documentos associados e evidências.</p><div class="feature-tag">Responsabilidades claras</div></article>
-        <article class="feature" data-categories="desempenho"><div class="glyph"><svg class="icon"><use href="#i-branch"/></svg></div><h3>Gestão de Processos</h3><p>Mapeamento de processos, interfaces, fluxos e conexões com riscos e documentos.</p><div class="feature-tag">Padronização</div></article>
-        <article class="feature" data-categories="desempenho"><div class="glyph"><svg class="icon"><use href="#i-target"/></svg></div><h3>Gestão Estratégica</h3><p>Metas institucionais, planejamento, iniciativas e relatórios gerenciais para acompanhar resultados.</p><div class="feature-tag">Direcionamento estratégico</div></article>
-        <article class="feature" data-categories="pessoas"><div class="glyph"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Central de Pendências</h3><p>Visibilidade sobre atividades, prazos, responsáveis e tarefas vinculadas às rotinas da qualidade.</p><div class="feature-tag">Organização do trabalho</div></article>
-        <article class="feature" data-categories="desempenho"><div class="glyph"><svg class="icon"><use href="#i-link"/></svg></div><h3>Integrações e Automação</h3><p>Arquitetura orientada a fluxos integrados e possibilidades de conexão com sistemas institucionais.</p><div class="feature-tag">Conectividade</div></article>
+    <section class="section institutional-diff" id="diferenciais" aria-labelledby="institutional-diff-heading">
+      <div class="container">
+        <div class="institutional-diff-head">
+          <div>
+            <span class="eyebrow">O DIFERENCIAL DA QHEALTH</span>
+            <h2 class="section-title" id="institutional-diff-heading">Três frentes. <span class="gradient-text">Uma visão completa da qualidade em saúde.</span></h2>
+          </div>
+          <p class="section-lead">Mais do que soluções isoladas, a QHealth reúne tecnologia, orientação especializada e educação para apoiar diferentes necessidades da gestão em saúde.</p>
+        </div>
+        <div class="institutional-diff-grid">
+          <article class="institutional-diff-card diff-software">
+            <div class="institutional-diff-top"><span>01 / TECNOLOGIA</span><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></div>
+            <h3>QHealth Software</h3>
+            <p>Organiza e conecta rotinas da qualidade, da segurança do paciente e da gestão, oferecendo mais visibilidade sobre informações, responsabilidades e ações.</p>
+            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Organização, rastreabilidade e acompanhamento.</span></div>
+            <a href="/software/">Conhecer o Software <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="institutional-diff-card diff-consultoria">
+            <div class="institutional-diff-top"><span>02 / ESTRATÉGIA</span><svg class="icon" aria-hidden="true"><use href="#i-brief"/></svg></div>
+            <h3>QHealth Consultoria</h3>
+            <p>Ajuda as instituições a diagnosticar desafios, estruturar processos, estabelecer prioridades e preparar equipes e serviços para a melhoria e a acreditação.</p>
+            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Método, direcionamento e aplicação prática.</span></div>
+            <a href="/consultoria/">Conhecer a Consultoria <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="institutional-diff-card diff-academia">
+            <div class="institutional-diff-top"><span>03 / CONHECIMENTO</span><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg></div>
+            <h3>QHealth Academia</h3>
+            <p>Desenvolve conhecimentos e competências para profissionais e equipes, fortalecendo a aplicação de boas práticas e a cultura de qualidade e segurança.</p>
+            <div class="institutional-diff-purpose"><strong>O que agrega</strong><span>Capacitação, autonomia e desenvolvimento contínuo.</span></div>
+            <a href="/academia/">Conhecer a Academia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+        <div class="institutional-diff-conclusion"><span>O DIFERENCIAL ESTÁ NA COMPLEMENTARIDADE</span><p><strong>Software para organizar.</strong> <strong>Consultoria para orientar.</strong> <strong>Academia para desenvolver.</strong> Três frentes que podem atuar de forma complementar, conforme a realidade de cada instituição.</p></div>
       </div>
-    </div></section>
+    </section>
 
     <section class="section software-section" id="software" aria-labelledby="software-heading">
       <div class="container">
@@ -639,14 +677,6 @@
     const menu=document.getElementById('site-menu'),menuButton=document.querySelector('.menu-toggle');
     menuButton?.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
     menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Abrir menu')}));
-    const filters=document.querySelectorAll('#diferenciais .filter'),features=document.querySelectorAll('#feature-grid .feature');
-    let active='desempenho';
-    function renderFeatures(){
-      features.forEach(card=>{card.hidden=!card.dataset.categories.split(' ').includes(active)});
-      filters.forEach(button=>{const selected=button.dataset.filter===active;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))});
-    }
-    filters.forEach(button=>button.addEventListener('click',()=>{active=button.dataset.filter;renderFeatures()}));
-    renderFeatures();
     const dialog=document.getElementById('contact-dialog');document.getElementById('open-contact')?.addEventListener('click',()=>dialog.showModal());document.getElementById('close-contact')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
     document.querySelectorAll('a[data-qh-interest]').forEach(link=>link.addEventListener('click',()=>{
       const select=document.getElementById('contact-interest');
