@@ -591,20 +591,6 @@ body,main,section{min-width:0}
 }
 
 
-/* Apresentação — primeira tela com formulário completo em monitores desktop.
-   CSS exclusivo da página: outras rotas do Software permanecem inalteradas. */
-.page-contact .software-main{
-  min-height:calc(100svh - var(--header-h));
-  display:flex;
-  flex-direction:column;
-}
-.page-contact .software-main>.contact-section{
-  flex:1 0 auto;
-  min-height:calc(100svh - var(--header-h));
-  display:flex;
-  align-items:center;
-  padding:clamp(18px,2.6svh,34px) 0;
-}
 .page-contact .contact-section>.container{
   width:min(1360px,calc(100% - 52px));
   margin-inline:auto;
@@ -677,10 +663,6 @@ body,main,section{min-width:0}
   padding:12px 18px;
 }
 @media(max-width:1180px){
-  .page-contact .software-main>.contact-section{
-    display:block;
-    padding:clamp(28px,4.5vw,56px) 0;
-  }
   .page-contact .contact-layout{
     grid-template-columns:1fr;
     gap:27px;
@@ -696,9 +678,6 @@ body,main,section{min-width:0}
   }
 }
 @media(max-width:700px){
-  .page-contact .software-main>.contact-section{
-    padding:32px 0 42px;
-  }
   .page-contact .contact-section>.container{
     width:calc(100% - 34px);
   }
