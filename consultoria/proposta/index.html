@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/consultoria/site.css?v=20261129-1">
-  <script defer src="/consultoria/site.js?v=20261129-1"></script>
+  <link rel="stylesheet" href="/consultoria/site.css?v=contact-stage-20261201">
+  <script defer src="/consultoria/site.js?v=contact-stage-20261201"></script>
 </head>
 <body class="software-page consulting-page consulting-contact">
   <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
@@ -58,20 +58,32 @@
         <a href="/consultoria/servicos/">Serviços</a>
         <a href="/consultoria/como-funciona/">Como funciona</a>
         <a href="/consultoria/diferenciais/">Diferenciais</a>
-        <a aria-current="page" class="btn btn-primary nav-cta" href="/consultoria/proposta/#consultoria-contact-form">Solicitar proposta <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
+        <a aria-current="page" class="btn btn-primary nav-cta" href="/consultoria/proposta/">Solicitar proposta <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
       </nav>
     </div>
   </header>
   <main id="conteudo" class="consult-main">
-    <section class="consult-dark-section consult-contact" id="proposta" aria-labelledby="contact-heading">
-      <div class="container consult-contact-layout">
-        <div class="consult-contact-copy">
-          <span class="eyebrow eyebrow-light">FALE COM A QHEALTH CONSULTORIA</span>
+    <section id="proposta" class="consult-dark-section consult-contact qh-contact-stage" aria-labelledby="contact-heading">
+      <div class="container qh-contact-stage-inner">
+        <div class="qh-contact-introduction">
+          <span class="eyebrow eyebrow-light">VAMOS CONSTRUIR A MELHORIA JUNTOS?</span>
           <h1 id="contact-heading">Toda melhoria começa <span class="gradient-text">com uma boa conversa.</span></h1>
-          <p>Conte sobre sua instituição e os desafios que deseja enfrentar. Vamos compreender suas prioridades e avaliar como a Consultoria pode contribuir.</p>
-          <a href="mailto:consultoria@qhealth.com.br" class="consult-contact-email"><svg class="icon" aria-hidden="true"><use href="#s-mail"/></svg> consultoria@qhealth.com.br</a>
+          <p>Conheça a QHealth Consultoria e descubra como transformar desafios da qualidade e da segurança do paciente em melhorias sustentáveis.</p>
         </div>
-        <div class="contact-panel consult-form-panel">
+        <div class="qh-contact-actions">
+          <button class="btn btn-primary" type="button" id="open-consultoria-contact">Solicitar proposta <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+          <a class="btn btn-secondary" href="/consultoria/">Voltar ao início</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="consultoria-contact-dialog" class="qh-contact-dialog" aria-labelledby="consultoria-contact-dialog-heading">
+    <div class="qh-contact-dialog-inner">
+      <div class="qh-contact-dialog-toolbar">
+        <h2 id="consultoria-contact-dialog-heading">Fale com a QHealth Consultoria</h2>
+        <button type="button" class="qh-contact-dialog-close" id="close-consultoria-contact">Fechar</button>
+      </div>
+      <div class="contact-panel consult-form-panel">
           <h2>Solicitar proposta</h2>
           <p>Preencha os dados para iniciar uma conversa com a equipe QHealth Consultoria.</p>
           <form id="consultoria-contact-form">
@@ -101,9 +113,8 @@
             <button class="btn btn-primary form-submit" type="submit">Enviar solicitação <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
           </form>
         </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-identity">
