@@ -67,7 +67,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=contact-fit-screen-20261201')&&markup.includes('software-contact-dialog')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=contact-fit-screen-v2-20261201')&&markup.includes('software-contact-dialog')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
