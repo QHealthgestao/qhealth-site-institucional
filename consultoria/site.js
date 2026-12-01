@@ -13,6 +13,13 @@
   menu?.querySelectorAll('a').forEach(a => a.addEventListener('click',() => setMenuOpen(false)));
   window.addEventListener('keydown',e => { if(e.key==='Escape') setMenuOpen(false); });
 
+  // Mesmo fluxo do site institucional: apresentação primeiro e formulário por clique.
+  const contactDialog=document.getElementById('consultoria-contact-dialog');
+  document.getElementById('open-consultoria-contact')?.addEventListener('click',()=>{
+    if(contactDialog&&!contactDialog.open)contactDialog.showModal();
+  });
+  document.getElementById('close-consultoria-contact')?.addEventListener('click',()=>contactDialog?.close());
+
   const form = document.getElementById('consultoria-contact-form');
   const feedback = document.getElementById('form-feedback');
   const submit = form?.querySelector('button[type="submit"]');
