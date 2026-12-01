@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/software/site.css?v=20261129-18">
-  <script defer src="/software/site.js?v=20261129-2"></script>
+  <link rel="stylesheet" href="/software/site.css?v=contact-stage-20261201">
+  <script defer src="/software/site.js?v=contact-stage-20261201"></script>
 </head>
 <body class="software-page page-contact">
   <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
@@ -59,21 +59,33 @@
         <a href="/software/funcionalidades/">Funcionalidades</a>
         <a href="/software/como-funciona/">Como funciona</a>
         <a href="/software/diferenciais/">Diferenciais</a>
-        <a aria-current="page" class="btn btn-primary nav-cta" href="/software/apresentacao/#software-contact-form">Solicitar apresentação <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
+        <a aria-current="page" class="btn btn-primary nav-cta" href="/software/apresentacao/">Solicitar apresentação <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></a>
       </nav>
     </div>
   </header>
 
   <main id="conteudo" class="software-main">
-    <section id="contato" class="contact-section" aria-labelledby="contact-heading">
-      <div class="container contact-layout">
-        <div class="contact-copy">
-          <span class="eyebrow eyebrow-light">FALE COM A QHEALTH</span>
-          <h2 id="contact-heading">Uma gestão mais integrada <span class="gradient-text">começa com uma conversa.</span></h2>
-          <p>Conte um pouco sobre a sua instituição. Podemos apresentar o QHealth Software, conversar sobre necessidades e avaliar o formato mais adequado de implantação.</p>
-          <div class="contact-direct"><svg class="icon" aria-hidden="true"><use href="#s-mail"/></svg><a href="mailto:comercial@qhealth.com.br?subject=Apresenta%C3%A7%C3%A3o%20do%20QHealth%20Software">comercial@qhealth.com.br</a></div>
+    <section id="contato" class="contact-section qh-contact-stage" aria-labelledby="contact-heading">
+      <div class="container qh-contact-stage-inner">
+        <div class="qh-contact-introduction">
+          <span class="eyebrow eyebrow-light">VAMOS CONSTRUIR UMA GESTÃO MELHOR?</span>
+          <h1 id="contact-heading">Uma gestão mais integrada <span class="gradient-text">começa com uma conversa.</span></h1>
+          <p>Conheça o QHealth Software e descubra como conectar qualidade, processos, responsabilidades e resultados em uma gestão mais integrada.</p>
         </div>
-        <div class="contact-panel">
+        <div class="qh-contact-actions">
+          <button class="btn btn-primary" type="button" id="open-software-contact">Solicitar apresentação <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
+          <a class="btn btn-secondary" href="/software/">Voltar ao início</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="software-contact-dialog" class="qh-contact-dialog" aria-labelledby="software-contact-dialog-heading">
+    <div class="qh-contact-dialog-inner">
+      <div class="qh-contact-dialog-toolbar">
+        <h2 id="software-contact-dialog-heading">Fale com a QHealth Software</h2>
+        <button type="button" class="qh-contact-dialog-close" id="close-software-contact">Fechar</button>
+      </div>
+      <div class="contact-panel">
           <h3>Solicitar apresentação</h3>
           <p>Preencha os dados para encaminhar seu interesse comercial à equipe QHealth.</p>
           <form id="software-contact-form">
@@ -103,9 +115,8 @@
             <button class="btn btn-primary form-submit" type="submit">Enviar solicitação <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg></button>
           </form>
         </div>
-      </div>
-    </section>
-  </main>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-grid">
