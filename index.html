@@ -669,6 +669,9 @@
     }));
     // Links diretos vindos de outros sites também chegam ao formulário.
     if(window.location.hash==='#contato')openQHealthContact();
+    window.addEventListener('hashchange',()=>{
+      if(window.location.hash==='#contato')openQHealthContact();
+    });
     document.getElementById('close-contact')?.addEventListener('click',()=>dialog.close());
     dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
     document.querySelectorAll('a[data-qh-interest]').forEach(link=>link.addEventListener('click',()=>{
