@@ -67,7 +67,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=20261129-18')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=contact-stage-20261201')&&markup.includes('software-contact-dialog')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -85,40 +85,40 @@ try {
   }
   assert.ok(optionsLive,'As opções novas do formulário ainda não estão publicadas');
 
-  // Contato sem etapa intermediária: diálogo institucional e formulários próprios.
+  // O padrão aprovado é em duas etapas para todos os canais.
   {
     const contactPage=await browser.newPage({viewport:{width:1440,height:900}});
     try{
       await contactPage.goto(BASE+'/#inicio',{waitUntil:'domcontentloaded'});
       await contactPage.locator('.topbar .nav-cta').click();
+      await contactPage.waitForURL('**/#contato');
+      assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),false,
+        'Falar com QHealth deve levar à seção, sem abrir formulário');
+      await contactPage.locator('#open-contact').click();
       assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),true,
-        'Falar com a QHealth deve abrir o formulário sem rolar para a página intermediária');
+        'Somente Solicitar apresentação deve abrir formulário');
       await contactPage.locator('#close-contact').click();
-      await contactPage.goto(BASE+'/#contato',{waitUntil:'domcontentloaded'});
-      // hashchange é assíncrono ao navegar na mesma página; aguarde o diálogo abrir.
-      await contactPage.locator('#contact-dialog[open]').waitFor({timeout:10000});
-      assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),true,
-        'Link direto da QHealth deve abrir o mesmo formulário');
       await contactPage.goto(BASE+'/software/');
       await contactPage.locator('.topbar .nav-cta').click();
-      await contactPage.waitForURL('**/software/apresentacao/#software-contact-form');
-      assert.equal(await contactPage.locator('#software-contact-form').isVisible(),true,
-        'Software deve exibir formulário comercial diretamente');
+      await contactPage.waitForURL('**/software/apresentacao/');
+      assert.equal(await contactPage.locator('#software-contact-dialog').evaluate(el=>el.open),false,
+        'Software: modal não deve abrir antes do botão');
+      await contactPage.locator('#open-software-contact').click();
+      assert.equal(await contactPage.locator('#software-contact-form').isVisible(),true);
+      await contactPage.locator('#close-software-contact').click();
       await contactPage.goto(BASE+'/consultoria/');
       await contactPage.locator('.topbar .nav-cta').click();
-      await contactPage.waitForURL('**/consultoria/proposta/#consultoria-contact-form');
-      assert.equal(await contactPage.locator('#consultoria-contact-form').isVisible(),true,
-        'Consultoria deve exibir formulário de proposta diretamente');
-      console.log('OK: três chamadas de contato chegam diretamente aos formulários próprios');
+      await contactPage.waitForURL('**/consultoria/proposta/');
+      assert.equal(await contactPage.locator('#consultoria-contact-dialog').evaluate(el=>el.open),false,
+        'Consultoria: modal não deve abrir antes do botão');
+      await contactPage.locator('#open-consultoria-contact').click();
+      assert.equal(await contactPage.locator('#consultoria-contact-form').isVisible(),true);
+      console.log('OK: QHealth, Software e Consultoria seguem o fluxo de contato em duas etapas');
     }catch(error){
-      failed=true;
-      console.error('FALHA: contato direto QHealth/Software/Consultoria',error.message);
-      await contactPage.screenshot({path:'test-evidence/software/falha-contato-direto.png',fullPage:true}).catch(()=>{});
-    }finally{
-      await contactPage.close();
-    }
+      failed=true;console.error('FALHA: fluxo de contato QHealth/Software/Consultoria',error.message);
+      await contactPage.screenshot({path:'test-evidence/software/falha-fluxo-contato.png',fullPage:true}).catch(()=>{});
+    }finally{await contactPage.close();}
   }
-
 
   for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
@@ -330,45 +330,25 @@ try {
             context+' grade de diferenciais fora da tela');
         }
         if(route.cls==='page-contact'){
-          assert.deepEqual(state.sectionIds,['contato'],context+' seções misturadas no contato');
-          const feedback=await page.locator('#form-feedback').evaluate(el=>({
-            text:el.textContent.trim(),
-            display:getComputedStyle(el).display
-          }));
-          assert.equal(feedback.text,'',context+' aviso técnico ainda aparece por padrão');
-          assert.equal(feedback.display,'none',context+' espaço vazio do aviso técnico continua visível');
+          assert.deepEqual(state.sectionIds,['contato'],context+' seção de contato alterada');
+          assert.equal(await page.locator('#software-contact-dialog').evaluate(el=>el.open),false,
+            context+' janela aberta sem clique');
+          assert.ok(await page.locator('#open-software-contact').isVisible(),
+            context+' botão de apresentação ausente');
+          await page.locator('#open-software-contact').click();
+          assert.equal(await page.locator('#software-contact-dialog').evaluate(el=>el.open),true,
+            context+' formulário não abriu após clique');
           const options=await page.locator('#software-contact-form select[name="interesse"] option').allTextContents();
-          const commercialTopics=[
-            'Selecione o assunto',
-            'Apresentação do QHealth Software',
-            'Demonstração da plataforma',
-            'Funcionalidades e recursos do Software',
-            'Planos, valores e contratação',
-            'Implantação e configuração do Software',
-            'Dúvidas comerciais sobre o Software'
-          ];
-          assert.deepEqual(options,commercialTopics,context+' opções comerciais do Software divergentes');
-          assert.equal(await page.locator('#software-contact-form select[name="interesse"] optgroup').count(),0,
-            context+' não deve haver grupos nem listas de módulos');
-          const contact=await page.evaluate(()=>{
-            const header=document.querySelector('.topbar').getBoundingClientRect();
-            const panel=document.querySelector('.contact-panel').getBoundingClientRect();
-            const submit=document.querySelector('#software-contact-form button[type="submit"]').getBoundingClientRect();
-            const footer=document.querySelector('.site-footer').getBoundingClientRect();
-            const main=document.querySelector('.software-main').getBoundingClientRect();
-            return {headerBottom:header.bottom,panelTop:panel.top,panelBottom:panel.bottom,
-              submitBottom:submit.bottom,footerTop:footer.top,mainBottom:main.bottom,
-              viewportHeight:innerHeight};
-          });
-          assert.ok(contact.panelTop>=contact.headerBottom-2,context+' formulário sob o cabeçalho '+JSON.stringify(contact));
-          assert.ok(contact.footerTop>=height-2,context+' rodapé parcial na primeira tela '+JSON.stringify(contact));
-          if(width>=1280&&height>=720){
-            assert.ok(contact.submitBottom<=height-8,context+' botão de envio oculto abaixo da primeira tela '+JSON.stringify(contact));
-            assert.ok(contact.panelBottom<=height-5,context+' cartão de formulário cortado '+JSON.stringify(contact));
-          }
-          await page.locator('#software-contact-form button[type="submit"]').scrollIntoViewIfNeeded();
-          const button=await page.locator('#software-contact-form button[type="submit"]').boundingBox();
-          assert.ok(button&&button.y>=0&&button.y+button.height<=height+2,context+' botão inacessível por rolagem');
+          assert.deepEqual(options,[
+            'Selecione o assunto','Apresentação do QHealth Software','Demonstração da plataforma',
+            'Funcionalidades e recursos do Software','Planos, valores e contratação',
+            'Implantação e configuração do Software','Dúvidas comerciais sobre o Software'
+          ],context+' opções comerciais diferentes');
+          const submit=page.locator('#software-contact-form button[type="submit"]');
+          await submit.scrollIntoViewIfNeeded();
+          assert.ok(await submit.isVisible(),context+' envio inacessível na janela');
+          await page.locator('#close-software-contact').click();
+          assert.equal(await page.locator('#software-contact-dialog').evaluate(el=>el.open),false);
         }
         if([375,1366,1728].includes(width)){
           await page.screenshot({path:'test-evidence/software/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
