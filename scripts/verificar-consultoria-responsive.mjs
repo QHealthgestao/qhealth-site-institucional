@@ -101,7 +101,12 @@ try{
         assert.equal(state.overflow.length,0,context+' elemento fora da largura: '+JSON.stringify(state.overflow));
         assert.ok(state.scrollWidth<=width+2,context+' rolagem horizontal');
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' conteudo sob o menu');
-        assert.ok(state.footerTop>=height-2,context+' rodape cortado na primeira tela');
+        if(route.cls!=='consulting-contact'){
+          assert.ok(state.footerTop>=height-2,context+' rodape cortado na primeira tela');
+        }else{
+          assert.ok(state.footerTop>=state.sectionBottom-3,
+            context+' rodape sobreposto à apresentação de contato');
+        }
         assert.equal(await page.locator(route.selector).count(),route.items,context+' elementos ausentes');
         if(route.cls==='consulting-home'){
           assert.equal(await page.locator('.consult-actions a').count(),1,
@@ -189,6 +194,33 @@ try{
           }
         }
         if(route.cls==='consulting-contact'){
+          const layout=await page.evaluate(()=>{
+            const rect=sel=>{const r=document.querySelector(sel).getBoundingClientRect();
+              return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width,height:r.height};
+            };
+            const a=document.querySelector('#open-consultoria-contact').getBoundingClientRect();
+            const b=document.querySelector('.qh-contact-actions a').getBoundingClientRect();
+            return {header:rect('.topbar'),stage:rect('.qh-contact-stage'),
+              footer:rect('.site-footer'),title:rect('.qh-contact-introduction h1'),
+              intro:rect('.qh-contact-introduction p'),actions:rect('.qh-contact-actions'),
+              firstButton:{top:a.top,bottom:a.bottom},secondButton:{top:b.top,bottom:b.bottom},
+              viewport:innerHeight,scrollHeight:document.documentElement.scrollHeight};
+          });
+          if(width>=1600&&height>=780){
+            assert.ok(layout.footer.bottom<=height+4,
+              context+' rodapé não coube na mesma tela: '+JSON.stringify(layout));
+            assert.ok(layout.scrollHeight<=height+4,
+              context+' rolagem desnecessária na página de contato: '+JSON.stringify(layout));
+            assert.ok(Math.abs(layout.stage.bottom-layout.footer.top)<=3,
+              context+' espaço entre conteúdo e rodapé: '+JSON.stringify(layout));
+            assert.ok(layout.title.left<=48,
+              context+' título afastado da margem da referência: '+JSON.stringify(layout));
+            assert.ok(layout.actions.left>layout.title.right,
+              context+' botões não estão à direita do título: '+JSON.stringify(layout));
+            assert.ok(Math.abs(layout.firstButton.top-layout.secondButton.top)<=3,
+              context+' botões desalinhados verticalmente: '+JSON.stringify(layout));
+            console.log('LAYOUT CONSULTORIA CONTATO',width,height,JSON.stringify(layout));
+          }
           assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulário ausente');
           assert.equal(await page.locator('#consultoria-contact-dialog').evaluate(el=>el.open),false,
             context+' formulário não deve estar aberto ao entrar');
