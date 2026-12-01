@@ -879,13 +879,14 @@ body,main,section{min-width:0}
   color:#fff;
 }
 .page-contact .qh-contact-stage>.qh-contact-stage-inner{
-  width:min(1510px,calc(100% - 64px));
+  width:calc(100% - 76px);
+  max-width:none;
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);
   align-items:center;gap:clamp(36px,5vw,84px);
 }
 .page-contact .qh-contact-introduction h1{
   font:800 clamp(2.55rem,4.45vw,4.8rem)/1.12 Manrope,Arial,sans-serif;
-  letter-spacing:-.06em;max-width:860px;margin:19px 0 22px;
+  letter-spacing:-.06em;max-width:930px;margin:19px 0 22px;
 }
 .page-contact .qh-contact-introduction p{
   color:#bdd5dc;font-size:clamp(15px,1.05vw,18px);line-height:1.8;
