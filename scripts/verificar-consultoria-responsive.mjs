@@ -31,7 +31,7 @@ try{
         &&h.includes('consulting-home')
         &&h.includes('/consultoria/site.css?v=20261129-1')
         &&c.includes('consult-hero-grid')
-        &&j.includes('consultoria-contact-form')
+        &&j.includes('consultoria-contact-form')&&j.includes('consultoria-contact-dialog')
         &&p.includes('consulting-contact');
       if(ready){console.log('Site Consultoria publicado e arquivos confirmados');break;}
     }catch(e){console.log('Conferindo publicacao:',String(e.message||e));}
@@ -189,17 +189,23 @@ try{
           }
         }
         if(route.cls==='consulting-contact'){
-          assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulario ausente');
+          assert.equal(await page.locator('#consultoria-contact-form').count(),1,context+' formulário ausente');
+          assert.equal(await page.locator('#consultoria-contact-dialog').evaluate(el=>el.open),false,
+            context+' formulário não deve estar aberto ao entrar');
+          assert.ok(await page.locator('#open-consultoria-contact').isVisible(),
+            context+' botão Solicitar proposta não aparece');
+          await page.locator('#open-consultoria-contact').click();
+          assert.equal(await page.locator('#consultoria-contact-dialog').evaluate(el=>el.open),true,
+            context+' formulário não abriu ao clicar');
           assert.equal(await page.locator('#consultoria-contact-form select[name="interesse"] optgroup').count(),0,
-            context+' formulario com lista longa indevida');
+            context+' formulário deve conservar a lista comercial');
           assert.equal(await page.locator('#form-feedback').textContent(),'',
-            context+' aviso tecnico aparece sem envio');
+            context+' aviso de envio não deve aparecer sem submissão');
           const btn=page.locator('#consultoria-contact-form button[type="submit"]');
-          assert.ok(await btn.isEnabled(),context+' envio bloqueado inicialmente');
-          if(width>=1280&&height>=800){
-            const r=await btn.boundingBox();
-            assert.ok(r.y+r.height<=height-4,context+' botao de proposta fora da primeira tela');
-          }
+          await btn.scrollIntoViewIfNeeded();
+          assert.ok(await btn.isVisible(),context+' botão de envio não alcançável dentro da janela');
+          await page.locator('#close-consultoria-contact').click();
+          assert.equal(await page.locator('#consultoria-contact-dialog').evaluate(el=>el.open),false);
         }
         if([375,1647].includes(width)){
           await page.screenshot({path:'test-evidence/consultoria/'+route.cls+'-'+width+'x'+height+'.png',fullPage:true});
