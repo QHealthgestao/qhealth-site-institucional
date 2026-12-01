@@ -862,3 +862,56 @@ body,main,section{min-width:0}
 @media(max-width:600px){
  .page-differences .software-detail-card{min-height:205px}
 }
+
+
+/* Mesma experiência aprovada do QHealth: seção de contato, depois formulário em janela. */
+.page-contact .qh-contact-stage{
+  min-height:calc(100svh - var(--header-h));
+  padding:clamp(46px,6vw,90px) 0;
+  display:flex;align-items:center;
+  background:radial-gradient(ellipse 55% 90% at 100% 0%,rgba(22,147,140,.17),transparent 73%),#061b26;
+  color:#fff;
+}
+.page-contact .qh-contact-stage>.qh-contact-stage-inner{
+  width:min(1510px,calc(100% - 64px));
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);
+  align-items:center;gap:clamp(36px,5vw,84px);
+}
+.page-contact .qh-contact-introduction h1{
+  font:800 clamp(2.55rem,4.45vw,4.8rem)/1.12 Manrope,Arial,sans-serif;
+  letter-spacing:-.06em;max-width:860px;margin:19px 0 22px;
+}
+.page-contact .qh-contact-introduction p{
+  color:#bdd5dc;font-size:clamp(15px,1.05vw,18px);line-height:1.8;
+  max-width:780px;margin:0;
+}
+.page-contact .qh-contact-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px}
+.page-contact .qh-contact-actions>.btn{min-height:54px;white-space:nowrap}
+.qh-contact-dialog{
+  width:min(740px,calc(100% - 28px));max-width:740px;
+  max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;
+  margin:auto;border:0;border-radius:20px;padding:0;color:#15343f;
+  background:#fff;box-shadow:0 25px 85px rgba(0,0,0,.36);
+}
+.qh-contact-dialog::backdrop{background:rgba(0,14,22,.75);backdrop-filter:blur(3px)}
+.qh-contact-dialog-inner{padding:clamp(16px,2vw,26px)}
+.qh-contact-dialog-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.qh-contact-dialog-toolbar h2{margin:0;font:800 clamp(18px,2.2vw,25px)/1.3 Manrope,Arial,sans-serif}
+.qh-contact-dialog-close{font:700 13px 'DM Sans',Arial,sans-serif;padding:9px 16px;flex:none;
+ border:1px solid #cae0e0;border-radius:11px;background:#eef8f7;color:#0b5c54;cursor:pointer}
+.qh-contact-dialog .contact-panel{
+  padding:0;box-shadow:none;border:0;border-radius:0;background:#fff;
+}
+.qh-contact-dialog .contact-panel form{gap:12px}
+@media(max-width:950px){
+ .page-contact .qh-contact-stage>.qh-contact-stage-inner{grid-template-columns:minmax(0,1fr);gap:25px}
+ .page-contact .qh-contact-actions{justify-content:flex-start}
+}
+@media(max-width:600px){
+ .page-contact .qh-contact-stage>.qh-contact-stage-inner{width:calc(100% - 34px)}
+ .page-contact .qh-contact-introduction h1{font-size:clamp(2.15rem,9vw,3.2rem)}
+ .page-contact .qh-contact-actions{display:grid;grid-template-columns:1fr}
+ .page-contact .qh-contact-actions>.btn{width:100%;white-space:normal}
+ .qh-contact-dialog{width:calc(100% - 16px);max-height:calc(100dvh - 16px)}
+ .qh-contact-dialog .fields-two{grid-template-columns:minmax(0,1fr)}
+}
