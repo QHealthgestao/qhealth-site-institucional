@@ -41,7 +41,14 @@ export async function proxyAcademia({request}) {
       headers.set('Location', nextPath + dest.search + dest.hash);
     }
   }
-  if (api) headers.set('Cache-Control', 'no-store');
+  // A interface da Academia é uma aplicação de módulos ES servidos por proxy.
+  // Não armazenar HTML/JS de versões anteriores no domínio institucional:
+  // uma versão antiga apontava o PDF.js para /src/vendor fora de /academia/.
+  if (api || /\.(?:m?js|html)$/.test(upstreamPath) || upstreamPath === '/') {
+    headers.set('Cache-Control','no-store, max-age=0');
+    headers.delete('ETag');
+    headers.delete('Last-Modified');
+  }
 
   return new Response(response.body, {
     status:response.status, statusText:response.statusText, headers
