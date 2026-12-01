@@ -15,6 +15,7 @@ const sizes=[
   {width:320,height:568},{width:375,height:667},{width:430,height:932},
   {width:768,height:800},{width:1024,height:768},{width:1280,height:720},
   {width:1366,height:768},{width:1440,height:650},{width:1647,height:864},{width:1728,height:864},
+  {width:1647,height:786},
   {width:1920,height:1080}
 ];
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -43,7 +44,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/diferenciais/?ver='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      diffLive=markup.includes('site.css?v=20261201-2')&&
+      diffLive=markup.includes('site.css?v=20261201-3')&&
         markup.includes('id="software-detail-grid"')&&markup.includes('Não é sobre ter mais telas');
       if(diffLive){console.log('Diferenciais do Software atualizados');break;}
     }catch(e){console.log('Conferindo publicação dos Diferenciais:',String(e.message||e));}
@@ -229,22 +230,29 @@ try {
             const footer=document.querySelector('.site-footer').getBoundingClientRect();
             const main=document.querySelector('.software-main').getBoundingClientRect();
             const directory=document.querySelector('.software-detail-section').getBoundingClientRect();
+            const assurance=document.querySelector('.software-main>.assurance').getBoundingClientRect();
+            const cards=[...document.querySelectorAll('.software-detail-card:not([hidden])')]
+              .map(e=>e.getBoundingClientRect().bottom);
             return {footerTop:footer.top,mainBottom:main.bottom,directoryBottom:directory.bottom,
-              viewport:innerHeight};
+              bandTop:assurance.top,bandBottom:assurance.bottom,cardBottom:Math.max(...cards),
+              viewport:innerHeight,bodyScrollHeight:document.documentElement.scrollHeight};
           });
-          assert.equal(await page.locator('.assurance').count(),0,
-            context+' a faixa Acesso e Responsabilidades reapareceu');
-          assert.ok(fold.footerTop>=height-2,
-            context+' rodapé entrou na primeira dobra após retirada da faixa');
-          assert.ok(Math.abs(fold.directoryBottom-fold.footerTop)<=3,
-            context+' espaço vazio entre recursos e rodapé');
-          assert.ok(Math.abs(fold.mainBottom-fold.footerTop)<=3,
-            context+' área principal distante do rodapé');
-          if(width>=1280&&height>=800){
-            const cardsVisible=await page.locator('.software-detail-card:visible').evaluateAll(els=>
-              els.every(el=>el.getBoundingClientRect().bottom<=innerHeight-6));
-            assert.ok(cardsVisible,context+' cartões da seção ultrapassam o limite inferior');
+          assert.equal(await page.locator('.software-main>.assurance').count(),1,
+            context+' a faixa Acesso e Responsabilidades precisa permanecer nesta página');
+          assert.ok(Math.abs(fold.bandTop-fold.directoryBottom)<=3,
+            context+' faixa separada da grade de recursos: '+JSON.stringify(fold));
+          assert.ok(Math.abs(fold.bandBottom-fold.footerTop)<=3,
+            context+' faixa não fica imediatamente acima do rodapé');
+          assert.ok(fold.cardBottom<fold.bandTop-3,
+            context+' cartões invadem a faixa: '+JSON.stringify(fold));
+          if(width>=1280&&height>=760){
+            assert.ok(fold.bandBottom<=height+3,
+              context+' faixa inferior não coube na mesma tela: '+JSON.stringify(fold));
+            assert.ok(fold.cardBottom<=height-50,
+              context+' cartões não couberam antes da faixa: '+JSON.stringify(fold));
           }
+          assert.ok(fold.footerTop>=height-2,
+            context+' rodapé invade a área principal: '+JSON.stringify(fold));
           assert.deepEqual(state.sectionIds,['diferenciais'],context+' rota deve conter os diferenciais do Software');
           const resources=page.locator('.software-detail-card');
           assert.equal(await resources.count(),17,context+' cartões originais incompletos');
