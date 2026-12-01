@@ -520,33 +520,17 @@ body,main,section{min-width:0}
 }
 
 
-/* Faixa complementar da página Diferenciais, com largura alinhada aos 17 recursos. */
-.page-differences .assurance{padding:clamp(30px,4svh,46px) 0}
-.page-differences .assurance>.container{width:min(1510px,calc(100% - 64px))}
-.page-differences .assurance-layout{grid-template-columns:68px minmax(0,1fr) auto;gap:20px;align-items:center}
-.page-differences .assurance-layout>div:nth-child(2){min-width:0}
-.page-differences .assurance .text-link{justify-self:end}
+/* Diferenciais: os recursos ocupam a primeira dobra e o rodapé vem diretamente após eles. */
 .page-differences .software-main{
- display:flex;flex-direction:column;
- min-height:calc(100svh - var(--header-h))
+ display:flex;
+ flex-direction:column;
+ min-height:calc(100svh - var(--header-h));
 }
 .page-differences .software-main>.software-detail-section{
- /* A primeira seção ocupa a dobra completa; a faixa seguinte só aparece após rolar.
-    min-height, e não height fixo, preserva textos longos e telas pequenas. */
  flex:1 0 auto;
  min-height:calc(100svh - var(--header-h));
  display:flex;
  align-items:center;
-}
-.page-differences .software-main>.assurance{flex:none}
-@media(max-width:850px){
- .page-differences .assurance-layout{grid-template-columns:65px minmax(0,1fr)}
- .page-differences .assurance .text-link{grid-column:2;justify-self:start}
-}
-@media(max-width:650px){
- .page-differences .assurance>.container{width:calc(100% - 34px)}
- .page-differences .assurance-layout{grid-template-columns:1fr;gap:12px}
- .page-differences .assurance .text-link{grid-column:auto}
 }
 
 /* Funcionalidades — reservar toda a primeira tela para o conteúdo claro.

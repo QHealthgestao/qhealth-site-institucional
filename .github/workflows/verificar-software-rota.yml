@@ -95,14 +95,15 @@ jobs:
           # O deploy no Cloudflare pode ser concluído depois do início do workflow:
           # aguardar a versão nova antes de considerar a validação reprovada.
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=20261201-1' /tmp/qs-diff.html && grep -q 'id="software-detail-grid"' /tmp/qs-diff.html; then break; fi
+            if grep -q 'site.css?v=20261201-2' /tmp/qs-diff.html && grep -q 'id="software-detail-grid"' /tmp/qs-diff.html; then break; fi
             echo "Aguardando estilos atualizados no domínio oficial — tentativa $attempt"
             sleep 5
             check_file "/software/diferenciais/?v=$attempt" /tmp/qs-diff.html 200
           done
-          grep -q 'site.css?v=20261201-1' /tmp/qs-diff.html
+          grep -q 'site.css?v=20261201-2' /tmp/qs-diff.html
           grep -q 'id="software-detail-grid"' /tmp/qs-diff.html
           grep -q 'Indicadores e Análise Crítica' /tmp/qs-diff.html
+          ! grep -q 'ACESSO E RESPONSABILIDADES' /tmp/qs-diff.html
 
           check_file "/software/apresentacao/" /tmp/qs-contact.html 200
           grep -q 'page-contact' /tmp/qs-contact.html

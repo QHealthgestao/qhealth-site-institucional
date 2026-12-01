@@ -43,7 +43,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/diferenciais/?ver='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      diffLive=markup.includes('site.css?v=20261201-1')&&
+      diffLive=markup.includes('site.css?v=20261201-2')&&
         markup.includes('id="software-detail-grid"')&&markup.includes('Não é sobre ter mais telas');
       if(diffLive){console.log('Diferenciais do Software atualizados');break;}
     }catch(e){console.log('Conferindo publicação dos Diferenciais:',String(e.message||e));}
@@ -228,26 +228,23 @@ try {
           const fold=await page.evaluate(()=>{
             const footer=document.querySelector('.site-footer').getBoundingClientRect();
             const main=document.querySelector('.software-main').getBoundingClientRect();
-            const assurance=document.querySelector('.assurance').getBoundingClientRect();
             const directory=document.querySelector('.software-detail-section').getBoundingClientRect();
-            return {footerTop:footer.top,mainBottom:main.bottom,assuranceBottom:assurance.bottom,
-              directoryBottom:directory.bottom,viewport:innerHeight};
+            return {footerTop:footer.top,mainBottom:main.bottom,directoryBottom:directory.bottom,
+              viewport:innerHeight};
           });
-          assert.ok(fold.footerTop>=height-2,context+' rodapé entrou na primeira dobra');
-          assert.ok(fold.mainBottom>=height-2,context+' área principal não preenche a tela');
-          // A primeira seção da página Diferenciais deve terminar somente abaixo
-          // do limite visível; a faixa de Acesso não pode ficar cortada na dobra.
-          assert.ok(fold.directoryBottom>=height-2,
-            context+' faixa de Acesso e Responsabilidades aparece cortada no rodapé: '+JSON.stringify(fold));
+          assert.equal(await page.locator('.assurance').count(),0,
+            context+' a faixa Acesso e Responsabilidades reapareceu');
+          assert.ok(fold.footerTop>=height-2,
+            context+' rodapé entrou na primeira dobra após retirada da faixa');
+          assert.ok(Math.abs(fold.directoryBottom-fold.footerTop)<=3,
+            context+' espaço vazio entre recursos e rodapé');
+          assert.ok(Math.abs(fold.mainBottom-fold.footerTop)<=3,
+            context+' área principal distante do rodapé');
           if(width>=1280&&height>=800){
             const cardsVisible=await page.locator('.software-detail-card:visible').evaluateAll(els=>
               els.every(el=>el.getBoundingClientRect().bottom<=innerHeight-6));
-            assert.ok(cardsVisible,context+' cartões da primeira seção ultrapassam o limite inferior');
+            assert.ok(cardsVisible,context+' cartões da seção ultrapassam o limite inferior');
           }
-          assert.ok(Math.abs(fold.directoryBottom-(await page.locator('.assurance').boundingBox()).y)<=3,
-            context+' lacuna entre recursos e faixa de acesso');
-          assert.ok(Math.abs(fold.assuranceBottom-fold.footerTop)<=3,
-            context+' espaço entre a faixa inferior e rodapé');
           assert.deepEqual(state.sectionIds,['diferenciais'],context+' rota deve conter os diferenciais do Software');
           const resources=page.locator('.software-detail-card');
           assert.equal(await resources.count(),17,context+' cartões originais incompletos');
