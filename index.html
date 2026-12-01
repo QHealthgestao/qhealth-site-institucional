@@ -658,23 +658,8 @@
     const menu=document.getElementById('site-menu'),menuButton=document.querySelector('.menu-toggle');
     menuButton?.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
     menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.classList.remove('open');menuButton?.setAttribute('aria-expanded','false');menuButton?.setAttribute('aria-label','Abrir menu')}));
-    const dialog=document.getElementById('contact-dialog');
-    const openQHealthContact=()=>{if(dialog&&!dialog.open)dialog.showModal()};
-    document.getElementById('open-contact')?.addEventListener('click',openQHealthContact);
-    // Qualquer link de contato abre o formulário existente imediatamente,
-    // sem deslocar o visitante para uma seção intermediária.
-    document.querySelectorAll('a[href="#contato"]').forEach(link=>link.addEventListener('click',event=>{
-      event.preventDefault();
-      openQHealthContact();
-    }));
-    // Links diretos vindos de outros sites também chegam ao formulário.
-    if(window.location.hash==='#contato')openQHealthContact();
-    window.addEventListener('hashchange',()=>{
-      if(window.location.hash==='#contato')openQHealthContact();
-    });
-    document.getElementById('close-contact')?.addEventListener('click',()=>dialog.close());
-    dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-    document.querySelectorAll('a[data-qh-interest]').forEach(link=>link.addEventListener('click',()=>{
+    const dialog=document.getElementById('contact-dialog');document.getElementById('open-contact')?.addEventListener('click',()=>dialog.showModal());document.getElementById('close-contact')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+        document.querySelectorAll('a[data-qh-interest]').forEach(link=>link.addEventListener('click',()=>{
       const select=document.getElementById('contact-interest');
       if(select)select.value=link.dataset.qhInterest;
     }));
