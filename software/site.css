@@ -532,7 +532,12 @@ body,main,section{min-width:0}
  min-height:calc(100svh - var(--header-h))
 }
 .page-differences .software-main>.software-detail-section{
- flex:1 0 auto;display:flex;align-items:center;
+ /* A primeira seção ocupa a dobra completa; a faixa seguinte só aparece após rolar.
+    min-height, e não height fixo, preserva textos longos e telas pequenas. */
+ flex:1 0 auto;
+ min-height:calc(100svh - var(--header-h));
+ display:flex;
+ align-items:center;
 }
 .page-differences .software-main>.assurance{flex:none}
 @media(max-width:850px){
