@@ -95,6 +95,8 @@ try {
         'Falar com a QHealth deve abrir o formulário sem rolar para a página intermediária');
       await contactPage.locator('#close-contact').click();
       await contactPage.goto(BASE+'/#contato',{waitUntil:'domcontentloaded'});
+      // hashchange é assíncrono ao navegar na mesma página; aguarde o diálogo abrir.
+      await contactPage.locator('#contact-dialog[open]').waitFor({timeout:10000});
       assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),true,
         'Link direto da QHealth deve abrir o mesmo formulário');
       await contactPage.goto(BASE+'/software/');
