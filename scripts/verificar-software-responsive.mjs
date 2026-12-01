@@ -21,7 +21,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 await mkdir('test-evidence/software',{recursive:true});
 let failed=false;
 try {
-  const expectedVersion='site.css?v=20261130-3';
+  const expectedVersion='site.css?v=20261201-1';
   let live=false;
   for (let attempt=1;attempt<=48;attempt++){
     try{
@@ -43,7 +43,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/diferenciais/?ver='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      diffLive=markup.includes('site.css?v=20261130-5')&&
+      diffLive=markup.includes('site.css?v=20261201-1')&&
         markup.includes('id="software-detail-grid"')&&markup.includes('Não é sobre ter mais telas');
       if(diffLive){console.log('Diferenciais do Software atualizados');break;}
     }catch(e){console.log('Conferindo publicação dos Diferenciais:',String(e.message||e));}
@@ -189,6 +189,10 @@ try {
           assert.ok(Math.abs(fold.contentBottom-fold.footerTop)<=3,context+' espaçamento estranho entre Funcionalidades e rodapé');
           assert.deepEqual(state.sectionIds,['funcionalidades'],context+' Funcionalidades deve ser uma única seção');
           assert.equal(await page.locator('.software-detail-card').count(),0,context+' os cartões foram duplicados fora de Diferenciais');
+          assert.equal(await page.locator('.capability-note').count(),0,
+            context+' aviso removido voltou à página Funcionalidades');
+          assert.ok(!state.mainText.includes('A apresentação de cada módulo'),
+            context+' texto dispensável não foi retirado');
           const cta=await page.locator('.capabilities-cta').boundingBox();
           const contentBox=await page.locator('.page-features .capabilities>.container').boundingBox();
           const cards=await page.locator('.capability-grid').boundingBox();
@@ -253,6 +257,27 @@ try {
             await page.locator('[data-feature-filter="'+category+'"]').click();
             assert.equal(await resources.filter({visible:true}).count(),expected,
               context+' filtro '+category+' incorreto');
+          }
+          const detailLayout=await page.evaluate(()=>{
+            const filters=document.querySelector('.software-detail-filters').getBoundingClientRect();
+            const cards=document.querySelector('.software-detail-grid').getBoundingClientRect();
+            const titleEl=document.querySelector('.software-detail-head .section-title');
+            const title=titleEl.getBoundingClientRect();
+            const range=document.createRange();range.selectNodeContents(titleEl);
+            const titleText=range.getBoundingClientRect();
+            return {filtersBottom:filters.bottom,cardsTop:cards.top,titleWidth:title.width,
+              titleTextWidth:titleText.width,titleTextHeight:titleText.height,
+              fontSize:parseFloat(getComputedStyle(titleEl).fontSize)};
+          });
+          assert.ok(detailLayout.cardsTop-detailLayout.filtersBottom>=19,
+            context+' filtros encostados nos cartões: '+JSON.stringify(detailLayout));
+          if(width>=1500){
+            assert.ok(detailLayout.fontSize>=56,
+              context+' título ainda pequeno: '+JSON.stringify(detailLayout));
+            assert.ok(detailLayout.titleTextWidth>=detailLayout.titleWidth*.86,
+              context+' título não preenche a largura marcada: '+JSON.stringify(detailLayout));
+            assert.ok(detailLayout.titleTextHeight<detailLayout.fontSize*1.5,
+              context+' título não cabe em uma linha: '+JSON.stringify(detailLayout));
           }
           const directory=await page.locator('.software-detail-grid').boundingBox();
           assert.ok(directory&&directory.x>=-2&&directory.x+directory.width<=width+2,
