@@ -43,7 +43,7 @@ try{
     try{
       const response=await fetch(BASE+'/consultoria/diferenciais/?verificacao='+n,{cache:'no-store'});
       const markup=response.ok?await response.text():'';
-      differencesReady=markup.includes('site.css?v=20261129-5') &&
+      differencesReady=markup.includes('site.css?v=20261201-1') &&
         markup.includes('Verificação dos resultados e da efetividade');
       if(differencesReady){console.log('Diferenciais com novos blocos publicados');break;}
     }catch(error){console.log('Aguardando nova versão de Diferenciais:',String(error.message||error));}
@@ -103,6 +103,16 @@ try{
         assert.ok(state.sectionTop>=state.headerBottom-3,context+' conteudo sob o menu');
         assert.ok(state.footerTop>=height-2,context+' rodape cortado na primeira tela');
         assert.equal(await page.locator(route.selector).count(),route.items,context+' elementos ausentes');
+        if(route.cls==='consulting-home'){
+          assert.equal(await page.locator('.consult-actions a').count(),1,
+            context+' hero deve conter apenas Conhecer os serviços');
+          assert.equal(await page.locator('.consult-actions .btn-primary').count(),0,
+            context+' botão Solicitar proposta não foi retirado');
+          assert.ok((await page.locator('.consult-actions a').textContent()).includes('Conhecer os serviços'),
+            context+' botão dos serviços afetado');
+          assert.equal(await page.locator('.nav-cta').count(),1,
+            context+' chamada no menu deve permanecer');
+        }
         if(route.cls==='consulting-services'){
           const cta=await page.locator('.consult-bottom-cta').boundingBox();
           assert.ok(cta,context+' faixa final não renderizada');
@@ -136,17 +146,29 @@ try{
             const title=document.getElementById('differences-heading').getBoundingClientRect();
             const intro=document.querySelector('.consulting-differences .consult-section-head>p').getBoundingClientRect();
             const cards=document.querySelector('.consult-diff-grid').getBoundingClientRect();
-            return {titleBottom:title.bottom,introTop:intro.top,introBottom:intro.bottom,cardsTop:cards.top};
+            const heading=document.getElementById('differences-heading');
+            const range=document.createRange();range.selectNodeContents(heading);
+            const text=range.getBoundingClientRect();
+            return {titleBottom:title.bottom,introTop:intro.top,introBottom:intro.bottom,cardsTop:cards.top,
+              titleHeight:title.height,titleTextWidth:text.width,
+              fontSize:parseFloat(getComputedStyle(heading).fontSize),titleWidth:title.width};
           });
           assert.ok(layout.introTop>=layout.titleBottom-2,context+' título sobreposto à introdução');
           assert.ok(layout.introTop-layout.titleBottom<=20,context+' espaço excessivo abaixo do título');
           assert.ok(layout.cardsTop>=layout.introBottom+2,context+' caixas sobrepõem a introdução');
+          if(width>=1600){
+            assert.ok(layout.fontSize>=57,context+' título não ampliado: '+JSON.stringify(layout));
+            assert.ok(layout.titleTextWidth>=layout.titleWidth*.9,
+              context+' título não aproveita a largura marcada: '+JSON.stringify(layout));
+            assert.ok(layout.titleHeight<=layout.fontSize*1.35,
+              context+' título quebrou em mais de uma linha: '+JSON.stringify(layout));
+          }
           assert.equal(await page.locator('.consult-diff-title-accent').count(),1,
-            context+' segunda linha do título ausente');
+            context+' trecho colorido do título ausente');
           const margins=await page.locator('.consulting-differences .consult-section-content').boundingBox();
           assert.ok(margins,context+' contêiner principal não renderizado');
-          assert.ok(margins.width<=1362,context+' conteúdo excessivamente largo: '+JSON.stringify(margins));
-          const expectedMinimumMargin=width>1600?120:width>1400?30:width>700?24:13;
+          assert.ok(margins.width<=1512,context+' conteúdo excessivamente largo: '+JSON.stringify(margins));
+          const expectedMinimumMargin=width>1600?60:width>1400?24:width>700?24:13;
           assert.ok(margins.x>=expectedMinimumMargin-2,context+' margem esquerda pequena demais: '+JSON.stringify(margins));
           assert.ok(width-(margins.x+margins.width)>=expectedMinimumMargin-2,
             context+' margem direita pequena demais: '+JSON.stringify(margins));
