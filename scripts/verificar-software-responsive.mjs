@@ -220,6 +220,12 @@ try {
           assert.ok(fold.mainBottom>=height-2,context+' área principal não ocupa a primeira tela: '+JSON.stringify(fold));
           assert.ok(Math.abs(fold.sectionBottom-fold.footerTop)<=3,context+' diferença entre a seção e o rodapé');
           assert.deepEqual(state.sectionIds,['fluxo'],context+' Como funciona dividido em múltiplas seções');
+          assert.equal(await page.locator('.how-actions .how-secondary').count(),0,
+            context+' link Solicitar apresentação precisa estar ausente do fluxo');
+          assert.equal(await page.locator('.how-actions a').count(),1,
+            context+' manter apenas Ver tela real do sistema');
+          assert.ok((await page.locator('.how-actions a').textContent()).includes('Ver tela real do sistema'),
+            context+' CTA Ver tela real foi alterada');
           const journey=await page.locator('.how-journey').boundingBox();
           const hasLink=await page.locator('a[href="/software/como-funciona/tela-real/"]').count();
           assert.equal(hasLink,1,context+' tela real sem link');
