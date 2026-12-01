@@ -75,6 +75,8 @@ jobs:
           check_file "/software/como-funciona/" /tmp/qs-how.html 200
           grep -q 'page-how' /tmp/qs-how.html
           grep -q 'Uma notificação não deve terminar' /tmp/qs-how.html
+          ! grep -q 'class="how-secondary"' /tmp/qs-how.html
+          grep -q 'Ver tela real do sistema' /tmp/qs-how.html
           grep -q 'how-journey' /tmp/qs-how.html
           # Esperar a nova versão publicada de Como funciona antes de conferir.
           for attempt in $(seq 1 30); do
