@@ -67,7 +67,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/apresentacao/?check='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      contactLive=markup.includes('site.css?v=contact-stage-20261201')&&markup.includes('software-contact-dialog')&&markup.includes('software-contact-form');
+      contactLive=markup.includes('site.css?v=contact-fit-screen-20261201')&&markup.includes('software-contact-dialog')&&markup.includes('software-contact-form');
       if(contactLive){console.log('Apresentacao responsiva publicada no dominio');break;}
     }catch(error){console.log('Verificando o formulario:',String(error.message||error));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -331,6 +331,39 @@ try {
         }
         if(route.cls==='page-contact'){
           assert.deepEqual(state.sectionIds,['contato'],context+' seção de contato alterada');
+          const layout=await page.evaluate(()=>{
+            const rect=sel=>{const r=document.querySelector(sel).getBoundingClientRect();
+              return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,height:r.height,width:r.width};};
+            const heading=document.querySelector('.qh-contact-introduction h1');
+            const b1=document.querySelector('#open-software-contact').getBoundingClientRect();
+            const b2=document.querySelector('.qh-contact-actions a').getBoundingClientRect();
+            return {header:rect('.topbar'),stage:rect('.qh-contact-stage'),
+              footer:rect('.site-footer'),title:rect('.qh-contact-introduction h1'),
+              description:rect('.qh-contact-introduction p'),actions:rect('.qh-contact-actions'),
+              firstButton:{left:b1.left,right:b1.right,top:b1.top,bottom:b1.bottom},
+              secondButton:{left:b2.left,right:b2.right,top:b2.top,bottom:b2.bottom},
+              scrollHeight:document.documentElement.scrollHeight,viewport:innerHeight};
+          });
+          if(width>=1600&&height>=780){
+            assert.ok(layout.footer.bottom<=height+4,
+              context+' rodapé não coube na mesma tela: '+JSON.stringify(layout));
+            assert.ok(layout.scrollHeight<=height+4,
+              context+' página exige rolagem desnecessária no desktop: '+JSON.stringify(layout));
+            assert.ok(layout.stage.top>=layout.header.bottom-2,
+              context+' seção começa sob o cabeçalho: '+JSON.stringify(layout));
+            assert.ok(Math.abs(layout.stage.bottom-layout.footer.top)<=3,
+              context+' existe espaço entre a seção e o rodapé: '+JSON.stringify(layout));
+            assert.ok(layout.title.left<=48,
+              context+' título afastado da margem da referência: '+JSON.stringify(layout));
+            assert.ok(layout.actions.left>layout.title.right,
+              context+' ações não estão à direita do texto: '+JSON.stringify(layout));
+            assert.ok(Math.abs(layout.firstButton.top-layout.secondButton.top)<=3,
+              context+' botões desalinhados: '+JSON.stringify(layout));
+            console.log('LAYOUT APRESENTAÇÃO',width,height,JSON.stringify(layout));
+          }
+          if(width===1647&&height===786){
+            await page.screenshot({path:'test-evidence/software/apresentacao-referencia-1647x786.png',fullPage:true});
+          }
           assert.equal(await page.locator('#software-contact-dialog').evaluate(el=>el.open),false,
             context+' janela aberta sem clique');
           assert.ok(await page.locator('#open-software-contact').isVisible(),
