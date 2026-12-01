@@ -854,7 +854,7 @@ body,main,section{min-width:0}
  .page-differences .software-detail-section{padding:12px 0}
  .page-differences .software-detail-head{margin-bottom:9px}
  .page-differences .software-detail-head .section-title{font-size:clamp(31px,3.2vw,51px)}
- .page-differences .software-detail-filters{margin-bottom:16px}
+ .page-differences .software-detail-filters{margin-bottom:21px}
  .page-differences .software-detail-card{min-height:215px;padding:15px}
  .page-differences .assurance{padding:12px 0}
 }

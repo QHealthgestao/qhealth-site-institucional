@@ -44,7 +44,7 @@ try {
     try{
       const r=await fetch(BASE+'/software/diferenciais/?ver='+attempt,{cache:'no-store'});
       const markup=r.ok?await r.text():'';
-      diffLive=markup.includes('site.css?v=20261201-3')&&
+      diffLive=markup.includes('site.css?v=20261201-4')&&
         markup.includes('id="software-detail-grid"')&&markup.includes('Não é sobre ter mais telas');
       if(diffLive){console.log('Diferenciais do Software atualizados');break;}
     }catch(e){console.log('Conferindo publicação dos Diferenciais:',String(e.message||e));}
