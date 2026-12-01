@@ -43,6 +43,8 @@ jobs:
           done
           grep -q 'consulting-home' /tmp/consult-home
           grep -q 'Qualidade se constrói' /tmp/consult-home
+          ! grep -q 'class="btn btn-primary" href="/consultoria/proposta/"' /tmp/consult-home
+          grep -q 'Conhecer os serviços' /tmp/consult-home
           check "/consultoria/servicos/" /tmp/consult-services 200
           grep -q 'consulting-services' /tmp/consult-services
           grep -q 'Gestão de riscos e NSP' /tmp/consult-services
@@ -52,18 +54,18 @@ jobs:
           grep -q 'consulting-differences' /tmp/consult-differences
           # Aguardar atualização visual e textual, sem assumir cache antigo.
           for attempt in $(seq 1 36); do
-            if grep -q 'site.css?v=20261129-5' /tmp/consult-differences &&
+            if grep -q 'site.css?v=20261201-1' /tmp/consult-differences &&
                grep -q 'Planos com responsáveis, prazos e critérios' /tmp/consult-differences; then break; fi
             echo "Aguardando diferenciais atualizados — tentativa $attempt"
             sleep 4
             check "/consultoria/diferenciais/?versao=$attempt" /tmp/consult-differences 200
           done
-          grep -q 'site.css?v=20261129-5' /tmp/consult-differences
+          grep -q 'site.css?v=20261201-1' /tmp/consult-differences
           grep -q 'Planos com responsáveis, prazos e critérios' /tmp/consult-differences
           grep -q 'Verificação dos resultados e da efetividade' /tmp/consult-differences
-          check "/consultoria/site.css?v=20261129-5" /tmp/consult-diff-css 200
+          check "/consultoria/site.css?v=20261201-1" /tmp/consult-diff-css 200
           grep -q '.consulting-differences .consult-diff-grid article' /tmp/consult-diff-css
-          grep -q 'width:min(1360px,calc(100% - 52px))' /tmp/consult-diff-css
+          grep -q 'width:min(1510px,calc(100% - 52px))' /tmp/consult-diff-css
           check "/consultoria/proposta/" /tmp/consult-contact 200
           grep -q 'consulting-contact' /tmp/consult-contact
           grep -q 'id="consultoria-contact-form"' /tmp/consult-contact
