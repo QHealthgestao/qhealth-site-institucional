@@ -85,6 +85,39 @@ try {
   }
   assert.ok(optionsLive,'As opções novas do formulário ainda não estão publicadas');
 
+  // Contato sem etapa intermediária: diálogo institucional e formulários próprios.
+  {
+    const contactPage=await browser.newPage({viewport:{width:1440,height:900}});
+    try{
+      await contactPage.goto(BASE+'/#inicio',{waitUntil:'domcontentloaded'});
+      await contactPage.locator('.topbar .nav-cta').click();
+      assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),true,
+        'Falar com a QHealth deve abrir o formulário sem rolar para a página intermediária');
+      await contactPage.locator('#close-contact').click();
+      await contactPage.goto(BASE+'/#contato',{waitUntil:'domcontentloaded'});
+      assert.equal(await contactPage.locator('#contact-dialog').evaluate(el=>el.open),true,
+        'Link direto da QHealth deve abrir o mesmo formulário');
+      await contactPage.goto(BASE+'/software/');
+      await contactPage.locator('.topbar .nav-cta').click();
+      await contactPage.waitForURL('**/software/apresentacao/#software-contact-form');
+      assert.equal(await contactPage.locator('#software-contact-form').isVisible(),true,
+        'Software deve exibir formulário comercial diretamente');
+      await contactPage.goto(BASE+'/consultoria/');
+      await contactPage.locator('.topbar .nav-cta').click();
+      await contactPage.waitForURL('**/consultoria/proposta/#consultoria-contact-form');
+      assert.equal(await contactPage.locator('#consultoria-contact-form').isVisible(),true,
+        'Consultoria deve exibir formulário de proposta diretamente');
+      console.log('OK: três chamadas de contato chegam diretamente aos formulários próprios');
+    }catch(error){
+      failed=true;
+      console.error('FALHA: contato direto QHealth/Software/Consultoria',error.message);
+      await contactPage.screenshot({path:'test-evidence/software/falha-contato-direto.png',fullPage:true}).catch(()=>{});
+    }finally{
+      await contactPage.close();
+    }
+  }
+
+
   for (const {width,height} of sizes){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,
       reducedMotion:'reduce',isMobile:width<=430,hasTouch:width<=430});
