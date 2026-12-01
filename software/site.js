@@ -49,6 +49,13 @@
     applyFeatureFilter('desempenho');
   }
 
+  // Mesmo fluxo do site institucional: apresentação primeiro e formulário por clique.
+  const contactDialog=document.getElementById('software-contact-dialog');
+  document.getElementById('open-software-contact')?.addEventListener('click',()=>{
+    if(contactDialog&&!contactDialog.open)contactDialog.showModal();
+  });
+  document.getElementById('close-software-contact')?.addEventListener('click',()=>contactDialog?.close());
+
   const form = document.getElementById('software-contact-form');
   const feedback = document.getElementById('form-feedback');
   const submit = form?.querySelector('button[type=submit]');
