@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - software/**
+      - index.html
       - .github/workflows/testar-responsividade.yml
       - scripts/verificar-software-responsive.mjs
   workflow_dispatch:

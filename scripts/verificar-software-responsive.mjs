@@ -329,6 +329,69 @@ try {
     console.log('OK link antigo #funcionalidades preservado');
   }catch(e){failed=true;console.error('FALHA link antigo',e.message);}
   finally{await redirect.close();}
+  // Validação da página institucional exatamente no arranjo horizontal aprovado:
+  // título e descrição em largura total, quatro cartões na mesma linha e faixa abaixo.
+  let institutionalLive=false;
+  for(let i=1;i<=48;i++){
+    try{
+      const response=await fetch(BASE+'/?diferenciais_visual='+i,{cache:'no-store'});
+      institutionalLive=response.ok&&(await response.text()).includes('data-layout="fullwidth-20261130"');
+      if(institutionalLive)break;
+    }catch(e){console.log('Conferindo publicação do institucional:',String(e.message||e));}
+    await new Promise(resolve=>setTimeout(resolve,3000));
+  }
+  assert.ok(institutionalLive,'Novo layout horizontal de Diferenciais ainda não publicado');
+  for(const {width,height} of [
+    {width:375,height:812},{width:768,height:800},{width:1366,height:768},
+    {width:1648,height:864},{width:1920,height:1080}
+  ]){
+    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+    try{
+      const response=await page.goto(BASE+'/#diferenciais',{waitUntil:'domcontentloaded',timeout:30000});
+      assert.equal(response.status(),200,'Institucional indisponível');
+      await page.evaluate(()=>document.fonts?.ready);
+      const box=await page.evaluate(()=>{
+        const rect=selector=>{const e=document.querySelector(selector),r=e?.getBoundingClientRect();
+          return r?{x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom,right:r.right}:null;};
+        return {
+          title:rect('.institutional-diff-head .section-title'),
+          description:rect('.institutional-diff-head .section-lead'),
+          cards:[...document.querySelectorAll('.institutional-diff-step')].map(e=>{
+            const r=e.getBoundingClientRect();return {y:r.y,bottom:r.bottom,x:r.x,right:r.right};
+          }),
+          banner:rect('.institutional-diff-outcome'),
+          section:rect('.institutional-diff'),scrollWidth:document.documentElement.scrollWidth,
+          computedLineHeight:parseFloat(getComputedStyle(document.querySelector('.institutional-diff-head .section-title')).lineHeight)
+        };
+      });
+      assert.ok(box.title&&box.description&&box.banner,'Seção Diferenciais incompleta');
+      assert.equal(box.cards.length,4,'Diferenciais sem quatro cartões');
+      assert.ok(box.description.y>=box.title.bottom-2,
+        'Texto descritivo deve vir abaixo do título, não ao lado: '+JSON.stringify(box));
+      assert.ok(box.banner.y>=Math.max(...box.cards.map(x=>x.bottom))+12,
+        'Faixa Nossa Proposta de Valor sobreposta aos cartões');
+      assert.ok(box.scrollWidth<=width+2,'Rolagem horizontal na página Diferenciais: '+JSON.stringify(box));
+      if(width>=1200){
+        assert.ok(box.cards.every(x=>Math.abs(x.y-box.cards[0].y)<3),
+          'Quatro cartões não alinhados na mesma linha');
+      }
+      if(width>=1500){
+        assert.ok(box.title.height<box.computedLineHeight*1.5,
+          'Título da página Diferenciais quebrou em mais de uma linha: '+JSON.stringify(box));
+      }
+      if(width===1648){
+        assert.ok(box.banner.bottom<=height+5,
+          'Faixa final cortada na captura de 1648x864: '+JSON.stringify(box));
+        await page.screenshot({path:'test-evidence/software/institucional-diferenciais-1648x864.png'});
+      }
+      console.log('OK Diferenciais institucional',width,height,
+        'título largura total, descrição abaixo, 4 cartões e faixa final');
+    }catch(e){
+      failed=true;
+      console.error('FALHA Diferenciais institucional',width,height,e.message);
+      await page.screenshot({path:'test-evidence/software/falha-institucional-'+width+'x'+height+'.png',fullPage:true}).catch(()=>{});
+    }finally{await page.close();}
+  }
   for(const route of ['/','/academia/']){
     const p=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     try{

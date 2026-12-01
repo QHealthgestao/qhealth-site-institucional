@@ -104,10 +104,12 @@
   /* Diferenciais QHealth: benefícios da abordagem, distintos das três frentes do Ecossistema. */
   .institutional-diff{background:linear-gradient(122deg,#f4f9fa,#eaf5f5);min-height:calc(100svh - 82px);display:flex;align-items:center;padding-block:clamp(30px,4svh,48px)}
   .institutional-diff>.container{width:min(1510px,calc(100% - 64px))}
-  .institutional-diff-head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(275px,.8fr);gap:clamp(30px,4vw,68px);align-items:center;margin-bottom:clamp(22px,3svh,33px)}
-  .institutional-diff-head .section-title{max-width:970px;font-size:clamp(2.4rem,3.15vw,3.45rem);line-height:1.13;letter-spacing:-.056em;margin:12px 0 0}
+  /* Padrão aprovado: título na largura inteira, descrição logo abaixo, sem colunas laterais. */
+  .institutional-diff-head{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(10px,1.5svh,15px);align-items:start;margin-bottom:clamp(23px,3svh,33px)}
+  .institutional-diff-head .section-title{max-width:none;font-size:clamp(2.2rem,2.78vw,3.05rem);line-height:1.13;letter-spacing:-.056em;margin:11px 0 0}
   .institutional-diff-head .gradient-text{background:linear-gradient(100deg,#058f7b,#1cb8ac 58%,#298bc0);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .institutional-diff-head .section-lead{max-width:450px;color:#516e7b;font-size:clamp(14px,1vw,16px);line-height:1.65}
+  .institutional-diff-head .section-lead{max-width:none;color:#516e7b;font-size:clamp(14px,1vw,16px);line-height:1.55}
+  @media(min-width:1500px){.institutional-diff-head .section-title{white-space:nowrap}}
   .institutional-diff-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.35vw,18px)}
   .institutional-diff-step{display:flex;flex-direction:column;min-width:0;padding:clamp(20px,1.85vw,28px);border-radius:16px;border:1px solid #cddfe2;background:#fff;box-shadow:0 12px 32px rgba(10,57,70,.065);position:relative;overflow:hidden}
   .institutional-diff-step:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(100deg,#12b89a,#54c1d5)}
@@ -450,7 +452,7 @@
     </section>
 
     
-    <section class="section institutional-diff" id="diferenciais" aria-labelledby="institutional-diff-heading">
+    <section class="section institutional-diff" id="diferenciais" aria-labelledby="institutional-diff-heading" data-layout="fullwidth-20261130">
       <div class="container">
         <div class="institutional-diff-head">
           <div>
