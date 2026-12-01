@@ -335,7 +335,7 @@ try {
   for(let i=1;i<=48;i++){
     try{
       const response=await fetch(BASE+'/?diferenciais_visual='+i,{cache:'no-store'});
-      institutionalLive=response.ok&&(await response.text()).includes('data-layout="fullwidth-20261130"');
+      institutionalLive=response.ok&&(await response.text()).includes('data-layout="fullwidth-typography-20261201"');
       if(institutionalLive)break;
     }catch(e){console.log('Conferindo publicação do institucional:',String(e.message||e));}
     await new Promise(resolve=>setTimeout(resolve,3000));
@@ -361,7 +361,9 @@ try {
           }),
           banner:rect('.institutional-diff-outcome'),
           section:rect('.institutional-diff'),scrollWidth:document.documentElement.scrollWidth,
-          computedLineHeight:parseFloat(getComputedStyle(document.querySelector('.institutional-diff-head .section-title')).lineHeight)
+          computedLineHeight:parseFloat(getComputedStyle(document.querySelector('.institutional-diff-head .section-title')).lineHeight),
+          titleFontSize:parseFloat(getComputedStyle(document.querySelector('.institutional-diff-head .section-title')).fontSize),
+          descriptionFontSize:parseFloat(getComputedStyle(document.querySelector('.institutional-diff-head .section-lead')).fontSize)
         };
       });
       assert.ok(box.title&&box.description&&box.banner,'Seção Diferenciais incompleta');
@@ -380,6 +382,10 @@ try {
           'Título da página Diferenciais quebrou em mais de uma linha: '+JSON.stringify(box));
       }
       if(width===1648){
+        assert.ok(box.titleFontSize>=53,
+          'Título da área destacada não aumentou suficientemente: '+JSON.stringify(box));
+        assert.ok(box.descriptionFontSize>=18.7,
+          'Descrição da área destacada não aumentou suficientemente: '+JSON.stringify(box));
         assert.ok(box.banner.bottom<=height+5,
           'Faixa final cortada na captura de 1648x864: '+JSON.stringify(box));
         await page.screenshot({path:'test-evidence/software/institucional-diferenciais-1648x864.png'});
