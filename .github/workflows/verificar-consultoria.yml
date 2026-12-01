@@ -68,9 +68,16 @@ jobs:
           grep -q '.consulting-differences .consult-diff-grid article' /tmp/consult-diff-css
           grep -q 'width:min(1510px,calc(100% - 52px))' /tmp/consult-diff-css
           check "/consultoria/proposta/" /tmp/consult-contact 200
+          for attempt in $(seq 1 36); do
+            if grep -q 'id="consultoria-contact-dialog"' /tmp/consult-contact; then break; fi
+            sleep 4
+            check "/consultoria/proposta/?contact-stage=$attempt" /tmp/consult-contact 200
+          done
           grep -q 'consulting-contact' /tmp/consult-contact
+          grep -q 'id="consultoria-contact-dialog"' /tmp/consult-contact
+          grep -q 'id="open-consultoria-contact"' /tmp/consult-contact
           grep -q 'id="consultoria-contact-form"' /tmp/consult-contact
-          grep -q 'consult-contact-email' /tmp/consult-contact
+          grep -q 'site.css?v=contact-stage-20261201' /tmp/consult-contact
           check "/consultoria/site.css?v=20261129-1" /tmp/consult-css 200
           grep -q '.consult-hero-grid' /tmp/consult-css
           # Cloudflare pode atualizar o HTML após este workflow iniciar.
