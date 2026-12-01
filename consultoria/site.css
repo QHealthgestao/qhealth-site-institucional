@@ -1174,18 +1174,18 @@ body,main,section{min-width:0}
 .consulting-differences .consult-differences{padding:clamp(16px,2.2svh,31px) 0}
 /* Recuperar o container centralizado original, antes substituído por width:100%. */
 .consulting-differences .consult-section-content{
- width:min(1360px,calc(100% - 52px));
- max-width:1360px;
+ width:min(1510px,calc(100% - 52px));
+ max-width:1510px;
  margin-inline:auto;
  gap:clamp(12px,1.55svh,19px);
 }
 .consulting-differences .consult-section-head{width:100%;max-width:100%;min-width:0}
 .consulting-differences .consult-section-head h1{
- font:800 clamp(32px,2.65vw,44px)/1.125 Manrope,Arial,sans-serif;
- letter-spacing:-.052em;margin:11px 0 9px;max-width:1260px;
- text-wrap:balance;overflow-wrap:break-word;
+ font:800 clamp(32px,3.65vw,61px)/1.105 Manrope,Arial,sans-serif;
+ letter-spacing:-.052em;margin:11px 0 9px;max-width:none;width:100%;
+ text-wrap:nowrap;overflow-wrap:normal;
 }
-.consulting-differences .consult-diff-title-accent{display:block;margin-top:2px}
+.consulting-differences .consult-diff-title-accent{display:inline;margin-top:0}
 .consulting-differences .consult-section-head>p{
  font-size:clamp(14px,1.06vw,16px);line-height:1.52;
  max-width:1280px;margin:0;color:#496b77;
@@ -1229,7 +1229,7 @@ body,main,section{min-width:0}
  .consulting-differences .consult-differences{padding:15px 0}
  .consulting-differences .consult-section-content{gap:12px}
  .consulting-differences .consult-section-head h1{
-  font-size:clamp(32px,2.45vw,40px);margin:8px 0 6px;
+  font-size:clamp(32px,3.65vw,61px);margin:8px 0 6px;
  }
  .consulting-differences .consult-section-head>p{font-size:14.5px;line-height:1.46}
  .consulting-differences .consult-diff-grid article{min-height:286px;padding:16px 20px}
@@ -1242,13 +1242,14 @@ body,main,section{min-width:0}
 }
 @media(max-width:1180px){
  .consulting-differences .consult-differences{padding:33px 0 40px}
- .consulting-differences .consult-section-head h1{font-size:clamp(31px,3.7vw,43px)}
+ .consulting-differences .consult-section-head h1{font-size:clamp(31px,3.7vw,43px);text-wrap:wrap}
  .consulting-differences .consult-diff-grid article{min-height:0;padding:19px 17px}
 }
 @media(max-width:950px){
  .consulting-differences .consult-diff-grid{grid-template-columns:1fr}
  .consulting-differences .consult-diff-grid article{min-height:0;padding:21px}
- .consulting-differences .consult-section-head h1{font-size:clamp(30px,5vw,42px)}
+ .consulting-differences .consult-diff-title-accent{display:block;margin-top:2px}
+ .consulting-differences .consult-section-head h1{font-size:clamp(30px,5vw,42px);text-wrap:wrap}
 }
 @media(max-width:700px){
  .consulting-differences .consult-differences{padding:30px 0 40px}
