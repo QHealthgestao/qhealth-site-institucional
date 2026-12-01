@@ -134,12 +134,12 @@ jobs:
           ! grep -q '<optgroup' /tmp/qs-contact.html
           ! grep -q '<option value="Gestão de Riscos Assistenciais"' /tmp/qs-contact.html
           for attempt in $(seq 1 30); do
-            if grep -q 'site.css?v=contact-stage-20261201' /tmp/qs-contact.html; then break; fi
+            if grep -q 'site.css?v=contact-fit-screen-20261201' /tmp/qs-contact.html; then break; fi
             echo "Aguardando formulário ajustado no domínio — tentativa $attempt"
             sleep 5
             check_file "/software/apresentacao/?v=$attempt" /tmp/qs-contact.html 200
           done
-          grep -q 'site.css?v=contact-stage-20261201' /tmp/qs-contact.html
+          grep -q 'site.css?v=contact-fit-screen-20261201' /tmp/qs-contact.html
           ! grep -q 'O canal comercial pode exigir ativação' /tmp/qs-contact.html
           grep -q 'id="form-feedback" role="status" aria-live="polite"></p>' /tmp/qs-contact.html
 
