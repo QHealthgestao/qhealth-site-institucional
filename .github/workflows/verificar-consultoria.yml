@@ -37,7 +37,8 @@ jobs:
           }
           for attempt in $(seq 1 40); do
             check "/consultoria/?v=$attempt" /tmp/consult-home 200
-            if grep -q 'consulting-home' /tmp/consult-home; then break; fi
+            if grep -q 'consulting-home' /tmp/consult-home &&
+               ! grep -q 'class="btn btn-primary" href="/consultoria/proposta/"' /tmp/consult-home; then break; fi
             echo "Esperando novas paginas Consultoria — $attempt"
             sleep 4
           done
