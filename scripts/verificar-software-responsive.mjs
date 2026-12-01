@@ -398,6 +398,40 @@ try {
       await page.screenshot({path:'test-evidence/software/falha-institucional-'+width+'x'+height+'.png',fullPage:true}).catch(()=>{});
     }finally{await page.close();}
   }
+  // Ecossistema: o texto à direita desce no desktop sem cobrir os três cartões.
+  for(const width of [375,1648]){
+    const height=width===1648?864:812;
+    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+    try{
+      const response=await page.goto(BASE+'/?ecossistema_alinhamento=20261201#ecossistema',
+        {waitUntil:'domcontentloaded',timeout:30000});
+      assert.equal(response.status(),200,'Página Ecossistema indisponível');
+      await page.evaluate(()=>document.fonts?.ready);
+      const metrics=await page.evaluate(()=>{
+        const lead=document.querySelector('.ecosystem .section-lead');
+        const title=document.querySelector('.ecosystem .section-title');
+        const cards=document.querySelector('.ecosystem .pillar-grid');
+        const p=lead.getBoundingClientRect(),h=title.getBoundingClientRect(),c=cards.getBoundingClientRect();
+        return {marginTop:parseFloat(getComputedStyle(lead).marginTop),
+          leadTop:p.top,leadBottom:p.bottom,titleTop:h.top,cardsTop:c.top,
+          scrollWidth:document.documentElement.scrollWidth};
+      });
+      assert.equal(metrics.marginTop,width===1648?46:16,
+        'Alinhamento do parágrafo difere do solicitado: '+JSON.stringify(metrics));
+      assert.ok(metrics.leadBottom<=metrics.cardsTop-4,
+        'Descrição invadiu os cartões do Ecossistema: '+JSON.stringify(metrics));
+      assert.ok(metrics.scrollWidth<=width+2,
+        'Ecossistema criou rolagem horizontal: '+JSON.stringify(metrics));
+      if(width===1648){
+        assert.ok(metrics.leadTop>=metrics.titleTop+12,
+          'Texto não foi abaixado no desktop: '+JSON.stringify(metrics));
+        await page.screenshot({path:'test-evidence/software/institucional-ecossistema-texto-1648x864.png'});
+      }
+      console.log('OK Ecossistema',width,'texto abaixo e cartões preservados');
+    }catch(e){
+      failed=true;console.error('FALHA Ecossistema',width,e.message);
+    }finally{await page.close();}
+  }
   for(const route of ['/','/academia/']){
     const p=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
     try{
