@@ -6,6 +6,11 @@ const ACADEMIA_ORIGIN = 'https://academia.qhealth.com.br';
 export async function proxyAcademia({request}) {
   const incoming = new URL(request.url);
   const path = incoming.pathname;
+  // O catch-all tambem pode receber /academia sem barra; preservar query e origem.
+  if (path === '/academia') {
+    incoming.pathname = '/academia/';
+    return Response.redirect(incoming.toString(), 308);
+  }
   const api = path === '/api/contato' || path.startsWith('/api/academia/');
   if (!api && !path.startsWith('/academia/')) {
     return new Response('Não encontrado', {status:404});
