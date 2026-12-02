@@ -1,7 +1,7 @@
 // QHealth Academia — encaminhamento de rota sem compartilhar banco ou autenticação.
 // Preserva a Academia na sua implantação Cloudflare Pages e apresenta as páginas
 // no caminho público /academia/ do site institucional.
-const ACADEMIA_ORIGIN = 'https://academia.qhealth.com.br';
+const ACADEMIA_ORIGIN = 'https://qhealth-academia.pages.dev';
 
 export async function proxyAcademia({request}) {
   const incoming = new URL(request.url);
