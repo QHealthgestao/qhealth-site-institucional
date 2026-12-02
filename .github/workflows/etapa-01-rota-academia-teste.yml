@@ -1,0 +1,42 @@
+name: Etapa 01 - teste isolado do redirecionamento da Academia
+on:
+  push:
+    branches: [ops/etapa-01-rota-academia-2026-12-02]
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar rota exata e encaminhamento sem rede
+        run: |
+          node --experimental-default-type=module --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {proxyAcademia} from './functions/academia/[[path]].js';
+          import {onRequest} from './functions/academia.js';
+          const origin='https://qhealth.com.br';
+          let calls=0;
+          globalThis.fetch=async req=>{
+            calls++;
+            assert.equal(new URL(req.url).origin,'https://academia.qhealth.com.br');
+            return new Response('ok',{status:200});
+          };
+          for(const handler of [proxyAcademia,onRequest]){
+            const r=await handler({request:new Request(origin+'/academia?x=1')});
+            assert.equal(r.status,308);
+            assert.equal(r.headers.get('location'),origin+'/academia/?x=1');
+          }
+          assert.equal(calls,0);
+          assert.equal((await proxyAcademia({request:new Request(origin+'/academia/')})).status,200);
+          assert.equal((await proxyAcademia({request:new Request(origin+'/academia/src/app.js')})).status,200);
+          assert.equal((await proxyAcademia({request:new Request(origin+'/api/academia/config')})).status,200);
+          assert.equal((await proxyAcademia({request:new Request(origin+'/api/contato')})).status,200);
+          assert.equal((await proxyAcademia({request:new Request(origin+'/consultoria')})).status,404);
+          assert.equal(calls,4);
+          console.log('ROTA_ISOLADA_OK redirecionamento, query, arquivos, API e escopo');
+          NODE
