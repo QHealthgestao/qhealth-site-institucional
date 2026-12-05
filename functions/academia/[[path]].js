@@ -46,10 +46,17 @@ export async function proxyAcademia({request}) {
       headers.set('Location', nextPath + dest.search + dest.hash);
     }
   }
-  // A interface da Academia é uma aplicação de módulos ES servidos por proxy.
-  // Não armazenar HTML/JS de versões anteriores no domínio institucional:
-  // uma versão antiga apontava o PDF.js para /src/vendor fora de /academia/.
-  if (api || /\.(?:m?js|html)$/.test(upstreamPath) || upstreamPath === '/') {
+  // Cache curto apenas de recursos estáticos versionados pelo build da Academia.
+  // HTML, APIs, respostas com cookies e arquivos sem versão continuam sem cache.
+  const versioned = !api && ['GET','HEAD'].includes(request.method) &&
+    /^\/src\/[a-zA-Z0-9_.-]+\.(?:m?js|css)$/.test(upstreamPath) &&
+    /^[a-f0-9]{20}$/.test(incoming.searchParams.get('v')||'') &&
+    [...incoming.searchParams.keys()].length===1 &&
+    response.status===200 && !headers.has('Set-Cookie') &&
+    /^(?:text\/(?:javascript|css)|application\/javascript)(?:;|$)/i.test(headers.get('Content-Type')||'');
+  if(versioned) {
+    headers.set('Cache-Control','public, max-age=300');
+  } else if (api || /\.(?:m?js|html|css)$/.test(upstreamPath) || upstreamPath === '/') {
     headers.set('Cache-Control','no-store, max-age=0');
     headers.delete('ETag');
     headers.delete('Last-Modified');

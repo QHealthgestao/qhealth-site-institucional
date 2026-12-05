@@ -1,0 +1,33 @@
+name: Validar cache seguro da Academia
+on:
+  push:
+    branches: [main]
+    paths: ["functions/academia/[[path]].js","scripts/test-academia-cache.mjs",".github/workflows/academia-cache.yml"]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/test-academia-cache.mjs
+      - name: Conferir cabeçalhos no domínio oficial
+        run: |
+          node --input-type=module <<'NODE'
+          const root='https://qhealth.com.br';
+          for(let i=0;i<15;i++){
+            try{
+              const home=await fetch(root+'/academia/',{cache:'no-store'}),html=await home.text(),js=html.match(/src="(src\/app\.js\?v=[a-f0-9]{20})"/)?.[1];
+              if(!js)throw Error('Versão ainda indisponível');
+              const [asset,api,plain]=await Promise.all([fetch(root+'/academia/'+js),fetch(root+'/api/academia/session'),fetch(root+'/academia/src/app.js')]);
+              const ok=asset.ok&&asset.headers.get('cache-control')?.includes('max-age=300')&&api.headers.get('cache-control')?.includes('no-store')&&home.headers.get('cache-control')?.includes('no-store')&&plain.headers.get('cache-control')?.includes('no-store');
+              if(ok){console.log('ACADEMIA_CACHE_OFFICIAL_OK');process.exit(0);}
+            }catch{}
+            await new Promise(r=>setTimeout(r,5000));
+          }
+          throw Error('Cache no domínio oficial não confirmado.');
+          NODE
