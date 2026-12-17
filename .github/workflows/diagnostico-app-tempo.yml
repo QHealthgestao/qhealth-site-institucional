@@ -1,0 +1,25 @@
+name: Diagnostico de tempo da rota app (somente leitura)
+on:
+  push:
+    branches: [test/app-route-tempo-20261217]
+    paths: [.github/workflows/diagnostico-app-tempo.yml]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Medir conexao, TLS e resposta do login e rotas existentes
+        shell: bash
+        run: |
+          set -u
+          for rodada in 1 2 3; do
+            for url in https://qhealth.com.br/ https://qhealth.com.br/app/ https://qhealth-software.pages.dev/ https://qhealth.com.br/app/login.css https://qhealth-software.pages.dev/login.css https://qhealth.com.br/academia/; do
+              (
+                echo "RODADA=$rodada URL=$url"
+                curl -sS -L --connect-timeout 7 --max-time 12 -o /dev/null -w "URL=%{url_effective} HTTP=%{http_code} DNS=%{time_namelookup} TCP=%{time_connect} TLS=%{time_appconnect} TTFB=%{time_starttransfer} TOTAL=%{time_total} BYTES=%{size_download}\\n" "$url" || true
+              ) &
+            done
+            wait
+          done
