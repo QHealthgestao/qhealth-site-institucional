@@ -53,7 +53,7 @@ export async function proxySoftware({request, env = {}}) {
   }
 
   const relativePath = path.slice(PREFIX.length);
-  const upstream = new URL(relativePath + incoming.search, origin);
+  const upstream = new URL(origin + relativePath + incoming.search);
   const headers = new Headers(request.headers);
   // Cookies de Academia/Institucional não devem ser enviados ao host de software.
   headers.delete('Cookie');
