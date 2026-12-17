@@ -18,10 +18,9 @@ function validOrigin(value) {
       parsed.search || parsed.hash || parsed.username || parsed.password ||
       parsed.port) return null;
 
-  // Não aceitar o próprio site: evitar loop na rota /app.
-  const trustedVercel = /^qhealth-gestao(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(parsed.hostname);
-  const trustedCustom = parsed.hostname === 'software-origin.qhealth.com.br';
-  return trustedVercel || trustedCustom ? parsed.origin : null;
+  // Aceitar somente a hospedagem separada do Software na Cloudflare Pages.
+  // Nunca usar Vercel nem permitir retorno ao proprio dominio (loop).
+  return parsed.hostname === 'qhealth-software.pages.dev' ? parsed.origin : null;
 }
 
 export async function proxySoftware({request, env = {}}) {
@@ -89,8 +88,7 @@ export async function proxySoftware({request, env = {}}) {
   if (location) {
     const destination = new URL(location, upstream);
     if (destination.origin !== origin) {
-      // Não encaminhar acidentalmente o usuário para uma tela externa de
-      // proteção da Vercel em vez do QHealth Software.
+      // Nao encaminhar o usuario para outra hospedagem ou tela de SSO.
       return new Response('QHealth Software: origem de homologação ainda protegida.', {
         status: 503, headers: unavailableHeaders
       });
