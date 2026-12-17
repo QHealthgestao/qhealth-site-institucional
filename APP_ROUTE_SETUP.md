@@ -8,7 +8,7 @@ Somente duas funções da Cloudflare Pages são adicionadas:
 - `functions/app/[[path]].js`: encaminha apenas `/app/*` para a origem independente do QHealth Software.
 
 O aplicativo permanece no repositório `QHealthgestao/qhealth-gestao`,
-branch de homologação `feat/document-intelligence-v2-clean`, hospedagem Vercel.
+branch de homologação `feat/document-intelligence-v2-clean`, com hospedagem independente planejada na Cloudflare Pages.
 Nenhuma mudança é necessária em `/`, `/academia`, `/notificar`, `/software`,
 nas APIs, no banco ou nas permissões do Software.
 
@@ -20,24 +20,19 @@ Não configurar o sinalizador na publicação principal até concluir os itens a
 O cabeçalho `X-Robots-Tag: noindex, nofollow` permanece no ambiente de teste.
 HTML, JavaScript e CSS não são armazenados em cache pelo proxy durante a homologação.
 
-## Requisitos de ativação (Cloudflare Pages do site institucional)
+## Requisitos para disponibilizar o login em /app
 
-1. Confirmar o projeto Cloudflare Pages vinculado a `qhealth-site-institucional`.
-2. Confirmar uma **origem HTTPS do QHealth Software** que devolva os arquivos da branch homologada (não a `main` desatualizada).
-3. Na Vercel, uma implantação `READY` da branch correta precisa estar acessível pela origem.
-   Os endereços `*.vercel.app` podem exigir SSO e por isso não devem ser assumidos como públicos.
-   Se necessário, usar domínio técnico `software-origin.qhealth.com.br` vinculado **somente** ao projeto
-   do Software, sem alterar o DNS nem a associação de `qhealth.com.br`.
-4. Configurar Cloudflare Access (ou mecanismo institucional de acesso com proteção equivalente)
-   **exclusivamente para o caminho `/app/*` e `/app`** antes de liberar o backend.
-   O login do aplicativo é adicional; não substitui a restrição de homologação.
-5. Definir as variáveis de ambiente **no projeto Cloudflare Pages institucional**:
-   - `QHEALTH_SOFTWARE_ORIGIN`: origem HTTPS validada do Software, sem caminho final.
-   - `QHEALTH_SOFTWARE_ROUTE_ENABLED`: `true` somente depois das verificações anteriores.
-6. Validar `/app` → `/app/` (308), tela de login e assets `/app/*.js`,
-   `/app/*.css`, `/app/assets/*`, sessão e logout.
-7. Revalidar explicitamente `/`, `/academia/`, `/software/`, `/consultoria/`
-   e APIs existentes após o deploy. Verificar que cookies e dados não vazam entre projetos.
+1. Na **conta Cloudflare que já serve `qhealth.com.br`**, criar um projeto Pages independente chamado **`qhealth-software`** pela integração GitHub, usando somente o repositório `QHealthgestao/qhealth-gestao` e a branch **`feat/document-intelligence-v2-clean`**. Build de aplicação estática: preset **None**, sem comando de compilação, diretório de saída **raiz do repositório**. Não usar `main`.
+2. Verificar que a origem exata `https://qhealth-software.pages.dev/` serve o login e os scripts. Não associar o domínio raiz a esse novo projeto; a raiz continua no projeto institucional.
+3. No projeto Cloudflare Pages institucional (não no Software), configurar `QHEALTH_SOFTWARE_ORIGIN=https://qhealth-software.pages.dev` e `QHEALTH_SOFTWARE_ROUTE_ENABLED=true` para habilitar **apenas** `/app/*`.
+4. Publicar a branch desta rota no projeto institucional **após** validar a origem. Não fazer alterações no software, Supabase, banco, Academia, Notificar ou raiz do domínio.
+5. Abrir `https://qhealth.com.br/app/` e testar login, arquivos relativos, navegação, saída e os cinco perfis. O teste funcional final será feito pelo proprietário.
+
+Observações:
+- Não há conta Cloudflare conectada a esta conversa para executar os passos administrativos (criação de Pages, variáveis, publicação).
+- O proxy ficará desativado por padrão até a origem estar vinculada. Publicar a rota antes disso abriria uma página 503, não o programa.
+- Esta configuração não utiliza Vercel nem altera sua integração legada.
+- Esta implementação envia somente `GET`/`HEAD` à origem estática. O frontend acessa o Supabase diretamente, como já faz na versão aprovada.
 
 ## Compatibilidade da aplicação
 
