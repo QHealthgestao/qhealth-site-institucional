@@ -34,6 +34,9 @@ assert.equal((await run('/app/',{...env,QHEALTH_SOFTWARE_ORIGIN:'http://software
 assert.equal((await run('/app/',{...env,QHEALTH_SOFTWARE_ORIGIN:'https://notificar.qhealth.com.br'})).status,503,'Não usar Notificar como origem.');
 assert.equal((await run('/app/',{...env,QHEALTH_SOFTWARE_ORIGIN:'https://qhealth-gestao.vercel.app'})).status,503,'Vercel não é origem autorizada.');
 assert.equal((await run('/app/',env,'POST')).status,405);
+const doubled=await run('/app//example.org/asset.js');
+assert.equal(doubled.status,200);
+assert.equal(new URL(requests.at(-1).url).origin,'https://qhealth-software.pages.dev','A barra dupla nao pode trocar a origem.');
 const fetched=await run('/app/assets/qhealth-logo.png?v=1',env,'GET',{Cookie:'academia=session','Authorization':'Bearer token','Referer':'https://qhealth.com.br/academia/'});
 assert.equal(fetched.status,200);
 assert.equal(requests.at(-1).url,'https://qhealth-software.pages.dev/assets/qhealth-logo.png?v=1');
